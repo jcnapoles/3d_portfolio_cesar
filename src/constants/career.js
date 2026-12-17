@@ -7,7 +7,28 @@
 // feature flags is described as built / ready for rollout, not launched.
 import { t } from "@/i18n";
 
+// Own products (CalendaVibe, Outwires, Quinque, Invest Analysis): facts read from each product's code and live
+// site (Dec 2026); start dates are each codebase's first commit. Same public-safe wording: no provider or partner
+// names, and nothing that is in code but not publicly launched (paid tiers, flagged modules, store releases).
 export const CAREER = [
+  { company: "CalendaVibe", logo: "calendavibe", role: t({ en: "Product & Tech Lead", es: "Líder de producto y tecnología" }), dates: t({ en: "Oct 2026 – Present", es: "Oct 2026 – Actualidad" }), year: 2026,
+    impact: t({ en: "Launched a free online scheduling product on Closevibe's meetings engine: booking links, calendar sync, paid meetings and small teams.", es: "Lanzó un producto gratuito de agenda online sobre el motor de reuniones de Closevibe: enlaces de reserva, sincronización de calendarios, reuniones de pago y equipos pequeños." }),
+    details: t({
+      en: ["Built it as a second brand on the shared multi-tenant codebase, with its own app, public site and plan limits enforced in the API", "Integrated Google Calendar and Outlook sync, Google Meet links and card payments for paid meetings", "Shipped a public API with webhooks, an embeddable widget and an MCP server so AI assistants can book and move meetings, in seven languages"],
+      es: ["Lo construyó como una segunda marca sobre el código multi-tenant compartido, con su propia app, web pública y límites de plan aplicados en la API", "Integró la sincronización con Google Calendar y Outlook, los enlaces de Google Meet y el pago con tarjeta de las reuniones de pago", "Publicó una API pública con webhooks, un widget embebible y un servidor MCP para que los asistentes de IA reserven y muevan reuniones, en siete idiomas"],
+    }) },
+  { company: "Outwires", logo: "outwires", role: t({ en: "Product & Tech Lead", es: "Líder de producto y tecnología" }), dates: t({ en: "Jul 2026 – Present", es: "Jul 2026 – Actualidad" }), year: 2026,
+    impact: t({ en: "Built a remittance platform from Spain to Latin America, run as an agent of a payment institution supervised by the Bank of Spain.", es: "Construyó una plataforma de remesas de España a Latinoamérica, operada como agente de una entidad de pago supervisada por el Banco de España." }),
+    details: t({
+      en: ["Designed a TypeScript monorepo: Next.js web for customers, agents and back office, a NestJS API and worker, PostgreSQL and a React Native app", "Built the money path end to end: live quote, KYC onboarding, card and SEPA pay-ins, double-entry ledger, settlement and reconciliation", "Enforces four-eyes approvals, idempotent transfer endpoints and an audit trail, with CI gates that require 100% test coverage on the shared money and state-machine modules; five languages"],
+      es: ["Diseñó un monorepo en TypeScript: web en Next.js para clientes, agentes y back office, API y worker en NestJS, PostgreSQL y una app en React Native", "Construyó el recorrido del dinero de principio a fin: cotización en vivo, alta con KYC, cobros con tarjeta y SEPA, libro mayor de partida doble, liquidación y conciliación", "Aplica aprobaciones a cuatro ojos, endpoints de transferencia idempotentes y registro de auditoría, con controles en CI que exigen un 100% de cobertura de tests en los módulos compartidos de dinero y de máquinas de estados; cinco idiomas"],
+    }) },
+  { company: "Quinque", logo: "quinque", role: t({ en: "Creator & Developer", es: "Creador y desarrollador" }), dates: t({ en: "May 2026", es: "May 2026" }), year: 2026,
+    impact: t({ en: "Built a decision journal on the Cynefin framework: a five-step method with AI assistance and a dashboard that checks predictions against outcomes.", es: "Construyó un diario de decisiones basado en el marco Cynefin: un método de cinco pasos con asistencia de IA y un panel que contrasta las predicciones con los resultados." }),
+    details: t({
+      en: ["Built with React, an Express API and PostgreSQL, in Spanish and English", "Added an AI coach with tool calling that creates decisions and options in the journal, on Claude or OpenAI", "Tracks calibration: each reviewed decision counts as a hit, a partial or a miss"],
+      es: ["Construido con React, una API en Express y PostgreSQL, en español e inglés", "Añadió un coach de IA con llamadas a herramientas que crea decisiones y opciones en el diario, sobre Claude u OpenAI", "Mide la calibración: cada decisión revisada cuenta como acierto, acierto parcial o fallo"],
+    }) },
   { company: "1234ticket", logo: "1234ticket", role: t({ en: "Fractional CTO / Technical Lead", es: "CTO fraccional / Líder técnico" }), dates: t({ en: "Feb 2026 – Present", es: "Feb 2026 – Actualidad" }), year: 2026,
     impact: t({ en: "Hardens an event-ticketing platform's payment path so it can sell an external partner's event catalog through its own checkout.", es: "Refuerza el flujo de pago de una plataforma de venta de entradas para que pueda vender el catálogo de eventos de un partner externo desde su propio checkout." }),
     details: t({
@@ -37,6 +58,12 @@ export const CAREER = [
     details: t({
       en: ["Architects Java/Spring Boot microservices in a large event-driven system powered by Kafka", "Leads React interfaces for one of Spain's largest financial institutions", "Runs structured technical interviews for full-stack developer candidates"],
       es: ["Diseña microservicios Java/Spring Boot en un gran sistema orientado a eventos basado en Kafka", "Lidera interfaces React para una de las mayores entidades financieras de España", "Realiza entrevistas técnicas estructuradas a candidatos a desarrollador full stack"],
+    }) },
+  { company: "Invest Analysis", logo: "investanalysis", role: t({ en: "Product & Tech Lead", es: "Líder de producto y tecnología" }), dates: t({ en: "Jun 2024 – Present", es: "Jun 2024 – Actualidad" }), year: 2024,
+    impact: t({ en: "Built a personal-finance app that puts banks, investments and net worth on one map, with an AI copilot that explains what to do next.", es: "Construyó una app de finanzas personales que reúne bancos, inversiones y patrimonio en un solo mapa, con un copiloto de IA que explica qué hacer a continuación." }),
+    details: t({
+      en: ["Built a Next.js frontend and an async FastAPI backend on PostgreSQL, multi-tenant through row-level security", "Designed the copilot so deterministic, versioned rules and a health score pick the recommended actions and the LLM writes the explanation; anything it proposes in chat needs the user's confirmation", "Built bank-statement import on a connection layer designed for interchangeable providers, plus an engine for categories, recurring charges and net-worth history"],
+      es: ["Construyó un frontend en Next.js y un backend asíncrono en FastAPI sobre PostgreSQL, multi-tenant mediante seguridad a nivel de fila", "Diseñó el copiloto para que unas reglas deterministas y versionadas y una puntuación de salud financiera elijan las acciones recomendadas y el LLM redacte la explicación; lo que propone en el chat requiere la confirmación del usuario", "Construyó la importación de extractos bancarios sobre una capa de conexión diseñada para proveedores intercambiables, y un motor de categorías, cargos recurrentes e historial de patrimonio"],
     }) },
   { company: "FIATC Seguros", logo: "fiatc", role: t({ en: "Fractional CTO / External Tech Lead", es: "CTO fraccional / Líder técnico externo" }), dates: t({ en: "Jan 2023 – Oct 2024", es: "Ene 2023 – Oct 2024" }), year: 2023,
     impact: t({ en: "Led the corporate intranet's migration to Liferay and the modernization roadmap.", es: "Lideró la migración de la intranet corporativa a Liferay y la hoja de ruta de modernización." }),

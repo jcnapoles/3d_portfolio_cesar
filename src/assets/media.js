@@ -26,6 +26,12 @@ import ticket1234MarkWebp from "./generated/company/1234ticket-128.webp";
 // 1234ticket: the official home2 wordmark without its dark letter fills (see the note in the file).
 import cashelaLogoSvg from "./company/cashela-logo.svg";
 import ticket1234LogoSvg from "./company/1234ticket-logo.svg";
+// Own products in the flight log: each official app icon without its coloured tile (see the note in each file),
+// so the mark lives in the alpha channel like the other logos. Invest Analysis: the official logo-icon.svg as is.
+import outwiresMarkSvg from "./company/outwires-mark.svg";
+import calendavibeMarkSvg from "./company/calendavibe-mark.svg";
+import investanalysisMarkSvg from "./company/investanalysis-mark.svg";
+import quinqueMarkSvg from "./company/quinque-mark.svg";
 
 const projectFiles = import.meta.glob("./generated/projects/*.{avif,webp}", { eager: true, import: "default" });
 const testimonialFiles = import.meta.glob("./generated/testimonials/*.{avif,webp}", { eager: true, import: "default" });
@@ -85,6 +91,10 @@ export const companyLogos = {
   "1234ticketLogo": { src: ticket1234LogoSvg, width: 164, height: 26, alt: "1234ticket" },
   cashela: { src: cashelaMarkWebp, width: 128, height: 104, alt: "Cashela" },
   cashelaLogo: { src: cashelaLogoSvg, width: 204, height: 39, alt: "Cashela" },
+  outwires: { src: outwiresMarkSvg, width: 40, height: 28, alt: "Outwires" },
+  calendavibe: { src: calendavibeMarkSvg, width: 52, height: 52, alt: "CalendaVibe" },
+  investanalysis: { src: investanalysisMarkSvg, width: 400, height: 400, alt: "Invest Analysis" },
+  quinque: { src: quinqueMarkSvg, width: 52, height: 60, alt: "Quinque" },
   caixabanktech: { src: caixabanktechLogo, width: 200, height: 50, alt: "CaixaBank Tech" },
   closevibe: { src: closevibeMarkSvg, width: 568, height: 578, alt: "Closevibe" },
   closevibeLogo: { src: closevibeLogoSvg, width: 2575, height: 578, alt: "Closevibe" },

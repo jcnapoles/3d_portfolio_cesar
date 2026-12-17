@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="6 6 52 52">
+<!-- CalendaVibe mark: the "C" with its check and dot from the official favicon (closevibe-frontend public/calendavibe/favicon.svg) without the violet tile; the strokes take the tile's violet so the shape lives in the alpha channel. -->
+<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M37.51 21.41A17 17 0 1 0 37.51 49.59" stroke="#6D28D9" stroke-width="6.5"/><path d="M22.5 36.5L27.5 41.5L50 24.5" stroke="#6D28D9" stroke-width="6"/><circle cx="52" cy="13" r="4.5" fill="#CBEF5B" stroke="none"/></g>
+</svg>
