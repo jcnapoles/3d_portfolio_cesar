@@ -7,7 +7,15 @@ import Ticks from "@/components/ui/Ticks";
 import useMediaQuery from "@/hooks/useMediaQuery";
 import { STAGGER } from "@/lib/motion";
 import { companyLogos } from "@/assets/media";
-import { DELIVERY_CAPTION, DELIVERY_CLIENTS, DELIVERY_COPY, DELIVERY_OUTCOMES, DELIVERY_STEPS } from "@/constants/delivery";
+import {
+  DELIVERY_CAPTION,
+  DELIVERY_CLIENTS,
+  DELIVERY_COPY,
+  DELIVERY_OUTCOMES,
+  DELIVERY_STATS,
+  DELIVERY_STATS_TITLE,
+  DELIVERY_STEPS,
+} from "@/constants/delivery";
 import { t } from "@/i18n";
 import "./delivery.css";
 
@@ -16,7 +24,7 @@ const TREND_ICONS = { up: TrendingUp, down: TrendingDown };
 /**
  * AI-native delivery (#delivery), a second band right under the telemetry numbers, still chapter 00.
  * Heading, the two client logos, the four-step loop (expert -> AI -> automated QA -> expert), then four outcomes
- * as text stats (no figures: owner's call, src/constants/delivery.js).
+ * as text stats, then "the model in numbers": current totals only (owner's call, src/constants/delivery.js).
  * Steps: stacked on phones, 2 x 2 from 768, one row from 1024. Outcomes: stacked, 2 x 2 from 640, one row from 1024.
  * Per-item fade-up through Reveal, staggered only where items share a row.
  */
@@ -83,6 +91,20 @@ export default function Delivery() {
             </Reveal>
           );
         })}
+      </ul>
+
+      <h3 className="hud-label mt-14 lg:mt-16">{DELIVERY_STATS_TITLE}</h3>
+      <ul role="list" className="dlv-outcomes mt-5">
+        {DELIVERY_STATS.map((item, i) => (
+          <Reveal as="li" key={item.key} delay={stepDelay(i)} className="dlv-cell">
+            <p className="self-end text-h3 stretch-112 tabular text-ink-1">{item.value}</p>
+            <p className="mt-3 max-w-[34ch] text-small text-ink-2">{item.label}</p>
+            <div className="dlv-foot mt-6 self-start">
+              <Ticks count={40} />
+              <span className="mt-3 inline-block font-mono text-[12px] leading-5 text-ink-3">{item.caption}</span>
+            </div>
+          </Reveal>
+        ))}
       </ul>
     </Section>
   );

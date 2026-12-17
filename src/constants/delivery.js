@@ -1,6 +1,8 @@
 // AI-native delivery band (#delivery, chapter 00, right under the telemetry numbers): how Cesar runs engineering as
-// fractional CTO at Cashela and 1234ticket. Owner's call (Oct 2026): no figures here, text only, and no repository
-// volumes (commit counts, workflow counts). Public-safe wording, as in career.js: no provider names.
+// fractional CTO at Cashela and 1234ticket. Public-safe wording, as in career.js: no provider names.
+// Figures (owner's call, Dec 2026): only DELIVERY_STATS carries numbers, and only current totals measured in the
+// clients' repositories (Dec 2026). Never the starting point, audit scores, security findings or business volumes:
+// nothing that could make either company look bad.
 // `logo` is a key of companyLogos in src/assets/media.js.
 
 import { t } from "@/i18n";
@@ -39,3 +41,17 @@ export const DELIVERY_OUTCOMES = [
 ];
 
 export const DELIVERY_CAPTION = "Cashela · 1234ticket";
+
+/**
+ * The model in numbers: current totals only (see the header). Sources, Dec 2026: test files/methods via git ls-tree and
+ * git grep on each production branch (Cashela backend ~11.3k + end-to-end ~1.1k, 1234ticket ~21.6k); workflows in
+ * .github/workflows (Cashela backend 34, 1234ticket core repos 20); Cashela `rollback/main` release tags since Jul 2026
+ * (106); wiki pages (Cashela ~1,000 bilingual pages, 1234ticket ~80).
+ */
+export const DELIVERY_STATS_TITLE = t({ en: "The model in numbers", es: "El modelo en cifras" });
+export const DELIVERY_STATS = [
+  { key: "tests", value: t({ en: "30,000+", es: "30.000+" }), label: t({ en: "Automated tests across both platforms, from backend to end to end.", es: "Tests automatizados en ambas plataformas, del backend al end to end." }), caption: "Cashela · 1234ticket" },
+  { key: "workflows", value: "50+", label: t({ en: "CI/CD workflows: test suites, secret scanning, safety guards and deploys.", es: "Workflows de CI/CD: suites de tests, escaneo de secretos, controles de seguridad y despliegues." }), caption: "Cashela · 1234ticket" },
+  { key: "releases", value: "100+", label: t({ en: "Production releases behind a health gate with automatic rollback.", es: "Releases a producción tras un control de salud con rollback automático." }), caption: "Cashela" },
+  { key: "docs", value: t({ en: "1,000+", es: "1.000+" }), label: t({ en: "Bilingual wiki pages, runbooks and decision records the teams work from.", es: "Páginas de wiki bilingüe, runbooks y registros de decisiones con los que trabajan los equipos." }), caption: "Cashela · 1234ticket" },
+];
