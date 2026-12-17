@@ -11,6 +11,8 @@ export const BUILDS = [
     description: t({ en: "Multichannel AI sales and support platform I co-founded.", es: "Plataforma multicanal de ventas y soporte con IA que cofundé." }), stack: ["Python", "FastAPI", "React"] },
   { key: "calendavibe", name: "CalendaVibe", sector: "SaaS", status: "LIVE", href: "https://calendavibe.com/en", code: "",
     description: t({ en: "Free online scheduling: booking links on Google Calendar and Outlook, Meet, Stripe payments and teams.", es: "Agenda online gratuita: enlaces de reserva con Google Calendar y Outlook, Meet, pagos con Stripe y equipos." }), stack: ["React", "Node.js", "PostgreSQL"] },
+  { key: "outwires", name: "Outwires", sector: "Fintech", status: "LIVE", href: "https://outwires.com/", code: "",
+    description: t({ en: "Money transfers from Spain to Latin America with the full price upfront: fee, exchange rate and what your family receives.", es: "Envío de dinero de España a Latinoamérica con el precio completo por adelantado: comisión, tipo de cambio y lo que recibe tu familia." }), stack: ["Next.js", "NestJS", "PostgreSQL"] },
   { key: "cashela", name: "Cashela", sector: "Fintech", status: "LIVE", href: "https://www.cashela.com/", code: "", lead: true,
     description: t({ en: "Cross-border B2B payments platform: pay-ins, payouts, wallets and payment links.", es: "Plataforma de pagos B2B transfronterizos: cobros, pagos, wallets y enlaces de pago." }), stack: ["Laravel", "Next.js", "AWS"] },
   { key: "1234ticket", name: "1234ticket", sector: t({ en: "Ticketing", es: "Ticketing" }), status: "LIVE", href: "https://1234ticket.com/", code: "", lead: true,

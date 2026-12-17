@@ -62,7 +62,7 @@ const HIDE_CSS = `
 #hubspot-messages-iframe-container, #tidio-chat, #tidio-chat-iframe, [id^="tawk"], .tawk-min-container,
 #chatwoot_live_chat_widget, .woot-widget-holder, .woot--bubble-holder, #launcher, #webWidget,
 #drift-widget, #drift-frame-controller, #drift-frame-chat, .zsiq_floatmain, #zsiq_float, #fc_frame,
-#gorgias-chat-container, [data-capture-hide] { display: none !important; visibility: hidden !important; }
+#gorgias-chat-container, [data-consent-banner], [data-capture-hide] { display: none !important; visibility: hidden !important; }
 html { scrollbar-width: none !important; }
 html::-webkit-scrollbar, body::-webkit-scrollbar { display: none !important; }
 `;
