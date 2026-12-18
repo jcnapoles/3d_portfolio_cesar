@@ -13,6 +13,8 @@ import TransmissionCard from "./TransmissionCard";
 const VISIBLE = TRANSMISSIONS.filter((t) => t.show !== false);
 const FEATURED = VISIBLE.find((t) => t.featured) ?? VISIBLE[0];
 const OTHERS = VISIBLE.filter((t) => t !== FEATURED);
+/** Right-column cards that take both xl columns: the first one, and the last one when it would sit alone in its row. */
+const isWide = (i) => i === 0 || (i === OTHERS.length - 1 && (OTHERS.length - 1) % 2 === 1);
 
 /** Card reveal (rise + .985 -> 1). The card's delay is also handed to its children as `base` (see TransmissionCard). */
 const cardVariants = (delay, y) => ({
@@ -23,7 +25,8 @@ const cardVariants = (delay, y) => ({
 /**
  * 6.9 Testimonials (#testimonials, chapter 05 TRANSMISSIONS). No marquee, no carousel.
  * - >= 1024: featured card in columns 1-7 (sticky while the right column scrolls past); columns 8-12 hold
- *   Jorge full width, then Reynier and Lazaro side by side from 1280 px, stacked below that.
+ *   Jorge full width, then the rest in pairs from 1280 px (a last card left alone in its row goes full width),
+ *   stacked below that.
  * - < 1024: featured first, then the others stacked.
  * Cards fade up with a 50 ms stagger where they sit side by side; on one column each enters on its own.
  */
@@ -59,8 +62,8 @@ export default function Testimonials() {
 
         <div className="grid grid-cols-1 content-start gap-4 lg:col-span-5 lg:gap-6 xl:grid-cols-2">
           {OTHERS.map((t, i) => (
-            <Reveal key={t.rx} variants={variants[i + 1]} className={cn("flex", i === 0 && "xl:col-span-2")}>
-              <TransmissionCard transmission={t} compact={i > 0} base={delays[i + 1]} />
+            <Reveal key={t.rx} variants={variants[i + 1]} className={cn("flex", isWide(i) && "xl:col-span-2")}>
+              <TransmissionCard transmission={t} compact={!isWide(i)} base={delays[i + 1]} />
             </Reveal>
           ))}
         </div>
