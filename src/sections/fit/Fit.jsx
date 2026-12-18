@@ -15,9 +15,10 @@ const ICONS = { Gauge, Compass, GitBranch, UsersRound };
 
 /**
  * 6.4 Briefing (#fit, chapter 01).
- * Desktop (>= 1024): 5/7 split. Left column (sticky, top 120 px): heading, closing line, CTA. Right: 2x2 cards.
- * The 5-column heading keeps the standard H2 size and sets in 4 lines from 1024 to 1920 px (a 4-column one
- * needed 6, and the line-mask reveal of the last lines ran long); the cards drop to p-8 to keep their measure.
+ * Desktop (>= 1024): 5/7 split. Left column (sticky, top 120 px): heading, closing line, text CTA. Right: 2x2 cards.
+ * The 5-column heading keeps the standard H2 size (a 4-column one wrapped to too many lines, and the line-mask
+ * reveal of the last lines ran long); the cards drop to p-8 to keep their measure.
+ * The HUD row's plain label ("Is this you?") comes from CHAPTERS (src/constants/site.js).
  * Below 1024 it stacks: heading, cards, then the closing line + CTA (the left column uses `display: contents`
  * so its two blocks can sit either side of the cards without duplicating any markup).
  */
@@ -40,10 +41,9 @@ export default function Fit() {
           <SectionHeading
             index="01"
             name={t({ en: "BRIEFING", es: "BRIEFING" })}
-            eyebrow={t({ en: "Is this you?", es: "¿Te ves aquí?" })}
             title={t({
-              en: "Built for founders who can't afford the wrong tech bet",
-              es: "Para fundadores que no pueden fallar en su apuesta técnica",
+              en: "For founders and business owners who can't afford the wrong tech bet",
+              es: "Para fundadores y dueños de pymes que no pueden fallar en su apuesta técnica",
             })}
             id="fit-title"
             className="order-1 lg:order-none lg:mb-10"
@@ -52,7 +52,7 @@ export default function Fit() {
             <p className="max-w-[26ch] text-lead text-ink-1">
               {t({ en: "Sound familiar? Let's talk it through.", es: "¿Te suena? Hablémoslo." })}
             </p>
-            <BookingButton placement="fit" label={t({ en: "Book a call", es: "Agenda una llamada" })} size="md" cursorLock className="mt-6" />
+            <BookingButton variant="text" placement="fit" cursorLock className="mt-6" />
           </Reveal>
         </div>
 
@@ -60,18 +60,17 @@ export default function Fit() {
           {FIT_CARDS.map((card, i) => {
             const Icon = ICONS[card.icon] ?? Gauge;
             return (
-              <Reveal as="li" key={card.code} variants={cardVariants[i]} className="flex">
-                {/* Header pinned to the top, title + body to the bottom: cards in a row share one height
-                    (the grid stretches them), so the copy settles on a common baseline instead of floating. */}
-                <SpotlightCard className="flex w-full flex-col sm:p-8">
-                  <div className="flex items-center justify-between gap-4" aria-hidden="true">
-                    <span className="hud-label">{card.code}</span>
-                    <Icon size={20} strokeWidth={1.5} className="shrink-0 text-ink-3" />
-                  </div>
-                  <div className="mt-auto">
-                    <h3 className="mt-6 text-h4 text-ink-1">{card.title}</h3>
-                    <p className="mt-3 text-body text-ink-2">{card.body}</p>
-                  </div>
+              <Reveal as="li" key={card.key} variants={cardVariants[i]} className="flex">
+                {/* Copy starts at the top of every card (cards in a row share one height: the grid stretches
+                    them). The icon sits left of the title, centred on its first line (h-[1lh]). */}
+                <SpotlightCard className="w-full sm:p-8">
+                  <h3 className="flex items-start gap-3 text-h4 text-ink-1">
+                    <span aria-hidden="true" className="flex h-[1lh] shrink-0 items-center text-ion">
+                      <Icon size={20} strokeWidth={1.5} />
+                    </span>
+                    <span>{card.title}</span>
+                  </h3>
+                  <p className="mt-3 text-body text-ink-2">{card.body}</p>
                 </SpotlightCard>
               </Reveal>
             );

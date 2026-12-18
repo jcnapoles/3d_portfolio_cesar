@@ -64,7 +64,10 @@ export default function Hero() {
       rails={false}
       container={false}
       labelledBy="hero-title"
-      className="flex min-h-[max(720px,min(100svh,980px))] flex-col overflow-clip pt-[120px]"
+      // Below 768 the HUD row is hidden (HudRow), so the content starts higher. 96 px, not less: the compact eclipse
+      // reaches about 45 px above the content (hero.css), and its moon and bright inner corona must stay clear of the
+      // language switch and the menu button: the 56 px navbar above it is transparent at scroll 0.
+      className="flex min-h-[max(720px,min(100svh,980px))] flex-col overflow-clip pt-[96px] md:pt-[120px]"
     >
       <GalaxyStage anchorRef={discRef} />
       <HudRow />
@@ -85,7 +88,10 @@ export default function Hero() {
 
           <HeroHeadline ref={periodRef} className="mt-5" />
 
-          <p className="mt-6 max-w-[56ch] text-lead text-ink-2">{HERO_COPY.lead}</p>
+          {/* The second sentence is desktop / tablet only: on phones it would push the CTA under the fold. */}
+          <p className="mt-6 max-w-[56ch] text-lead text-ink-2">
+            {HERO_COPY.lead} <span className="max-md:hidden">{HERO_COPY.leadMore}</span>
+          </p>
 
           <div className="mt-10 flex flex-col items-stretch gap-4 md:flex-row md:items-center md:gap-3">
             <BookingButton

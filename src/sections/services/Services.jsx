@@ -37,7 +37,7 @@ const TILES = {
     Visual: Pipeline,
     layout: "stack",
     // The pipeline is a thin row: a shorter stage on mobile (stacked). Side by side with B (tablet, desktop) it
-    // keeps B's 232 px so the two titles line up.
+    // keeps B's 232 px so the two tiles keep the same rhythm (the titles sit above the stages).
     stageClassName: "h-[168px] md:h-[232px]",
     className: "md:col-span-2 lg:col-span-6",
     visualClassName: "max-w-[400px]",

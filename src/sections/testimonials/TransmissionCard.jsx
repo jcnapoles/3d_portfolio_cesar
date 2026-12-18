@@ -22,10 +22,12 @@ const SWEEP_DURATION = 0.5; // highlight sweep, EASE.out
 const SWEEP_AFTER_TEXT = 0.3; // the sweep starts once the (ease-out) text reveal has visually settled
 const SWEEP_AFTER_CARD = 0.32; // non-featured: after the card's own fade-up has settled
 
-/* The highlight band covers 84% of the inline box, sitting towards the baseline: at line-height 1.3 a full-height
+/* The highlight band covers 84% of the inline box, sitting towards the baseline: on tightly set lines a full-height
    band (font content area ~1.41em) would overlap the band of the line above it. */
 const MARK_BAND = "84%";
 const MARK_CLASS = "bg-transparent bg-g-gold-tint bg-no-repeat text-inherit [background-position:0_70%]";
+/* Featured quote: the highlighted phrase is also set heavier, so it stands out inside the long verbatim quote. */
+const MARK_STRONG_CLASS = "font-semibold";
 
 const markVariants = {
   hidden: { backgroundSize: `0% ${MARK_BAND}` },
@@ -130,21 +132,23 @@ function easeOutTimeAt(y) {
 }
 
 /**
- * Featured quote: words are inline-block spans (whitespace preserved inside each span, text-indent reset) so
- * they can rise. They are grouped into rendered lines by measuring offsetTop, and each line fades up 60 ms
- * after the previous one. The highlight is cut per word; one EASE.out sweep runs across all pieces in order,
- * and a highlighted space that ends a line is moved out of the mark so the band never overhangs the line end.
+ * Featured quote, set at lead size (it is a long, verbatim quote: never clamped, cut or reordered). Words are
+ * inline-block spans (whitespace preserved inside each span, text-indent reset) so they can rise. They are
+ * grouped into rendered lines by measuring offsetTop, and each line fades up 50 ms (LINE_STAGGER) after the
+ * previous one. The highlight is cut per word; one EASE.out sweep runs across all pieces in order, and a
+ * highlighted space that ends a line is moved out of the mark so the band never overhangs the line end.
  */
 /* Under reduced motion (including a runtime switch, which leaves Motion's in-flight non-transform animations
    running) the quote renders with plain elements in their final state: words in place, highlight at full size. */
 const STILL_MARK_STYLE = { backgroundSize: `100% ${MARK_BAND}` };
-function Mark({ still, timing, children }) {
+function Mark({ still, timing, strong = false, children }) {
+  const className = cn(MARK_CLASS, strong && MARK_STRONG_CLASS);
   return still ? (
-    <mark className={MARK_CLASS} style={STILL_MARK_STYLE}>
+    <mark className={className} style={STILL_MARK_STYLE}>
       {children}
     </mark>
   ) : (
-    <m.mark custom={timing} variants={markVariants} className={MARK_CLASS}>
+    <m.mark custom={timing} variants={markVariants} className={className}>
       {children}
     </m.mark>
   );
@@ -220,7 +224,7 @@ function FeaturedQuote({ quote, highlight, base, still }) {
 
   let offset = 0;
   return (
-    <blockquote ref={ref} className="mt-8 text-quote text-ink-1 lg:mt-10">
+    <blockquote ref={ref} className="mt-6 text-lead text-ink-1 md:mt-8 lg:mt-10">
       <p className="-indent-[.42em]">
         {parts.map((p, i) => {
           let timing = null;
@@ -236,7 +240,7 @@ function FeaturedQuote({ quote, highlight, base, still }) {
               {i === 0 ? OPEN_QUOTE : null}
               {p.pre}
               {p.mid ? (
-                <Mark still={still} timing={timing}>
+                <Mark still={still} timing={timing} strong>
                   {p.mid}
                 </Mark>
               ) : null}
@@ -279,7 +283,8 @@ function PlainQuote({ quote, highlight, base, still }) {
  * all run off that parent's hidden/show state. Under reduced motion (at load or switched at runtime) those parts
  * render as plain elements in their final state: text in place, waveform at rest (.15), highlight at full size.
  *
- * - featured: text-quote, 96 px photo, line fade-up then sweep.
+ * - featured: text-lead quote with a heavier highlight, 96 px photo (64 px and p-6 below 768), line fade-up then sweep.
+ * - The name is the LinkedIn link. Below 768 the header shows only "RX 0n · ORG".
  * - compact: the narrow side-by-side cards at >= 1280 (tighter header tracking, photo above the name).
  * - base: the card's stagger delay in seconds, added to every child animation.
  */
@@ -287,7 +292,7 @@ export default function TransmissionCard({ transmission: t, featured = false, co
   const { reduced } = useMotionPreference();
   const photo = testimonialPhotos[t.photo];
   return (
-    <SpotlightCard as="div" padding={featured ? "lg" : "md"} className={cn("flex w-full flex-col", compact && "xl:p-6", className)}>
+    <SpotlightCard as="div" padding={featured ? "lg" : "md"} className={cn("flex w-full flex-col", featured && "max-md:p-6", compact && "xl:p-6", className)}>
       {featured ? (
         <span
           aria-hidden="true"
@@ -297,7 +302,7 @@ export default function TransmissionCard({ transmission: t, featured = false, co
       ) : null}
       <figure className="flex h-full flex-col">
         <div aria-hidden="true" className={cn("flex flex-wrap items-center gap-x-[.6em] gap-y-1.5 font-mono text-hud-xs uppercase text-ink-3", compact && "xl:tracking-[.08em]")}>
-          <span>{tr({ en: "INCOMING TRANSMISSION ·", es: "TRANSMISIÓN ENTRANTE ·" })}</span>
+          <span className="max-md:hidden">{tr({ en: "INCOMING TRANSMISSION ·", es: "TRANSMISIÓN ENTRANTE ·" })}</span>
           <span>
             {t.rx} · {t.org}
           </span>
@@ -313,40 +318,31 @@ export default function TransmissionCard({ transmission: t, featured = false, co
         <figcaption
           className={cn(
             "mt-auto flex items-center gap-4",
-            featured ? "pt-10 lg:pt-12" : "pt-8",
+            featured ? "pt-8 md:pt-10 lg:pt-12" : "pt-8",
             compact && "xl:flex-col xl:items-start xl:gap-3"
           )}
         >
           <Picture
             image={photo}
             alt={t.name}
-            sizes={featured ? "96px" : "48px"}
+            sizes={featured ? "(min-width: 768px) 96px, 64px" : "48px"}
             className="block shrink-0"
-            imgClassName={cn("rounded-full object-cover ring-1 ring-ion/40", featured ? "size-24" : "size-12")}
+            imgClassName={cn("rounded-full object-cover ring-1 ring-ion/40", featured ? "size-16 md:size-24" : "size-12")}
           />
           <div className="min-w-0">
-            <p className="text-small font-semibold text-ink-1">{t.name}</p>
+            {/* The name is the LinkedIn link (the negative margin keeps the 44 px touch target out of the layout). */}
+            <p className="text-small font-semibold">
+              <ExternalLink
+                href={t.linkedin}
+                srHint={tr({ en: "(opens LinkedIn in a new tab)", es: "(abre LinkedIn en una pestaña nueva)" })}
+                className="coarse:-my-3 coarse:inline-block coarse:py-3"
+              >
+                {t.name}
+              </ExternalLink>
+            </p>
             <p className="text-small text-ink-2">
               {t.role}, {t.company}
             </p>
-            <ExternalLink
-              href={t.linkedin}
-              srHint={tr({ en: "(opens LinkedIn in a new tab)", es: "(abre LinkedIn en una pestaña nueva)" })}
-              className="mt-1 inline-block text-small coarse:inline-flex coarse:min-h-11 coarse:items-center"
-            >
-              {tr({
-                en: (
-                  <>
-                    LinkedIn<span className="sr-only"> profile of {t.name}</span>
-                  </>
-                ),
-                es: (
-                  <>
-                    <span className="sr-only">Perfil de </span>LinkedIn<span className="sr-only"> de {t.name}</span>
-                  </>
-                ),
-              })}
-            </ExternalLink>
           </div>
         </figcaption>
       </figure>

@@ -20,7 +20,7 @@
    honours scroll-padding, so a focused control is never parked beneath it. The 2026 edge tab sits in the gutter. */
 html[data-version="legacy"] { scroll-padding-bottom: 80px; }
 
-/* ---------- Era edge tab (2026 site, >= 1024) ---------- */
+/* ---------- Era edge tabs (2026 site, >= 1024): the 2024 switch and, under it, the previous-version link ---------- */
 /* Vertical label reading bottom-to-top, like the chapter rail on the right. */
 .cn-era-tab-text {
   writing-mode: vertical-rl;

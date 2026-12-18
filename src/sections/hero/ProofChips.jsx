@@ -4,8 +4,8 @@ import { cn } from "@/lib/cn";
 import { getProofChips } from "@/constants/hero";
 
 /**
- * Proof chips under the hero CTAs: mono ion value + plain label, each a link to its evidence. Closevibe leads.
- * Desktop: one wrapping row. Mobile: a 2 x 2 grid of stacked chips.
+ * Proof chips under the hero CTAs: mono ion value + plain label, each a link to its evidence. Two numeric chips
+ * (Sttok, FIATC). Desktop: one wrapping row. Mobile: two stacked chips side by side.
  * Fade up through .hero-in (hero.css). Start and step are CSS custom properties so the hero choreography can
  * retime them from hero.css without touching this file: --hero-chips-d / --hero-chips-dm (start, desktop / below
  * 1024 and repeat visits) and --hero-chips-step. Defaults match hero.css: 420 ms / 240 ms, 50 ms apart.

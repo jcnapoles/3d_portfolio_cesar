@@ -1,7 +1,6 @@
 import { useRef } from "react";
 import { ArrowDownRight, ArrowRight } from "lucide-react";
 import Section from "@/components/ui/Section";
-import SectionHeading from "@/components/ui/SectionHeading";
 import NumberTicker from "@/components/ui/NumberTicker";
 import Picture from "@/components/ui/Picture";
 import ScrambleText from "@/components/ui/ScrambleText";
@@ -85,7 +84,7 @@ const hudIndex = (i) => `TLM-${String(i).padStart(2, "0")}`;
 function StatValue({ cell }) {
   if (cell.kind === "text") {
     return (
-      <p className="mt-5 self-end text-ink-1">
+      <p className="self-end text-ink-1">
         <ScrambleText trigger="inview" text={cell.text} className="tlm-value-text block text-stat-text stretch-112" />
       </p>
     );
@@ -93,7 +92,7 @@ function StatValue({ cell }) {
   const negative = cell.value < 0;
   const sign = negative ? "−" : cell.prefix;
   return (
-    <p className="tlm-value mt-5 self-end whitespace-nowrap text-stat stretch-112 tabular text-ink-1">
+    <p className="tlm-value self-end whitespace-nowrap text-stat stretch-112 tabular text-ink-1">
       <span className="sr-only">{cell.display}</span>
       <span aria-hidden="true">
         {sign ? <span className="text-ion">{sign}</span> : null}
@@ -119,8 +118,10 @@ function CaptionText({ text, Icon, iconClassName }) {
   );
 }
 
-// Same box for links and plain captions (44 px tall on coarse pointers), so footers line up across cells.
-const CAPTION_BASE = "inline-block font-mono text-[12px] leading-5 text-ink-3 coarse:py-3";
+// Same box for links and plain captions (45 px tall on coarse pointers), so footers line up across cells.
+// Sans at text-small in ink-2: these are real facts (sources, links), so they read as text, not as HUD decoration.
+const CAPTION_NOTE = "inline-block text-small text-ink-2";
+const CAPTION_BASE = `${CAPTION_NOTE} coarse:py-3`;
 const CAPTION_LINK =
   "group/cap rounded-xs transition-colors duration-ui ease-ui hover:text-ink-1 focus-visible:text-ink-1 motion-off:transition-none";
 const CAPTION_ARROW =
@@ -150,7 +151,7 @@ function FeaturedCell() {
   return (
     <li className="tlm-feature tlm-in">
       <div className="flex items-start justify-between gap-4">
-        {/* Decorative HUD label, two stacked lines like the number cells; the content below says it in full. */}
+        {/* Decorative HUD label on two stacked lines; the content below says it in full. */}
         <p aria-hidden="true" className="hud-label">
           <span className="block">{hudIndex(1)}</span>
           <span className="mt-1.5 block">{FEATURED.hud}</span>
@@ -178,14 +179,18 @@ function FeaturedCell() {
 
       <div className="mt-6 lg:mt-7">
         <Ticks count={80} />
-        {/* Ruler to caption text: ~18 px like the number cells (whose caption sits on a taller line box). On coarse
-            pointers the link's own 12 px touch padding already adds the air, so the gap stays mt-3 there. */}
-        <div className="mt-4 flex flex-wrap items-baseline justify-between gap-x-6 coarse:mt-3">
-          <a href={FEATURED.caseStudy.href} aria-label={FEATURED.caseStudy.ariaLabel} className={cn(CAPTION_BASE, CAPTION_LINK)}>
+        {/* Ruler to caption: 12 px, like the number cells (same text-small line box). The case-study link is the
+            band's one ion link; on coarse pointers its 12 px touch padding adds the air. */}
+        <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-6">
+          <a
+            href={FEATURED.caseStudy.href}
+            aria-label={FEATURED.caseStudy.ariaLabel}
+            className="link-ion group/cap inline-block rounded-xs text-small coarse:py-3"
+          >
             <CaptionText text={FEATURED.caseStudy.text} Icon={ArrowRight} iconClassName={CAPTION_ARROW} />
           </a>
           {/* Plain note (not a control), so no 44 px touch box: it would only add height on phones. */}
-          <span className="inline-block font-mono text-[12px] leading-5 text-ink-3">
+          <span className={CAPTION_NOTE}>
             <CaptionText text={FEATURED.chat} Icon={ArrowDownRight} />
           </span>
         </div>
@@ -196,7 +201,7 @@ function FeaturedCell() {
 
 /**
  * 6.3 Telemetry band (#telemetry, chapter 00). Closevibe first (featured), then four honest numbers.
- * Each number cell: HUD label (aria-hidden, repeats the caption) / value / label / ruler / source caption.
+ * Each number cell: value / label / ruler / source caption (the caption shows once, under the ruler).
  */
 export default function Telemetry() {
   const cells = buildCells();
@@ -207,17 +212,14 @@ export default function Telemetry() {
 
   return (
     <Section id="telemetry" chapter="00" tone="band" labelledBy="telemetry-title">
-      <SectionHeading srOnly id="telemetry-title" title={t({ en: "Track record in numbers", es: "Trayectoria en cifras" })} />
+      {/* The band's one visible heading, at eyebrow size: the numbers stay the loudest thing here. */}
+      <h2 id="telemetry-title" className="hud-label mb-6 text-ink-2 lg:mb-8">
+        {t({ en: "Track record in numbers", es: "Trayectoria en cifras" })}
+      </h2>
       <ul ref={listRef} role="list" className="tlm-grid">
         <FeaturedCell />
         {cells.map((cell, i) => (
           <li key={cell.key} className={cn("tlm-cell tlm-in border-line", CELL_EDGES[i])}>
-            {/* HUD label "TLM-0n · CAPTION" set as two stacked lines (the line break is the separator), so a
-                long caption never breaks mid-label in a narrow cell. Decorative: the caption is repeated below. */}
-            <p aria-hidden="true" className="hud-label self-start">
-              <span className="block">{hudIndex(i + 2)}</span>
-              <span className="mt-1.5 block">{cell.caption}</span>
-            </p>
             <StatValue cell={cell} />
             <p className="mt-3 max-w-[28ch] text-small text-ink-2">{cell.label}</p>
             <div className="tlm-foot mt-6 self-start">

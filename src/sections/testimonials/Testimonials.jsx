@@ -24,9 +24,10 @@ const cardVariants = (delay, y) => ({
 
 /**
  * 6.9 Testimonials (#testimonials, chapter 05 TRANSMISSIONS). No marquee, no carousel.
+ * The featured card is the one flagged `featured` in TRANSMISSIONS (Eduardo Pino); the others keep the array order.
  * - >= 1024: featured card in columns 1-7 (sticky while the right column scrolls past); columns 8-12 hold
- *   Jorge full width, then the rest in pairs from 1280 px (a last card left alone in its row goes full width),
- *   stacked below that.
+ *   the first of the others full width, then the rest in pairs from 1280 px (a last card left alone in its row
+ *   goes full width), stacked below that.
  * - < 1024: featured first, then the others stacked.
  * Cards fade up with a 50 ms stagger where they sit side by side; on one column each enters on its own.
  */
@@ -44,8 +45,7 @@ export default function Testimonials() {
       <SectionHeading
         index="05"
         name={tr({ en: "TRANSMISSIONS", es: "TRANSMISIONES" })}
-        eyebrow={tr({ en: "Testimonials", es: "Testimonios" })}
-        title={tr({ en: "In their words", es: "En sus palabras" })}
+        title={tr({ en: "What the people I've worked with say", es: "Lo que dicen quienes han trabajado conmigo" })}
         lead={tr({
           en: "Leaders and teammates I've worked with. Every name links to LinkedIn.",
           es: "Responsables y compañeros con los que he trabajado. Cada nombre enlaza a LinkedIn.",
@@ -70,7 +70,8 @@ export default function Testimonials() {
       </div>
 
       <Reveal variants={ctaVariants} className="mt-12 lg:mt-16">
-        <BookingButton placement="testimonials" label={tr({ en: "Book a call", es: "Agendar llamada" })} cursorLock />
+        {/* Default label: the full "Book a 30-min call". */}
+        <BookingButton placement="testimonials" cursorLock />
       </Reveal>
     </Section>
   );

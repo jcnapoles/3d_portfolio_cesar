@@ -1,4 +1,5 @@
 // Services (spec 6.5, chapter 02 FLIGHT MODES). Copy is final.
+// The HUD row's plain label ("Services") comes from CHAPTERS (src/constants/site.js), so the heading has no eyebrow.
 // Proof lines are composed by ServiceTile from claims.js: a verified claim is the only way a number reaches a proof line.
 //
 // proof shape:
@@ -13,9 +14,8 @@ import { t } from "@/i18n";
 export const SERVICES_HEADING = {
   index: "02",
   name: t({ en: "FLIGHT MODES", es: "MODOS DE VUELO" }),
-  eyebrow: t({ en: "Services", es: "Servicios" }),
   title: t({ en: "Four ways I can help", es: "Cuatro formas de ayudarte" }),
-  lead: t({ en: "Pick the one that matches where you are today.", es: "Elige la que encaje con el punto en el que estás hoy." }),
+  lead: t({ en: "Part-time or per project. Pick the one that matches where you are today.", es: "A tiempo parcial o por proyecto. Elige la que encaje con el punto en el que estás hoy." }),
   id: "services-title",
 };
 
@@ -32,7 +32,7 @@ export const SERVICES = [
     }),
     get: [
       t({ en: "Tech strategy aligned with your product vision", es: "Estrategia tecnológica alineada con tu visión de producto" }),
-      t({ en: "Roadmap planning", es: "Planificación del roadmap" }),
+      t({ en: "Roadmap planning", es: "Planificación de la hoja de ruta" }),
       t({ en: "Vendor evaluations and technical audits", es: "Evaluación de proveedores y auditorías técnicas" }),
       t({ en: "A senior voice in every technical decision", es: "Una voz sénior en cada decisión técnica" }),
     ],
@@ -82,7 +82,8 @@ export const SERVICES = [
             }),
           },
         },
-        { claim: "isernUptime", text: t({ en: " 99.5% uptime at Isern.", es: " 99.5% de disponibilidad en Isern." }) },
+        // Decimal separator per language, like CLAIMS.isernUptime's display (99.5% / 99,5%).
+        { claim: "isernUptime", text: t({ en: " 99.5% uptime at Isern.", es: " 99,5% de disponibilidad en Isern." }) },
       ],
     },
   },
@@ -90,15 +91,15 @@ export const SERVICES = [
     key: "lead",
     title: t({ en: "Engineering Leadership", es: "Liderazgo de ingeniería" }),
     placement: "svc-lead",
-    cta: t({ en: "Level up my team", es: "Impulsa a mi equipo" }),
+    cta: t({ en: "Strengthen your team", es: "Refuerza tu equipo" }),
     for: t({
       en: "Teams that need standards, delivery rhythm and a senior lead.",
-      es: "Equipos que necesitan estándares, ritmo de entrega y un líder sénior.",
+      es: "Equipos que necesitan estándares, ritmo de entrega y un responsable técnico sénior.",
     }),
     get: [
-      t({ en: "Coding standards, code reviews and architectural decisions", es: "Estándares de código, code reviews y decisiones de arquitectura" }),
+      t({ en: "Coding standards, code reviews and architectural decisions", es: "Estándares de código, revisiones de código y decisiones de arquitectura" }),
       t({ en: "CI/CD and DevOps practices", es: "Prácticas de CI/CD y DevOps" }),
-      t({ en: "Agile delivery and stakeholder alignment", es: "Entrega ágil y alineación con stakeholders" }),
+      t({ en: "Agile delivery and stakeholder alignment", es: "Entrega ágil y alineación con dirección y negocio" }),
       t({ en: "Hiring support and technical interviews", es: "Apoyo en contratación y entrevistas técnicas" }),
     ],
     proof: {
@@ -112,7 +113,7 @@ export const SERVICES = [
     key: "build",
     title: t({ en: "0-to-1 Product Build", es: "Producto de 0 a 1" }),
     placement: "svc-build",
-    cta: t({ en: "Plan my build", es: "Planifica mi producto" }),
+    cta: t({ en: "Plan your build", es: "Planifica tu producto" }),
     for: t({
       en: "Founders who need an MVP or AI-powered product designed and shipped by someone who has done it themselves.",
       es: "Fundadores que necesitan un MVP o un producto con IA diseñado y lanzado por alguien que ya lo ha hecho por sí mismo.",

@@ -1,12 +1,10 @@
-// Section 6.4 Briefing (#fit). Copy is exactly as written in the spec.
+// Section 6.4 Briefing (#fit).
 // `icon` is a lucide-react export name, mapped to the component in src/sections/fit/Fit.jsx.
 import { t } from "@/i18n";
 
-const situation = (n) => t({ en: `SITUATION ${n}`, es: `SITUACIÓN ${n}` });
-
 export const FIT_CARDS = [
   {
-    code: situation("01"),
+    key: "scale",
     icon: "Gauge",
     title: t({ en: "Your MVP worked. Now it's creaking.", es: "Tu MVP funcionó. Ahora cruje." }),
     body: t({
@@ -15,7 +13,7 @@ export const FIT_CARDS = [
     }),
   },
   {
-    code: situation("02"),
+    key: "bets",
     icon: "Compass",
     title: t({ en: "Big technical bets, no technical partner.", es: "Grandes apuestas técnicas, sin socio técnico." }),
     body: t({
@@ -24,16 +22,16 @@ export const FIT_CARDS = [
     }),
   },
   {
-    code: situation("03"),
+    key: "delivery",
     icon: "GitBranch",
     title: t({ en: "Your team ships, but not predictably.", es: "Tu equipo entrega, pero sin previsibilidad." }),
     body: t({
-      en: "Without CI/CD, standards and reviews, every release feels like a gamble.",
-      es: "Sin CI/CD, estándares ni revisiones, cada release es una apuesta.",
+      en: "Without automated testing and deployment, shared standards and reviews, every release feels like a gamble.",
+      es: "Sin pruebas y despliegues automatizados, estándares comunes ni revisiones, cada lanzamiento es una apuesta.",
     }),
   },
   {
-    code: situation("04"),
+    key: "judgment",
     icon: "UsersRound",
     title: t({
       en: "You need CTO judgment before you need a full-time CTO.",

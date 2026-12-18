@@ -51,7 +51,8 @@ const RAIL_QUERY = "(min-width: 1360px)";
 /**
  * Mission rail (spec 6.16): a fixed chapter index on the right edge, >= 1360 only, hidden while the hero
  * is in view (it still appears when a link inside it receives keyboard focus). 11 ticks, the active one gold,
- * with a scrambled "{index} / {name}" label to its left. Each link has an sr-only "{index} {label}".
+ * with a scrambled "{index} / {LABEL}" to its left: the chapter's plain label ("SERVICES"), not its themed name.
+ * Each link has an sr-only "{index} {label}".
  */
 export default function MissionRail() {
   const wide = useMediaQuery(RAIL_QUERY);
@@ -80,7 +81,7 @@ export default function MissionRail() {
           <div className="rail-label-track" style={{ transform: `translate3d(0, ${activeIdx * ROW + ROW / 2}px, 0)` }}>
             <div className="rail-label -translate-y-1/2 whitespace-nowrap">
               <span className="font-mono text-hud-xs uppercase text-ink-2">
-                <ScrambleText key={active.index} text={`${active.index} / ${active.name}`} trigger="mount" duration={300} />
+                <ScrambleText key={active.index} text={`${active.index} / ${active.label.toUpperCase()}`} trigger="mount" duration={300} />
               </span>
             </div>
           </div>

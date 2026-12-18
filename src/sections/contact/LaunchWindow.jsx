@@ -3,9 +3,12 @@ import Button from "@/components/ui/Button";
 import BookingButton from "@/components/ui/BookingButton";
 import HudIndex from "@/components/ui/HudIndex";
 import Reveal from "@/components/ui/Reveal";
-import { ANCHORS } from "@/constants/site";
+import { ANCHORS, CHAPTERS } from "@/constants/site";
 import { t } from "@/i18n";
 import LaunchPortrait from "./LaunchPortrait";
+
+// Same HUD row as SectionHeading: "10 / plain label", the themed name ("OPEN CHANNEL") quiet at the right end.
+const CHAPTER = CHAPTERS.find((c) => c.id === "contact");
 
 /**
  * 10a Launch window: Cesar's portrait in orbit in front of an eclipse afterglow sits above the headline (its
@@ -20,7 +23,7 @@ export default function LaunchWindow({ eclipseRef }) {
 
   return (
     <div className="flex flex-col items-center text-center">
-      <HudIndex index="10" name={t({ en: "OPEN CHANNEL", es: "CANAL ABIERTO" })}className="mb-6 lg:mb-8" />
+      <HudIndex index={CHAPTER.index} name={CHAPTER.label} right={CHAPTER.name} className="mb-6 lg:mb-8" />
 
       <LaunchPortrait eclipseRef={eclipseRef} active={ctaActive} />
 
@@ -68,7 +71,7 @@ export default function LaunchWindow({ eclipseRef }) {
       </Reveal>
 
       <p className="mt-5 text-small text-ink-3">
-        {t({ en: "30 minutes. Bring your hardest tech question.", es: "30 minutos. Trae tu pregunta técnica más difícil." })}
+        {t({ en: "You leave with a clear next step.", es: "Sales con un siguiente paso claro." })}
       </p>
     </div>
   );

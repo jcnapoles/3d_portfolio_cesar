@@ -161,30 +161,33 @@ function CoreList({ items }) {
 function Proof({ text }) {
   return (
     <div className="panel-blueprint mt-6 p-rule">
-      <p className="hud-label">{t({ en: "Proof", es: "Pruebas" })}</p>
+      <p className="hud-label">{t({ en: "Proof", es: "Experiencia real" })}</p>
       <p className="mt-2 text-small text-ink-2">{highlightCompanies(text)}</p>
     </div>
   );
 }
 
 /* Layouts
-   - feature (A): mobile stacked; md+: text left, visual right (full-width tile). On desktop the stage is a fixed
-     320 px band, vertically centred on the copy; it clips the CommandNode's range rings.
-   - stack (B, C): always stacked.
-   - wide (D): mobile stacked; md+: text left, visual right. */
+   - feature (A): mobile stacked (visual, then the copy); md+: text left, visual right (full-width tile). On desktop
+     the stage is a fixed 320 px band, vertically centred on the copy; it clips the CommandNode's range rings.
+   - stack (B, C): always stacked, with the intro (title + "For:" line) above the visual.
+   - wide (D): mobile stacked, intro above the visual; md+: text left (intro, then the rest), visual right, centred
+     on both text rows. */
 const LAYOUT = {
   feature: {
     card: "md:grid md:grid-cols-2 md:gap-x-8 lg:gap-x-12",
     header: "md:col-span-2",
+    intro: "",
     stage: "md:col-start-2 md:row-start-2 md:mt-0 md:self-center lg:h-[320px] lg:overflow-clip lg:rounded-md",
     body: "md:col-start-1 md:row-start-2",
   },
-  stack: { card: "", header: "", stage: "", body: "flex-1" },
+  stack: { card: "", header: "", intro: "", stage: "", body: "flex-1" },
   wide: {
     card: "md:grid md:grid-cols-12 md:gap-x-8 lg:gap-x-12",
     header: "md:col-span-12",
-    stage: "md:col-span-6 md:col-start-7 md:row-start-2 md:mt-0 md:self-center",
-    body: "md:col-span-6 md:col-start-1 md:row-start-2",
+    intro: "md:col-span-6 md:col-start-1 md:row-start-2",
+    stage: "md:col-span-6 md:col-start-7 md:row-span-2 md:row-start-2 md:mt-0 md:self-center",
+    body: "md:col-span-6 md:col-start-1 md:row-start-3",
   },
 };
 
@@ -221,6 +224,19 @@ export default function ServiceTile({
   const proofText = useMemo(() => composeProof(service.proof), [service.proof]);
   const L = LAYOUT[layout] ?? LAYOUT.stack;
 
+  // B, C, D: the title and the "For:" line come before the visual at every width. A keeps them in its copy column.
+  const introFirst = layout !== "feature";
+  const intro = (
+    <div className={introFirst ? cn("mt-6", L.intro) : undefined}>
+      <h3 id={titleId} className="text-h3 stretch-105 text-ink-1">
+        {service.title}
+      </h3>
+      <p className="mt-3 text-body text-ink-2">
+        <span className="text-ink-1">{t({ en: "For:", es: "Para:" })}</span> {service.for}
+      </p>
+    </div>
+  );
+
   return (
     <m.div
       ref={wrapRef}
@@ -246,19 +262,17 @@ export default function ServiceTile({
           ) : null}
         </header>
 
+        {introFirst ? intro : null}
+
         <div ref={visualRef} aria-hidden="true" className={cn("svc-stage mt-6", STAGE[layout], L.stage, stageClassName)}>
           <div className={cn("relative w-full", visualClassName)}>
             <Visual active={active} />
           </div>
         </div>
 
-        <div className={cn("mt-6 flex flex-col", L.body)}>
-          <h3 id={titleId} className="text-h3 stretch-105 text-ink-1">
-            {service.title}
-          </h3>
-          <p className="mt-3 text-body text-ink-2">
-            <span className="text-ink-1">{t({ en: "For:", es: "Para:" })}</span> {service.for}
-          </p>
+        {/* After an intro-first visual the list below brings its own top margin. */}
+        <div className={cn("flex flex-col", !introFirst && "mt-6", L.body)}>
+          {introFirst ? null : intro}
 
           {service.featured ? <CoreList items={service.get} /> : <Deliverables items={service.get} />}
 

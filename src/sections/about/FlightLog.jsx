@@ -22,16 +22,29 @@ const TRANSFORM_TIMING = { duration: 500, easing: "cubic-bezier(0.16, 1, 0.3, 1)
 const SPIN_TIMING = { duration: 500, easing: "cubic-bezier(0.16, 1, 0.3, 1)" };
 const OPACITY_TIMING = { duration: 250, easing: "ease-out" };
 
-const TOTAL = CAREER.length;
 const pad2 = (n) => String(n).padStart(2, "0");
-const ROWS = CAREER.map((row, index) => ({ ...row, index }));
-const RECENT = ROWS.filter((row) => !row.earlier);
-const EARLIER = ROWS.filter((row) => row.earlier);
+// Display order: current and recent roles (open), then the two disclosures: earlier roles and own products.
+// `index` is the row's position in that order (it matches DOM order and keys the year rail). The rail counter
+// numbers roles across both role groups ("LOG 03 / 11") and own products on their own ("PRODUCT 02 / 04").
+const ROLE_ROWS = CAREER.filter((row) => !row.own);
+const OWN_ROWS = CAREER.filter((row) => row.own);
+const ROWS = [
+  ...ROLE_ROWS.filter((row) => !row.earlier),
+  ...ROLE_ROWS.filter((row) => row.earlier),
+].map((row, i) => ({ ...row, seq: i + 1, total: ROLE_ROWS.length }))
+  .concat(OWN_ROWS.map((row, i) => ({ ...row, seq: i + 1, total: OWN_ROWS.length })))
+  .map((row, index) => ({ ...row, index }));
+const RECENT = ROWS.filter((row) => !row.earlier && !row.own);
+const EARLIER = ROWS.filter((row) => row.earlier && !row.own);
+const OWN = ROWS.filter((row) => row.own);
 const ROW_STAGGER = staggerParent({ stagger: 0.045 });
+const DISCLOSURE_SUMMARY =
+  "ml-8 mt-6 inline-flex min-h-11 items-center gap-3 rounded-pill border border-line-strong bg-white/[.04] px-5 py-2 text-button stretch-105 text-ink-1 transition-colors duration-ui ease-ui hover:border-ink-3 hover:bg-white/[.07] lg:ml-12";
 
 /** Desktop year rail (decorative, aria-hidden: every date is also in the rows as plain text). */
 function YearRail({ index, animate }) {
-  const year = CAREER[index].year;
+  const row = ROWS[index];
+  const year = row.year;
   const text = String(year);
   return (
     <div aria-hidden="true" className="sticky top-[120px]">
@@ -56,7 +69,7 @@ function YearRail({ index, animate }) {
         </span>
       </div>
       <p className="hud-label mt-5 tabular">
-        {t({ en: "LOG", es: "BITÁCORA" })} {pad2(index + 1)} / {pad2(TOTAL)}
+        {row.own ? t({ en: "PRODUCT", es: "PRODUCTO" }) : t({ en: "LOG", es: "BITÁCORA" })} {pad2(row.seq)} / {pad2(row.total)}
       </p>
     </div>
   );
@@ -67,21 +80,27 @@ function LogRow({ row, onToggle }) {
   return (
     <RevealItem as="li" data-fl-row="" data-fl-index={row.index} className="relative pl-8 lg:pl-12">
       <span data-fl-node="" aria-hidden="true" className="fl-node" />
-      <div className={cn("fl-body flex gap-4 lg:gap-6", row.index > 0 && "border-t border-line")}>
-        <div className="grid size-14 shrink-0 place-items-center rounded-md border border-line bg-space-800">
+      {/* Below 640 px the 36 px logo sits inline with the company heading and the rest spans the full width;
+          from 640 px the 56 px logo is a left column beside heading and body. */}
+      <div
+        className={cn(
+          "fl-body grid grid-cols-[36px_minmax(0,1fr)] gap-x-3 sm:grid-cols-[56px_minmax(0,1fr)] sm:gap-x-4 lg:gap-x-6",
+          row.index > 0 && "border-t border-line"
+        )}
+      >
+        <div className="grid size-9 place-items-center rounded-md border border-line bg-space-800 sm:row-span-2 sm:size-14">
           {logo ? <Picture image={logo} alt="" className="grid place-items-center" imgClassName="fl-logo-img" /> : null}
         </div>
-        <div className="min-w-0 flex-1">
-          <div className="flex flex-col gap-1 lg:flex-row lg:flex-wrap lg:items-baseline lg:gap-x-3 lg:gap-y-0.5 lg:pr-32">
-            <h4 className="text-h4 text-ink-1">{row.role}</h4>
-            <p className="text-small text-ink-2">{row.company}</p>
-            <p className="font-mono text-[13px] leading-[1.4] tabular text-ink-3 lg:ml-auto">{row.dates}</p>
-          </div>
+        <h4 className="flex min-h-9 min-w-0 items-center text-h4 text-ink-1 sm:block sm:min-h-0 lg:pr-32">{row.company}</h4>
+        <div className="col-span-2 min-w-0 sm:col-span-1 sm:col-start-2">
+          <p className="mt-2 text-small text-ink-2 sm:mt-1 lg:pr-32">
+            {row.role} <span className="whitespace-nowrap tabular">· {row.dates}</span>
+          </p>
           <p className="mt-2 text-body text-ink-1">{row.impact}</p>
           <details className="disclosure group/fd" onToggle={onToggle}>
             <summary className="fl-details-summary mt-3 inline-flex items-center gap-2 rounded-sm text-small text-ink-2 transition-colors duration-ui ease-ui hover:text-ink-1 coarse:min-h-11 lg:mt-0">
               <span>
-                {t({ en: "Details", es: "Detalles" })}<span className="sr-only">: {row.role}, {row.company}</span>
+                {t({ en: "Details", es: "Detalles" })}<span className="sr-only">: {row.company}, {row.role}</span>
               </span>
               <span
                 aria-hidden="true"
@@ -211,7 +230,7 @@ export default function FlightLog() {
   }, []);
 
   return (
-    <div className="mt-24 lg:mt-36">
+    <div className="mt-16 lg:mt-24">
       <h3 className="text-h3 text-ink-1">{t({ en: "Where I've led and built", es: "Dónde he liderado y construido" })}</h3>
       <div className="mt-10 lg:mt-14 lg:grid lg:grid-cols-12 lg:gap-6">
         <div className="hidden lg:col-span-3 lg:block">
@@ -228,8 +247,8 @@ export default function FlightLog() {
             ))}
           </Reveal>
           <details className="disclosure group/early" onToggle={onToggle}>
-            <summary className="ml-8 mt-6 inline-flex h-11 items-center gap-3 rounded-pill border border-line-strong bg-white/[.04] px-5 text-button stretch-105 text-ink-1 transition-colors duration-ui ease-ui hover:border-ink-3 hover:bg-white/[.07] lg:ml-12">
-              <span>{t({ en: "Show earlier roles (2012–2021)", es: "Ver puestos anteriores (2012–2021)" })}</span>
+            <summary className={DISCLOSURE_SUMMARY}>
+              <span>{t({ en: "Show earlier roles (2012–2024)", es: "Ver puestos anteriores (2012–2024)" })}</span>
               <Plus
                 size={16}
                 strokeWidth={2}
@@ -239,6 +258,24 @@ export default function FlightLog() {
             </summary>
             <Reveal as="ol" variants={ROW_STAGGER} className="pt-4">
               {EARLIER.map((row) => (
+                <LogRow key={row.index} row={row} onToggle={onToggle} />
+              ))}
+            </Reveal>
+          </details>
+          <details className="disclosure group/own" onToggle={onToggle}>
+            <summary className={DISCLOSURE_SUMMARY}>
+              <span>
+                {t({ en: "Show my own products", es: "Ver mis productos propios" })} ({OWN.length})
+              </span>
+              <Plus
+                size={16}
+                strokeWidth={2}
+                aria-hidden="true"
+                className="shrink-0 group-open/own:rotate-45 motion-ok:transition-transform motion-ok:duration-ui motion-ok:ease-ui"
+              />
+            </summary>
+            <Reveal as="ol" variants={ROW_STAGGER} className="pt-4">
+              {OWN.map((row) => (
                 <LogRow key={row.index} row={row} onToggle={onToggle} />
               ))}
             </Reveal>
