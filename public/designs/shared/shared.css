@@ -1,0 +1,202 @@
+/*
+ * Shared styles for the static design pages and the versions hub: theme toggle (.cn-tt), version menu (.cn-vm)
+ * and the logo tone helpers. Everything is drawn from the --cn-ui-* custom properties below.
+ *
+ * A host page maps them to its own tokens on :root / html, for example
+ *   html { --cn-ui-bg: var(--card); --cn-ui-fg: var(--ink); --cn-ui-line: var(--line); --cn-ui-accent: var(--accent); }
+ * The defaults here sit inside :where() (zero specificity), so any host rule wins whatever the load order.
+ *
+ *   --cn-ui-bg       panel and button surface
+ *   --cn-ui-fg       text and icons
+ *   --cn-ui-muted    secondary text (tags, heading); must keep 4.5:1 on --cn-ui-bg
+ *   --cn-ui-line     borders
+ *   --cn-ui-hover    row / button hover surface
+ *   --cn-ui-accent   current-version marker and focus ring
+ *   --cn-ui-shadow   panel shadow
+ *   --cn-ui-radius   corner radius of button and panel (rows use a smaller one derived from it)
+ *   --cn-ui-font     font family of the controls (default: inherit)
+ *   --cn-ui-size     font size of the controls (default .875rem)
+ *   --cn-ui-z        z-index of the open panel (default 60)
+ */
+:where(html) {
+  --cn-ui-bg: #ffffff;
+  --cn-ui-fg: #14161c;
+  --cn-ui-muted: #555c6b;
+  --cn-ui-line: #d5d9e2;
+  --cn-ui-hover: rgba(20, 22, 28, 0.06);
+  --cn-ui-accent: #2b50f0;
+  --cn-ui-shadow: 0 18px 48px -18px rgba(15, 20, 35, 0.35), 0 2px 6px rgba(15, 20, 35, 0.08);
+  --cn-ui-radius: 10px;
+  --cn-ui-font: inherit;
+  --cn-ui-size: 0.875rem;
+  --cn-ui-z: 60;
+}
+:where(html[data-theme="dark"]) {
+  --cn-ui-bg: #141821;
+  --cn-ui-fg: #f1f3f8;
+  --cn-ui-muted: #a3aabb;
+  --cn-ui-line: #2f3750;
+  --cn-ui-hover: rgba(255, 255, 255, 0.08);
+  --cn-ui-accent: #93a8ff;
+  --cn-ui-shadow: 0 18px 48px -16px rgba(0, 0, 0, 0.7), 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* Native form controls and scrollbars follow the theme. */
+html[data-theme="light"] { color-scheme: light; }
+html[data-theme="dark"] { color-scheme: dark; }
+
+/* ------------------------------------------------------------ theme toggle */
+.cn-tt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 11px;
+  margin: 0;
+  border: 1px solid var(--cn-ui-line);
+  border-radius: var(--cn-ui-radius);
+  background: var(--cn-ui-bg);
+  color: var(--cn-ui-fg);
+  font: inherit;
+  font-family: var(--cn-ui-font);
+  font-size: var(--cn-ui-size);
+  line-height: 1;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.cn-tt:hover { background-image: linear-gradient(var(--cn-ui-hover), var(--cn-ui-hover)); }
+.cn-tt:focus-visible,
+.cn-vm__btn:focus-visible,
+.cn-vm__panel a:focus-visible {
+  outline: 2px solid var(--cn-ui-accent);
+  outline-offset: 2px;
+}
+.cn-tt__icon { flex: none; display: block; }
+/* The icon shows the theme you would switch to: a sun while dark, a moon while light. */
+html[data-theme="dark"] .cn-tt__icon--moon,
+html:not([data-theme="dark"]) .cn-tt__icon--sun { display: none; }
+
+/* ------------------------------------------------------------ version menu */
+.cn-vm {
+  position: relative;
+  display: inline-block;
+  font-family: var(--cn-ui-font);
+  font-size: var(--cn-ui-size);
+  line-height: 1.3;
+  text-align: left;
+}
+.cn-vm__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 13px;
+  margin: 0;
+  border: 1px solid var(--cn-ui-line);
+  border-radius: var(--cn-ui-radius);
+  background: var(--cn-ui-bg);
+  color: var(--cn-ui-fg);
+  font: inherit;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.cn-vm__btn:hover,
+.cn-vm[data-open] .cn-vm__btn { background-image: linear-gradient(var(--cn-ui-hover), var(--cn-ui-hover)); }
+.cn-vm__icon, .cn-vm__chev { flex: none; display: block; }
+.cn-vm[data-open] .cn-vm__chev { transform: rotate(180deg); }
+/* data-compact on the placeholder: icon-only button (the label stays for assistive tech). */
+.cn-vm[data-compact] .cn-vm__label {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+.cn-vm[data-compact] .cn-vm__chev { display: none; }
+.cn-vm[data-compact] .cn-vm__btn { min-width: 44px; justify-content: center; padding: 0 11px; }
+
+.cn-vm__panel {
+  position: absolute;
+  z-index: var(--cn-ui-z);
+  top: calc(100% + 8px);
+  right: 0;
+  width: max-content;
+  min-width: 264px;
+  max-width: min(320px, calc(100vw - 24px));
+  padding: 8px;
+  border: 1px solid var(--cn-ui-line);
+  border-radius: calc(var(--cn-ui-radius) + 4px);
+  background: var(--cn-ui-bg);
+  color: var(--cn-ui-fg);
+  box-shadow: var(--cn-ui-shadow);
+}
+.cn-vm__panel[hidden] { display: none; }
+/* data-align="left" on the placeholder anchors the panel to the button's left edge; data-drop="up" opens upward
+   (footers). shared.js flips either one by itself when the panel would leave the viewport. */
+.cn-vm[data-align="left"]:not([data-flip-x]) .cn-vm__panel,
+.cn-vm:not([data-align="left"])[data-flip-x] .cn-vm__panel { left: 0; right: auto; }
+.cn-vm[data-drop="up"]:not([data-flip-y]) .cn-vm__panel,
+.cn-vm:not([data-drop="up"])[data-flip-y] .cn-vm__panel { top: auto; bottom: calc(100% + 8px); }
+
+.cn-vm__heading {
+  margin: 0;
+  padding: 6px 10px 8px;
+  color: var(--cn-ui-muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+.cn-vm__list { list-style: none; margin: 0; padding: 0; }
+.cn-vm__list li { margin: 0; padding: 0; }
+.cn-vm__list li::before, .cn-vm__list li::marker { content: none; }
+.cn-vm__link,
+.cn-vm__all {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 44px;
+  padding: 6px 10px;
+  border-radius: max(4px, calc(var(--cn-ui-radius) - 3px));
+  color: var(--cn-ui-fg);
+  text-decoration: none;
+  font-weight: 500;
+}
+.cn-vm__link:hover,
+.cn-vm__all:hover { background: var(--cn-ui-hover); color: var(--cn-ui-fg); text-decoration: none; }
+.cn-vm__tag { color: var(--cn-ui-muted); font-size: 0.8125rem; font-weight: 400; white-space: nowrap; }
+.cn-vm__link[aria-current="page"] { box-shadow: inset 2px 0 0 var(--cn-ui-accent); background: var(--cn-ui-hover); }
+.cn-vm__link[aria-current="page"] .cn-vm__tag { color: var(--cn-ui-fg); }
+.cn-vm__all {
+  margin-top: 6px;
+  border-top: 1px solid var(--cn-ui-line);
+  border-radius: 0 0 max(4px, calc(var(--cn-ui-radius) - 3px)) max(4px, calc(var(--cn-ui-radius) - 3px));
+  justify-content: flex-start;
+  gap: 6px;
+}
+.cn-vm__all[aria-current="page"] { color: var(--cn-ui-muted); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .cn-vm__chev { transition: transform 0.16s ease; }
+  .cn-vm[data-open] .cn-vm__panel { animation: cn-vm-in 0.14s ease-out; }
+}
+@keyframes cn-vm-in { from { opacity: 0; transform: translateY(-4px); } }
+@media (forced-colors: active) {
+  .cn-tt, .cn-vm__btn, .cn-vm__panel { border-color: ButtonText; }
+  .cn-vm__link[aria-current="page"] { outline: 1px solid Highlight; outline-offset: -1px; }
+}
+
+/* ------------------------------------------------------------- logo tones
+ * Some logo files are drawn for one background only. Mark the <img> with the tone of the ARTWORK:
+ *   data-logo-tone="light"  light artwork (white wordmark): turned into a dark silhouette on the light theme
+ *   data-logo-tone="dark"   dark artwork (black wordmark):  turned into a white silhouette on the dark theme
+ * Logos that work on both tones get no attribute. Inside a block that keeps one tone in both themes, set
+ * data-surface="dark" | "light" on that block and the logos follow the block instead of the page theme.
+ */
+html[data-theme="light"] img[data-logo-tone="light"] { filter: brightness(0); opacity: 0.82; }
+html[data-theme="dark"] img[data-logo-tone="dark"] { filter: brightness(0) invert(1); opacity: 0.88; }
+html[data-theme] [data-surface="dark"] img[data-logo-tone="light"],
+html[data-theme] [data-surface="light"] img[data-logo-tone="dark"] { filter: none; opacity: 1; }
+html[data-theme] [data-surface="dark"] img[data-logo-tone="dark"] { filter: brightness(0) invert(1); opacity: 0.88; }
+html[data-theme] [data-surface="light"] img[data-logo-tone="light"] { filter: brightness(0); opacity: 0.82; }

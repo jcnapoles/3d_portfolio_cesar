@@ -9,6 +9,13 @@ import { LOCALE, t } from "@/i18n";
 const PREVIOUS_VERSION_URL = LOCALE === "es" ? "/v2/es/" : "/v2/";
 const PREVIOUS_VERSION_LABEL = t({ en: "View the previous version", es: "Ver la versión anterior" });
 
+/**
+ * The versions hub: a static page (public/versions), one per language, that lists every version and design of the
+ * site. Explicit file form so the link works on the Vite dev server and on Netlify alike.
+ */
+const ALL_VERSIONS_URL = LOCALE === "es" ? "/versions/es/index.html" : "/versions/index.html";
+const ALL_VERSIONS_LABEL = t({ en: "All versions and designs", es: "Todas las versiones y diseños" });
+
 /** 'loading' while the 2024 chunk is fetched or the warp runs, 'error' after a failed fetch, else 'idle'. */
 const stateOf = (status) => (status === "loading" || status === "warping" ? "loading" : status === "error" ? "error" : "idle");
 
@@ -51,8 +58,8 @@ export function EraIcon({ size = 20, tone = "ink", className }) {
 /**
  * 2026 site, >= 1024 px: a vertical edge tab on the left, mirroring the chapter rail on the right. It is 36 px wide,
  * inside the container's 40 px gutter, so it never covers content. Hover / keyboard focus slides out a
- * "View the 2024 site" label. Stacked under it, a second tab links to the previous version (/v2/). Below 1024 both
- * live in the mobile menu and the footer (VersionSwitchLink, PreviousVersionLink).
+ * "View the 2024 site" label. Stacked under it, a second tab links to the versions hub (/versions/). Below 1024 the
+ * entries live in the mobile menu and the footer (VersionSwitchLink, PreviousVersionLink, AllVersionsLink).
  */
 export function VersionPill() {
   const { status, switchTo, preload } = useVersion();
@@ -90,10 +97,14 @@ export function VersionPill() {
           </span>
         ) : null}
       </button>
-      {/* Second tab, same language: a plain link to the archived previous version (PREVIOUS_VERSION_URL). */}
+      {/* Second tab, same language: a plain link to the versions hub (ALL_VERSIONS_URL), which lists the previous
+          version and every alternative design. */}
       <a
-        href={PREVIOUS_VERSION_URL}
-        aria-label={t({ en: "View the previous version of this site", es: "Ver la versión anterior de esta web" })}
+        href={ALL_VERSIONS_URL}
+        aria-label={t({
+          en: "All versions and designs of this site",
+          es: "Versiones y diseños de esta web: ver todos",
+        })}
         className={cn(
           "cn-era-tab cn-era-trigger pointer-events-auto relative flex w-9 flex-col items-center gap-3 rounded-r-md",
           "border border-l-0 border-line-strong bg-space-900/[.92] py-4 text-ink-2 shadow-hi-top",
@@ -101,12 +112,25 @@ export function VersionPill() {
         )}
       >
         <EraIcon size={18} />
-        <span className="cn-era-tab-text font-mono text-hud-xs uppercase">{t({ en: "Previous version", es: "Versión anterior" })}</span>
+        <span className="cn-era-tab-text font-mono text-hud-xs uppercase">{t({ en: "All versions", es: "Versiones" })}</span>
         <span aria-hidden="true" className="cn-era-tip text-small font-medium text-ink-1">
-          {PREVIOUS_VERSION_LABEL}
+          {ALL_VERSIONS_LABEL}
         </span>
       </a>
     </div>
+  );
+}
+
+/**
+ * Plain link to the versions hub, for the mobile menu and the footer, next to PreviousVersionLink.
+ * A full page load of a static page. Styling comes from the host.
+ */
+export function AllVersionsLink({ className, iconSize = 16 }) {
+  return (
+    <a href={ALL_VERSIONS_URL} className={cn("cn-era-trigger text-left", className)}>
+      <EraIcon size={iconSize} />
+      <span>{ALL_VERSIONS_LABEL}</span>
+    </a>
   );
 }
 

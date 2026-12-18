@@ -8,6 +8,8 @@ import { PERSON } from "@/constants/site";
 const SIZE = 320;
 const FREEZE_AFTER_MS = 700; // reduced motion: let the map texture land, then hold one static frame
 const QUIET_MS = 180; // create the globe once no scroll event has arrived for this long
+// cobe centres longitude lng at phi = PI - (lng in radians - PI / 2); a little less, so the marker drifts to the centre.
+const START_PHI = Math.PI - ((PERSON.coords[1] * Math.PI) / 180 - Math.PI / 2) - 0.35;
 
 /** Free the GPU context of a canvas we are done with (a fresh canvas is mounted for the next globe). */
 const loseContext = (canvas) => {
@@ -76,7 +78,8 @@ export default function Globe({ className }) {
       if (cancelled || !canvas.isConnected) return;
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       const size = canvas.clientWidth || SIZE;
-      let phi = 0.35;
+      // Start with Europe facing the visitor, so the Tarragona marker is in view from the first frame.
+      let phi = START_PHI;
       let painted = false;
 
       try {
@@ -84,13 +87,15 @@ export default function Globe({ className }) {
           devicePixelRatio: dpr,
           width: size * dpr,
           height: size * dpr,
-          phi: 0.35,
-          theta: 0.25,
+          phi: START_PHI,
+          theta: 0.3,
           dark: 1,
-          diffuse: 1.1,
-          mapSamples: 16000,
-          mapBrightness: 2.2,
-          baseColor: [0.1, 0.12, 0.18],
+          // Bright enough to read as Earth on the dark card: lit land dots over a visible blue-grey sphere.
+          diffuse: 2.2,
+          mapSamples: 20000,
+          mapBrightness: 7,
+          mapBaseBrightness: 0.06,
+          baseColor: [0.34, 0.42, 0.6],
           markerColor: [0.957, 0.722, 0.376],
           glowColor: [0.96, 0.72, 0.38],
           markers: [{ location: PERSON.coords, size: 0.06 }],
