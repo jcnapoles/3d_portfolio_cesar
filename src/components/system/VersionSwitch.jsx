@@ -97,26 +97,7 @@ export function VersionPill() {
           </span>
         ) : null}
       </button>
-      {/* Second tab, same language: a plain link to the versions hub (ALL_VERSIONS_URL), which lists the previous
-          version and every alternative design. */}
-      <a
-        href={ALL_VERSIONS_URL}
-        aria-label={t({
-          en: "All versions and designs of this site",
-          es: "Versiones y diseños de esta web: ver todos",
-        })}
-        className={cn(
-          "cn-era-tab cn-era-trigger pointer-events-auto relative flex w-9 flex-col items-center gap-3 rounded-r-md",
-          "border border-l-0 border-line-strong bg-space-900/[.92] py-4 text-ink-2 shadow-hi-top",
-          "transition-colors duration-ui ease-ui hover:border-ink-3 hover:text-ink-1 focus-visible:text-ink-1"
-        )}
-      >
-        <EraIcon size={18} />
-        <span className="cn-era-tab-text font-mono text-hud-xs uppercase">{t({ en: "All versions", es: "Versiones" })}</span>
-        <span aria-hidden="true" className="cn-era-tip text-small font-medium text-ink-1">
-          {ALL_VERSIONS_LABEL}
-        </span>
-      </a>
+      {/* Every other version is in the floating "Versions" menu (public/versions/switcher.js, loaded by index.html). */}
     </div>
   );
 }
