@@ -37,7 +37,7 @@ BUL = '•'   # WinAnsi bullet
 TITLE, AUTHOR = 'Cesar Napoles — CV', 'Cesar Napoles'   # PDF metadata
 # PDF /CreationDate and /ModDate as (unix time, UTC offset in hours); ReportLab also seeds the /ID from it.
 # Fixed so unchanged content rebuilds byte-identically; None stamps the current local time.
-PDF_DATE = (1792045359.3803434, 2)                     # 2026-10-15 08:22:39 +02:00
+PDF_DATE = (1797552140.9268644, 1)                     # 2026-12-18 +01:00
 
 NAME = 'CESAR NAPOLES'
 HEADLINE = 'CTO & Senior Technical Lead  |  Full Stack Engineer'
@@ -68,6 +68,7 @@ JOBS = [  # newest first
         'Audited the platform and turned the findings into a <b>prioritized engineering backlog</b>, a bilingual technical wiki and a load-test go/no-go gate.',
         'Moved card checkout to <b>PCI SAQ-A hosted payments</b> with server-side reconciliation of orphaned orders.',
         'Leading the <b>ticket-inventory partner integration</b>: catalog sync, signed webhooks, authorize-confirm-capture checkout and refunds behind feature flags.',
+        'Grew the automated test suite to <b>20,000+ test cases</b> across the backend, storefront and producer console, guarded by <b>20 CI workflows</b> (secret scanning, PR validation, end-to-end smoke tests, canary deploys).',
     ], stack='Node.js, Express, TypeScript, Prisma, PostgreSQL, Next.js, Expo, Terraform, AWS (ECS, ALB, ElastiCache, Lambda), GitHub Actions'),
     dict(company='Closevibe, S.L. · Tarragona, Spain', location='Bellvei, Tarragona | Spain | closevibe.com',
          role='CTO & Technical Co-Founder', dates=('Nov 2025', 'Present'), bullets=[
@@ -84,6 +85,7 @@ JOBS = [  # newest first
         "Audited the platform and built a <b>bilingual technical wiki</b> (architecture, ADRs, runbooks) as the engineering team's source of truth.",
         "Driving the core's <b>migration to a hexagonal architecture</b> behind feature flags, with a flag + test + documentation Definition of Done enforced in CI.",
         'Built <b>Payment Links end to end</b>: hosted Next.js checkout, merchant refunds and card, ACH and wire payment rails, ready for rollout behind feature flags.',
+        'Led the team to <b>11,000+ automated backend tests</b>, 1,000+ end-to-end test cases and <b>30+ CI/CD workflows</b>, with <b>100+ production releases</b> behind a health gate with automatic rollback, on PHP 8.3 and Laravel 13.',
     ], stack='Laravel, PHP, MySQL (AWS RDS), Next.js, React Native (Expo), Playwright, pytest, Terraform, AWS (ECS/Fargate), GitHub Actions'),
     dict(company='CaixaBank Tech · Barcelona, Spain', location='Barcelona | Spain', role='Senior Technical Lead',
          dates=('Oct 2024', 'Present'), bullets=[
