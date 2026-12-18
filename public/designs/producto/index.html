@@ -1,0 +1,1502 @@
+<!DOCTYPE html>
+<html lang="en" data-design="producto" data-native-theme="dark" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem("cn:design-theme")}catch(e){}if(t!=="light"&&t!=="dark"){t=d.getAttribute("data-native-theme");if(t!=="light"&&t!=="dark")t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}d.setAttribute("data-theme",t)})();</script>
+<title>Cesar Napoles · Fractional CTO</title>
+<meta name="description" content="Fractional CTO for startups and SMEs. Strategy, architecture and teams that ship.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://cesarnapoles.com/">
+<meta name="theme-color" content="#0B0D12" id="themeColor">
+
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/mona-sans-latin-standard.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/designs/shared/shared.css">
+<style>
+/* ---------- Fonts (self-hosted) ---------- */
+@font-face{font-family:"Mona Sans Variable";font-weight:200 900;font-stretch:75% 125%;font-display:swap;src:url("/fonts/mona-sans-latin-standard.woff2") format("woff2-variations")}
+@font-face{font-family:"Geist Mono Variable";font-weight:100 900;font-display:swap;src:url("/fonts/geist-mono-latin-wght.woff2") format("woff2-variations")}
+
+/* ---------- Colour tokens: every colour of the page lives in these two blocks ---------- */
+html[data-theme="light"]{
+  --bg:#FFFFFF; --bg-alt:#F4F5F8; --bg-band:#EEF0FA; --bg-hero:#F8F8FD; --rail-bg:#FFFFFF; --footer-bg:#F4F5F8;
+  --card:#FFFFFF; --card-2:#F1F3F8; --feat-bg:#F0EFFE; --feat-line:#D5D1FA; --feat-glow:rgba(108,77,242,.16);
+  --ink:#0D1017; --ink-2:#434A5A; --ink-3:#5C6476;
+  --line:#E2E5EC; --line-strong:#C9CED9; --line-ctl:#7A8192;
+  --accent:#2B50F0; --accent-soft:rgba(43,80,240,.09); --accent-line:rgba(43,80,240,.3);
+  --ok:#07663D; --ok-soft:rgba(7,102,61,.1);
+  --violet:#5B3FD6; --violet-soft:rgba(108,77,242,.1);
+  --focus:#2B50F0;
+  --grad:linear-gradient(100deg,#6C4DF2 0%,#2B50F0 100%);
+  --grad-text:linear-gradient(100deg,#5B3FD6,#2B50F0);
+  --on-accent:#FFFFFF;
+  --btn-inset:rgba(255,255,255,.25); --btn-glow:rgba(60,80,240,.45); --btn-glow-hover:rgba(60,80,240,.6);
+  --hover:rgba(13,16,23,.05);
+  --nav-on:rgba(43,80,240,.1);
+  --grid-line:rgba(13,16,23,.05); --hero-glow:rgba(84,92,246,.15);
+  --pcard-a:#FFFFFF; --pcard-b:#F6F7FC; --photo-a:rgba(108,77,242,.3); --photo-b:rgba(43,80,240,.1); --win-dot:rgba(13,16,23,.2);
+  --shadow-lg:0 40px 80px -44px rgba(24,30,80,.4);
+  --mark:rgba(108,77,242,.16); --mark-feat:rgba(108,77,242,.2);
+  --shot-bg:#E9ECF2;
+  --ui-hover:rgba(13,16,23,.06);
+  --ui-shadow:0 18px 48px -18px rgba(15,20,35,.35),0 2px 6px rgba(15,20,35,.08);
+}
+html[data-theme="dark"]{
+  --bg:#0B0D12; --bg-alt:#0F1218; --bg-band:#12151E; --bg-hero:#0B0D12; --rail-bg:#0B0D12; --footer-bg:#08090D;
+  --card:#141821; --card-2:#1A1F2A; --feat-bg:#171A2B; --feat-line:rgba(160,150,255,.28); --feat-glow:rgba(108,77,242,.4);
+  --ink:#F2F4F8; --ink-2:#B7BDCB; --ink-3:#959CAE;
+  --line:rgba(255,255,255,.1); --line-strong:rgba(255,255,255,.2); --line-ctl:#6B7386;
+  --accent:#93A8FF; --accent-soft:rgba(120,145,255,.14); --accent-line:rgba(147,168,255,.38);
+  --ok:#4FE0A2; --ok-soft:rgba(79,224,162,.13);
+  --violet:#BFB0FF; --violet-soft:rgba(160,140,255,.16);
+  --focus:#9DB0FF;
+  --grad:linear-gradient(100deg,#6C4DF2 0%,#2B50F0 100%);
+  --grad-text:linear-gradient(100deg,#C3B6FF,#8FA6FF);
+  --on-accent:#FFFFFF;
+  --btn-inset:rgba(255,255,255,.25); --btn-glow:rgba(60,80,240,.75); --btn-glow-hover:rgba(60,80,240,.9);
+  --hover:rgba(255,255,255,.06);
+  --nav-on:rgba(120,145,255,.16);
+  --grid-line:rgba(255,255,255,.045); --hero-glow:rgba(84,92,246,.34);
+  --pcard-a:#171B26; --pcard-b:#10131B; --photo-a:rgba(108,77,242,.55); --photo-b:rgba(43,80,240,.18); --win-dot:rgba(255,255,255,.2);
+  --shadow-lg:0 40px 80px -40px rgba(0,0,0,.9);
+  --mark:rgba(140,150,255,.24); --mark-feat:rgba(140,150,255,.3);
+  --shot-bg:#0F1218;
+  --ui-hover:rgba(255,255,255,.08);
+  --ui-shadow:0 18px 48px -16px rgba(0,0,0,.7),0 2px 6px rgba(0,0,0,.4);
+}
+html{
+  --sans:"Mona Sans Variable",Arial,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Geist Mono Variable",ui-monospace,"Cascadia Mono","Courier New",monospace;
+  --r-s:8px; --r-m:12px; --r-l:18px;
+  --rail:264px;
+  --sec:clamp(56px,7vw,96px);
+  /* shared.css controls (theme toggle, version menu) */
+  --cn-ui-bg:var(--card); --cn-ui-fg:var(--ink); --cn-ui-muted:var(--ink-3); --cn-ui-line:var(--line-ctl);
+  --cn-ui-hover:var(--ui-hover); --cn-ui-accent:var(--focus); --cn-ui-shadow:var(--ui-shadow);
+  --cn-ui-radius:10px; --cn-ui-size:.875rem; --cn-ui-z:60;
+}
+
+/* ---------- Base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:76px}
+body{margin:0;font-family:var(--sans);font-size:1rem;line-height:1.62;background:var(--bg);color:var(--ink);overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+picture{display:block}
+h1,h2,h3,h4,p,ul,ol,figure,blockquote,dl,dd{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-80px;z-index:100;background:var(--card);color:var(--ink);border:1px solid var(--line-ctl);padding:12px 16px;border-radius:8px;font-weight:600}
+.skip:focus{top:12px}
+/* Focus rings of full-bleed controls inside clipped cards are drawn inside, so overflow:hidden cannot cut them. */
+details.more>summary:focus-visible,.pcard__proof a:focus-visible{outline-offset:-3px}
+.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.i--s{width:16px;height:16px}
+.mono{font-family:var(--mono);font-size:.875rem;letter-spacing:0;color:var(--ink-3)}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---------- Shell: rail + content ---------- */
+.progress{position:fixed;inset:0 0 auto 0;height:3px;z-index:90;pointer-events:none}
+.progress span{display:block;height:100%;background:var(--grad);transform-origin:0 50%;transform:scaleX(0)}
+.rail{position:sticky;top:0;z-index:50;background:var(--rail-bg);border-bottom:1px solid var(--line)}
+.rail__bar{position:relative;display:flex;align-items:center;gap:8px;height:60px;padding:0 16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:650;letter-spacing:-.01em;margin-right:auto;min-height:44px;min-width:0}
+.brand__mark{width:30px;height:30px;flex:none;border-radius:8px;background:var(--grad);display:grid;place-items:center;font-size:.875rem;font-weight:700;color:var(--on-accent);letter-spacing:0}
+.brand small{display:block;font-size:.875rem;font-weight:450;color:var(--ink-3);line-height:1.2}
+.brand b{display:block;line-height:1.2;font-weight:650;white-space:nowrap}
+.rail__tools{display:flex;align-items:center;gap:8px}
+.lang{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 10px;border:1px solid var(--line-ctl);border-radius:10px;background:var(--card);color:var(--ink);font-size:.875rem;font-weight:600;line-height:1;text-decoration:none}
+.lang:hover{background-image:linear-gradient(var(--ui-hover),var(--ui-hover))}
+[data-version-menu]>a:only-child{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;font-size:.875rem;font-weight:600}
+.menu-btn{width:44px;height:44px;flex:none;display:grid;place-items:center;background:transparent;border:1px solid var(--line-ctl);border-radius:10px;cursor:pointer}
+.menu-btn .i-close{display:none}
+.rail.is-open .menu-btn .i-open{display:none}
+.rail.is-open .menu-btn .i-close{display:block}
+.rail__nav{display:none;padding:4px 16px 20px;max-height:calc(100vh - 60px);max-height:calc(100dvh - 60px);overflow-y:auto}
+.rail.is-open .rail__nav{display:block}
+.rail__label{font-size:.875rem;color:var(--ink-3);padding:14px 12px 6px}
+.rail__list a{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 12px;border-radius:9px;text-decoration:none;color:var(--ink-2);font-size:1rem;font-weight:500}
+.rail__list a .n{font-family:var(--mono);font-size:.875rem;color:var(--ink-3);width:22px}
+.rail__list a:hover{background:var(--hover);color:var(--ink)}
+.rail__list a[aria-current="true"]{background:var(--nav-on);color:var(--ink)}
+.rail__list a[aria-current="true"] .n{color:var(--accent)}
+.rail__foot{margin-top:16px;padding:16px 12px 0;border-top:1px solid var(--line);display:grid;gap:12px}
+.rail__prefs{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.rail__prefs .lang{padding:0 14px}
+.status{display:inline-flex;align-items:flex-start;gap:10px;min-height:44px;font-size:.875rem;line-height:1.4;color:var(--ink-2);text-decoration:none}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--ok);flex:none;margin-top:5px;box-shadow:0 0 0 4px var(--ok-soft)}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 22px;border-radius:11px;font-weight:620;font-size:1rem;line-height:1.2;text-decoration:none;border:1px solid transparent;cursor:pointer;text-align:center;transition:transform .15s ease,box-shadow .15s ease,background-color .15s ease}
+.btn--primary{background:var(--grad);color:var(--on-accent);box-shadow:0 1px 0 var(--btn-inset) inset,0 8px 24px -10px var(--btn-glow)}
+.btn--primary:hover{transform:translateY(-1px);box-shadow:0 1px 0 var(--btn-inset) inset,0 12px 28px -10px var(--btn-glow-hover)}
+.btn--ghost{border-color:var(--line-ctl);color:var(--ink);background:transparent}
+.btn--ghost:hover{background:var(--accent-soft)}
+.btn--sm{min-height:44px;padding:0 16px;font-size:.9375rem}
+.btn--block{width:100%}
+.tlink{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;color:var(--accent);text-decoration:underline;text-decoration-color:var(--accent-line);text-underline-offset:4px}
+.tlink:hover{text-decoration-color:currentColor}
+
+/* ---------- Sections ---------- */
+.sec{background:var(--bg);color:var(--ink);padding-block:var(--sec)}
+.sec--alt{background:var(--bg-alt)}
+.sec--band{background:var(--bg-band);border-block:1px solid var(--line)}
+.wrap{max-width:1120px;margin-inline:auto;padding-inline:clamp(20px,4vw,40px)}
+.head{display:grid;gap:14px;margin-bottom:clamp(28px,4vw,44px);max-width:760px}
+.tag{display:inline-flex;align-items:center;gap:8px;justify-self:start;font-size:.875rem;font-weight:600;color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent-line);padding:4px 12px;border-radius:999px;line-height:1.5}
+h2{font-size:clamp(1.75rem,1.25rem + 2vw,2.625rem);line-height:1.1;letter-spacing:-.028em;font-weight:640;text-wrap:balance}
+h3{font-size:1.25rem;line-height:1.25;letter-spacing:-.015em;font-weight:620}
+.lead{font-size:clamp(1.0625rem,1rem + .35vw,1.1875rem);color:var(--ink-2);max-width:62ch}
+p{max-width:70ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-l);padding:clamp(20px,2.4vw,28px);min-width:0}
+.grid{display:grid;gap:16px}
+.grid>*{min-width:0}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:clamp(28px,4vw,40px)}
+.cta-row p{font-weight:600;font-size:1.0625rem}
+.cta-row .now{flex-basis:100%;font-weight:500;color:var(--ink-2)}
+.chip{display:inline-flex;align-items:center;font-size:.875rem;line-height:1.4;padding:3px 10px;border-radius:999px;border:1px solid var(--line-strong);color:var(--ink-2);background:var(--card)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;background:var(--bg-hero);padding-block:clamp(36px,5vw,72px) 0;overflow:hidden;isolation:isolate;border-bottom:1px solid var(--line)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(120% 90% at 75% 10%,#000 0%,transparent 70%);mask-image:radial-gradient(120% 90% at 75% 10%,#000 0%,transparent 70%)}
+.hero::after{content:"";position:absolute;z-index:-1;right:-10%;top:-30%;width:70%;height:90%;background:radial-gradient(closest-side,var(--hero-glow),transparent 70%)}
+.hero__grid{display:grid;gap:36px;align-items:center}
+.hero__grid>*,.svc>*,.nums>*,.contact>*{min-width:0}
+.eyebrow{font-family:var(--mono);font-size:.875rem;color:var(--accent);letter-spacing:.04em}
+.hero .status{border:1px solid var(--line-ctl);border-radius:999px;padding:9px 16px 9px 14px;min-height:44px;align-items:center;margin-bottom:22px;background:var(--hover)}
+.hero .status .dot{margin-top:0}
+h1{font-size:clamp(2.5rem,1.3rem + 4.6vw,4.25rem);line-height:1;letter-spacing:-.04em;font-weight:660;margin-top:14px;text-wrap:balance}
+h1 .sub{display:block;margin-top:.45em;font-size:.46em;line-height:1.15;letter-spacing:-.02em;font-weight:500;background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:var(--accent);-webkit-text-fill-color:transparent}
+.hero .lead{margin-top:22px;max-width:58ch}
+.hero .lead + .lead{margin-top:10px}
+.hero__cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.micro{margin-top:12px;font-size:.9375rem;color:var(--ink-3)}
+
+.pcard{background:linear-gradient(180deg,var(--pcard-a),var(--pcard-b));border:1px solid var(--line-strong);border-radius:22px;overflow:hidden;box-shadow:var(--shadow-lg);max-width:440px;width:100%;justify-self:center}
+.pcard__top{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:.875rem;color:var(--ink-2)}
+.pcard__top i{width:9px;height:9px;border-radius:50%;background:var(--win-dot)}
+.pcard__top span{margin-left:6px}
+.pcard__photo{position:relative;background:radial-gradient(90% 90% at 50% 100%,var(--photo-a),var(--photo-b) 55%,transparent 80%);padding:18px 18px 0;display:flex;justify-content:center}
+.pcard__photo picture{width:min(78%,300px)}
+.pcard__photo img{width:100%}
+.pcard__rows{border-top:1px solid var(--line)}
+.pcard__rows li{display:flex;justify-content:space-between;gap:12px;padding:11px 16px;font-size:.9375rem;border-bottom:1px solid var(--line)}
+.pcard__rows li span:last-child{color:var(--ink-3);text-align:right}
+.pcard__proof{display:grid;grid-template-columns:1fr 1fr}
+.pcard__proof a{display:block;padding:14px 16px;text-decoration:none;min-height:44px;min-width:0}
+.pcard__proof a + a{border-left:1px solid var(--line)}
+.pcard__proof a:hover{background:var(--hover)}
+.pcard__proof b{display:block;font-size:1.25rem;letter-spacing:-.02em;line-height:1.2}
+.pcard__proof span{display:block;font-size:.875rem;color:var(--ink-3);line-height:1.35;margin-top:2px}
+
+.logos{margin-top:clamp(36px,5vw,64px);border-top:1px solid var(--line);padding-block:22px 26px}
+.logos p{font-size:.9375rem;color:var(--ink-3);margin-bottom:16px}
+.logos ul{display:flex;flex-wrap:wrap;align-items:center;gap:18px clamp(22px,3.4vw,40px)}
+.logos .lk{display:inline-flex;align-items:center;gap:8px;font-weight:650;font-size:1.125rem;letter-spacing:-.02em;color:var(--ink)}
+
+/* ---------- Numbers ---------- */
+.nums{display:grid;gap:16px}
+.feat{background:var(--feat-bg);border-radius:var(--r-l);padding:clamp(22px,2.6vw,30px);display:flex;flex-direction:column;gap:14px;border:1px solid var(--feat-line);position:relative;overflow:hidden}
+.feat::after{content:"";position:absolute;right:-30%;bottom:-60%;width:90%;height:120%;background:radial-gradient(closest-side,var(--feat-glow),transparent 70%);pointer-events:none}
+.feat>*{position:relative;z-index:1}
+.feat__top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:.9375rem;color:var(--ink-2)}
+.live{display:inline-flex;align-items:center;gap:8px;color:var(--ok);font-weight:600;font-size:.875rem;background:var(--ok-soft);padding:3px 10px;border-radius:999px}
+.live::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.feat__big{font-size:clamp(1.75rem,1.3rem + 1.6vw,2.375rem);font-weight:640;letter-spacing:-.03em;line-height:1.08}
+.feat p{color:var(--ink-2)}
+.feat .feat__big{color:var(--ink)}
+.feat__mark{display:flex;align-items:center;gap:10px;font-weight:600}
+.feat .tlink{margin-top:auto}
+.statgrid{display:grid;grid-template-columns:repeat(2,1fr);border:1px solid var(--line);border-radius:var(--r-l);overflow:hidden;background:var(--line);gap:1px}
+.stat{background:var(--card);padding:clamp(16px,2vw,24px);min-width:0}
+.stat b{display:block;font-size:clamp(1.75rem,1.3rem + 1.4vw,2.5rem);font-weight:650;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.stat b i{font-style:normal;color:var(--accent)}
+.stat p{margin-top:10px;font-size:.9375rem;line-height:1.45;color:var(--ink-2)}
+.stat small{display:block;margin-top:8px;font-family:var(--mono);font-size:.875rem;color:var(--ink-3)}
+
+/* ---------- Fit ---------- */
+.fit{grid-template-columns:1fr}
+.fit .card{display:grid;gap:10px;align-content:start}
+.ico{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-line);margin-bottom:6px}
+.fit p,.card p{color:var(--ink-2)}
+
+/* ---------- Tabs ---------- */
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{min-height:46px;padding:8px 16px;border-radius:10px;border:1px solid var(--line-ctl);background:var(--card);color:var(--ink-2);font-weight:600;font-size:1rem;cursor:pointer;display:inline-flex;align-items:center;gap:10px;text-align:left;line-height:1.25}
+.tab:hover{border-color:var(--accent);color:var(--ink)}
+.tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.tab .count{font-family:var(--mono);font-size:.875rem;color:var(--ink-3)}
+.tab[aria-selected="true"] .count{color:inherit;opacity:.85}
+[role="tabpanel"]{margin-top:16px}
+[role="tabpanel"][hidden]{display:none}
+
+/* Services */
+.svc{display:grid;gap:16px}
+.svc .tabs{display:grid;grid-template-columns:1fr 1fr;align-content:start}
+.svc .tab{width:100%;padding:12px 14px;align-items:flex-start}
+.svc .tab .i{margin-top:1px}
+.svc [role="tabpanel"]{margin-top:0}
+.svc__panel{display:grid;gap:22px}
+.svc__panel h3{font-size:1.5rem;display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px}
+.kv{display:grid;gap:6px}
+.kv dt,.label{font-size:.875rem;font-weight:650;color:var(--ink-3);letter-spacing:.02em;text-transform:uppercase}
+.card .label,.proof .label,.more__in .label{color:var(--ink-3);margin-top:0}
+.kv dd{color:var(--ink);font-size:1.0625rem}
+.checks{display:grid;gap:10px;margin-top:8px}
+.checks li{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start;font-size:1.0625rem}
+.checks .i{color:var(--accent);margin-top:3px}
+.proof{background:var(--card-2);border-radius:var(--r-m);padding:16px 18px;border-left:3px solid var(--accent)}
+.proof p{color:var(--ink);margin-top:4px}
+
+/* Process */
+.facts{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:var(--r-l);background:var(--line);gap:1px;overflow:hidden;margin-bottom:24px}
+.facts div{background:var(--card);padding:16px 18px;min-width:0}
+.facts dt{font-size:.875rem;color:var(--ink-3)}
+.facts dd{font-weight:620;font-size:1.0625rem;line-height:1.35;margin-top:2px}
+.steps{border-top:1px solid var(--line-strong)}
+.steps li{display:grid;gap:4px 24px;padding:18px 0;border-bottom:1px solid var(--line)}
+.steps .k{font-family:var(--mono);font-size:.875rem;color:var(--accent);font-weight:600}
+.steps h3{font-size:1.1875rem}
+.steps p{color:var(--ink-2)}
+
+/* AI delivery */
+.clients{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
+.client{display:flex;align-items:center;gap:14px;border:1px solid var(--line);background:var(--card);border-radius:var(--r-m);padding:12px 16px;min-width:0}
+.client b{display:block;line-height:1.3}
+.client span{display:block;font-size:.9375rem;color:var(--ink-2);line-height:1.4}
+.subhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;margin:32px 0 14px}
+.subhead h3{font-size:1.25rem}
+.subhead span{font-size:.9375rem;color:var(--ink-3)}
+.flow{display:grid;gap:12px}
+.flow li{background:var(--card);border:1px solid var(--line);border-radius:var(--r-m);padding:18px;display:grid;gap:8px;align-content:start;min-width:0}
+.flow .top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:.875rem;font-weight:650;padding:3px 10px;border-radius:999px;line-height:1.4}
+.badge--x{background:var(--violet-soft);color:var(--violet)}
+.badge--ai{background:var(--accent-soft);color:var(--accent)}
+.badge--auto{background:var(--ok-soft);color:var(--ok)}
+.flow h4{font-size:1.1875rem;line-height:1.25;letter-spacing:-.01em;font-weight:620}
+.flow p{color:var(--ink-2);font-size:1rem}
+.outcomes{display:grid;gap:0 32px;border-top:1px solid var(--line)}
+.outcomes li{display:grid;grid-template-columns:40px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:start}
+.outcomes .arrow{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+.outcomes .arrow.down{background:var(--ok-soft);color:var(--ok)}
+.outcomes b{display:block}
+.outcomes p{color:var(--ink-2);font-size:1rem}
+
+/* ---------- Cases ---------- */
+.cases{display:grid;gap:16px}
+.case{display:flex;flex-direction:column;gap:14px;padding:0;overflow:hidden}
+.case__body{padding:clamp(20px,2.4vw,28px) clamp(20px,2.4vw,28px) 0;display:grid;gap:12px}
+.case__meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-size:.9375rem;color:var(--ink-3)}
+.case__meta b{color:var(--ink);font-weight:650}
+.metric{font-size:clamp(3.25rem,2rem + 5vw,5.25rem);font-weight:680;letter-spacing:-.05em;line-height:.95;color:var(--accent);background:var(--grad-text);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-variant-numeric:tabular-nums;padding-bottom:.06em;width:fit-content;max-width:100%}
+.case .metric-label{font-size:1.0625rem;font-weight:620;line-height:1.35;color:var(--ink)}
+.case h3{font-size:1.1875rem;color:var(--ink)}
+.case .res{color:var(--ink-2)}
+details.more{border-top:1px solid var(--line);margin-top:auto}
+summary{cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+details.more>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:0 clamp(20px,2.4vw,28px);font-weight:620;color:var(--accent)}
+details.more>summary:hover{background:var(--accent-soft)}
+details[open]>summary .chev{transform:rotate(180deg)}
+.chev{transition:transform .2s ease}
+.more__in{padding:6px clamp(20px,2.4vw,28px) 24px;display:grid;gap:16px}
+.more__in ol{display:grid;gap:8px;counter-reset:a;margin-top:6px}
+.more__in ol li{counter-increment:a;display:grid;grid-template-columns:26px 1fr;gap:8px;color:var(--ink-2)}
+.more__in ol li::before{content:counter(a);font-family:var(--mono);font-size:.875rem;color:var(--accent);font-weight:600;line-height:1.85}
+.q{border-left:3px solid var(--accent);padding-left:16px}
+.q p{font-size:1.0625rem;color:var(--ink)}
+.q footer{margin-top:8px;font-size:.9375rem;color:var(--ink-3)}
+.q footer a{color:var(--accent);font-weight:600;display:inline-flex;align-items:center;min-height:44px}
+
+/* ---------- Testimonials ---------- */
+.tgrid{display:grid;gap:16px}
+.t{display:flex;flex-direction:column;gap:18px}
+.t blockquote p{color:var(--ink);font-size:1.0625rem;max-width:none}
+.t mark,.q mark{background:var(--mark);color:inherit;padding:.06em .18em;border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.who{display:flex;align-items:center;gap:14px;margin-top:auto}
+.who img{border-radius:50%;width:56px;height:56px;object-fit:cover;border:1px solid var(--line-strong)}
+.who picture{flex:none}
+.who a{font-weight:650;display:inline-flex;align-items:center;gap:6px;min-height:44px;text-underline-offset:4px;text-decoration-color:var(--line-ctl)}
+.who span{display:block;font-size:.9375rem;color:var(--ink-3);line-height:1.4}
+.t--feat{background:var(--feat-bg);border-color:var(--feat-line);position:relative;overflow:hidden}
+.t--feat blockquote p{font-size:clamp(1.125rem,1rem + .7vw,1.375rem);line-height:1.5;letter-spacing:-.01em}
+.t--feat mark{background:var(--mark-feat)}
+.t--feat .qm{color:var(--accent);width:34px;height:34px}
+
+/* ---------- About + career ---------- */
+.about{display:grid;gap:28px;align-items:start}
+.about__photo{display:flex;align-items:center;gap:18px}
+.about__photo img{width:132px;height:132px;border-radius:24px;object-fit:cover;border:1px solid var(--line-strong)}
+.about__photo picture{flex:none}
+.about__photo b{display:block;font-size:1.125rem}
+.about__photo span{display:block;color:var(--ink-3);font-size:.9375rem}
+.bio{display:grid;gap:16px}
+.bio p{font-size:1.0625rem;color:var(--ink-2)}
+.bio strong{color:var(--ink);font-weight:650}
+.links{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin-top:8px}
+.career{margin-top:clamp(36px,5vw,56px)}
+.career>h3{font-size:1.5rem;margin-bottom:16px}
+.roles{border-top:1px solid var(--line-strong)}
+.role{border-bottom:1px solid var(--line)}
+.role>summary{display:grid;grid-template-columns:1fr 24px;gap:4px 16px;padding:16px 4px;align-items:start}
+.role>summary:hover{background:var(--accent-soft)}
+.role .when{font-family:var(--mono);font-size:.875rem;color:var(--ink-3);grid-column:1/-1}
+.role .what{display:block;min-width:0}
+.role .what b{font-size:1.125rem;font-weight:650;letter-spacing:-.01em}
+.role .what span{color:var(--ink-3);font-size:1rem}
+.role .what .desc{display:block;color:var(--ink-2);margin-top:4px;font-size:1rem;max-width:70ch}
+.role .chev{margin-top:4px;color:var(--ink-3)}
+.role ul{padding:0 4px 20px;display:grid;gap:8px}
+.role ul li{position:relative;padding-left:20px;color:var(--ink-2);font-size:1rem;max-width:78ch}
+.role ul li::before{content:"";position:absolute;left:2px;top:.72em;width:7px;height:2px;background:var(--accent)}
+
+/* ---------- Projects ---------- */
+.pgrid{display:grid;gap:16px;grid-template-columns:1fr}
+.proj{padding:0;overflow:hidden;display:flex;flex-direction:column;border-color:var(--line-strong)}
+.proj__img{border-bottom:1px solid var(--line-strong);background:var(--shot-bg);aspect-ratio:16/10}
+.proj__img picture{height:100%}
+.proj__img img{width:100%;height:100%;object-fit:cover;object-position:top}
+.proj__b{padding:18px 20px 12px;display:grid;gap:8px;flex:1;align-content:start}
+.proj__h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px}
+.proj__h h3{font-size:1.1875rem}
+.proj__h .n{font-family:var(--mono);font-size:.875rem;color:var(--ink-3);margin-right:6px;font-weight:500}
+.st{font-size:.875rem;font-weight:650;display:inline-flex;align-items:center;gap:6px;color:var(--ok)}
+.st::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.st--pre{color:var(--ink-3)}
+.proj p{font-size:1rem;color:var(--ink-2)}
+.proj .meta{font-size:.875rem;color:var(--ink-3)}
+.proj__f{display:flex;flex-wrap:wrap;gap:0 20px;padding:0 20px 10px}
+
+/* ---------- Stack ---------- */
+.stack{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r-l);overflow:hidden}
+.stack>div{background:var(--card);padding:18px 20px;display:grid;gap:10px;align-content:start;min-width:0}
+.stack h3{font-size:.875rem;letter-spacing:.06em;color:var(--ink-3);font-weight:650}
+.stack .chip{background:var(--card-2)}
+.foot-note{margin-top:16px;font-size:.9375rem;color:var(--ink-3);max-width:none}
+
+/* ---------- FAQ ---------- */
+.faq{display:grid;gap:0 32px;align-items:start}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{display:grid;grid-template-columns:1fr 24px;gap:16px;align-items:center;min-height:60px;padding:12px 0;font-weight:630;font-size:1.0625rem;line-height:1.35}
+.faq summary:hover{color:var(--accent)}
+.faq details p{padding:0 40px 20px 0;color:var(--ink-2)}
+.faq__col{border-top:1px solid var(--line-strong)}
+
+/* ---------- Contact ---------- */
+.contact{display:grid;gap:36px;align-items:start}
+.contact h2{font-size:clamp(2rem,1.3rem + 3vw,3.25rem);line-height:1.05;margin-top:14px}
+.contact h2 em{font-style:normal;background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:var(--accent);-webkit-text-fill-color:transparent}
+.contact .lead{margin-top:18px}
+.cinfo{margin-top:32px;border-top:1px solid var(--line)}
+.cinfo div{display:grid;grid-template-columns:132px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center;min-height:52px}
+.cinfo dt{font-family:var(--mono);font-size:.875rem;color:var(--ink-3)}
+.cinfo dd{font-size:1rem}
+.cinfo a{display:inline-flex;align-items:center;gap:8px;min-height:44px;text-underline-offset:4px;text-decoration-color:var(--line-ctl)}
+.reach{box-shadow:var(--shadow-lg);display:grid;gap:14px;scroll-margin-top:84px}
+.reach h3{font-size:1.375rem}
+.reach .cinfo{margin-top:6px}
+.reach .cinfo div:last-child{border-bottom:0;padding-bottom:0}
+
+/* ---------- Footer ---------- */
+.footer{background:var(--footer-bg);padding-block:56px;border-top:1px solid var(--line)}
+.fgrid{display:grid;gap:32px}
+.footer h3{font-size:.875rem;color:var(--ink-3);font-weight:650;letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px}
+.footer h3.gap{margin-top:20px}
+.footer li a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink-2);text-decoration:none}
+.footer li a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.footer .tagline{color:var(--ink-2);margin-top:14px;max-width:36ch}
+.footer .loc{color:var(--ink-3);font-size:.9375rem;margin-top:8px}
+.footer .status{margin-top:6px}
+.fbar{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);font-size:.9375rem;color:var(--ink-3);display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
+
+/* ---------- Breakpoints ---------- */
+@media (max-width:1199.98px){
+  /* The version panel hangs from the whole bar so it can never leave a narrow viewport. */
+  .rail .cn-vm{position:static}
+  .rail .cn-vm .cn-vm__panel{left:auto!important;right:12px!important;top:calc(100% + 6px)!important;bottom:auto!important;width:min(320px,calc(100vw - 24px));min-width:0;max-width:none}
+}
+@media (max-width:599.98px){
+  .brand__txt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
+@media (max-width:439.98px){
+  .rail__bar>.btn{display:none}
+}
+@media (min-width:600px){
+  body{font-size:1.0625rem}
+  .statgrid{grid-template-columns:repeat(3,1fr)}
+  .fit{grid-template-columns:1fr 1fr}
+  .flow{grid-template-columns:1fr 1fr}
+  .model{grid-template-columns:1fr 1fr}
+  .pgrid{grid-template-columns:1fr 1fr}
+  .stack{grid-template-columns:1fr 1fr}
+  .stack>div:last-child{grid-column:1/-1}
+  .role>summary{grid-template-columns:200px 1fr 24px}
+  .role .when{grid-column:auto;padding-top:4px}
+  .role ul{padding-left:220px}
+  .fgrid{grid-template-columns:1.4fr 1fr 1fr}
+}
+@media (min-width:768px){
+  .steps li{grid-template-columns:84px 240px 1fr;align-items:baseline}
+  .tgrid{grid-template-columns:1fr 1fr}
+  .t--feat{grid-column:1/-1}
+  .outcomes{grid-template-columns:1fr 1fr}
+  .faq{grid-template-columns:1fr 1fr}
+  .cases{grid-template-columns:1fr 1fr}
+  .about{grid-template-columns:260px 1fr}
+  .about__photo{flex-direction:column;align-items:flex-start}
+  .about__photo img{width:220px;height:220px}
+}
+@media (min-width:900px){
+  .hero__grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+  .pcard{justify-self:end}
+  .nums{grid-template-columns:minmax(260px,1fr) minmax(0,2fr)}
+  .facts{grid-template-columns:repeat(4,1fr)}
+  .svc{grid-template-columns:264px minmax(0,1fr);gap:20px}
+  .svc .tabs{grid-template-columns:1fr}
+  .pgrid{grid-template-columns:repeat(3,1fr)}
+  .contact{grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:40px}
+  .fgrid{grid-template-columns:1.5fr 1fr 1fr 1.2fr}
+}
+@media (min-width:1024px){
+  .svc__panel{grid-template-columns:1fr 1fr}
+  .svc__panel h3,.svc__panel .proof,.svc__panel .svc__cta{grid-column:1/-1}
+  .stack{grid-template-columns:repeat(5,1fr)}
+  .stack>div:last-child{grid-column:auto}
+}
+@media (min-width:1200px){
+  html{scroll-padding-top:20px}
+  .reach{scroll-margin-top:24px}
+  /* The rail itself must not scroll or clip: the version panel opens over the page. Only the link list scrolls. */
+  .rail{position:fixed;inset:0 auto 0 0;width:var(--rail);border-bottom:0;border-right:1px solid var(--line);display:flex;flex-direction:column}
+  .rail__bar{height:auto;flex:none;flex-wrap:wrap;gap:14px 8px;padding:20px 14px 12px}
+  .brand{flex-basis:100%;margin-right:0;padding-left:6px}
+  .rail__bar>.btn,.menu-btn{display:none}
+  .rail__tools{width:100%}
+  .rail__tools .cn-vm{flex:1;min-width:0;order:-1}
+  .rail__tools .cn-vm__btn{width:100%;justify-content:flex-start;padding:0 11px}
+  .rail__tools .cn-vm[data-compact] .cn-vm__label{position:static;width:auto;height:auto;margin:0;overflow:visible;clip:auto;clip-path:none}
+  .rail__tools .cn-vm[data-compact] .cn-vm__chev{display:block;margin-left:auto}
+  .rail__nav{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;max-height:none;overflow-y:auto;padding:0 12px}
+  .rail__list a{font-size:.9375rem}
+  .rail__foot{margin-top:auto;position:sticky;bottom:0;background:var(--rail-bg);padding-bottom:16px}
+  .rail__prefs{display:none}
+  main,.footer{margin-left:var(--rail)}
+}
+@media (min-width:1200px) and (hover:hover) and (pointer:fine){
+  .rail__list a{min-height:40px}
+}
+@media (min-width:1320px){
+  .flow,.model{grid-template-columns:repeat(4,1fr)}
+  .flow p{font-size:.9375rem}
+  .contact{grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:56px}
+}
+@media (max-width:420px){
+  .hero .status{border-radius:14px}
+  .cinfo div{grid-template-columns:1fr;gap:0;padding:12px 0}
+  .pcard__rows li{flex-direction:column;gap:0}
+  .pcard__rows li span:last-child{text-align:left}
+  .pcard__proof b{font-size:1.0625rem}
+}
+@media (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+<!-- Without JavaScript the tabs cannot switch: show every panel, and hide the tab buttons and the menu button that would do nothing (the footer keeps the navigation). -->
+<noscript><style>.tabs,.menu-btn{display:none}.svc{display:block}.svc__panel[hidden]{display:grid!important}[role="tabpanel"][hidden]:not(.svc__panel){display:block!important}[role="tabpanel"]+[role="tabpanel"]{margin-top:24px}</style></noscript>
+<script src="/designs/shared/shared.js" defer></script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M22 7 13.5 15.5l-5-5L2 17"/><path d="M16 7h6v6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M22 17 13.5 8.5l-5 5L2 7"/><path d="M16 17h6v-6"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 12 10 5 10-5"/><path d="m2 17 10 5 10-5"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36z"/></symbol>
+  <symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+  <symbol id="i-branch" viewBox="0 0 24 24"><path d="M6 3v12"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3"/><path d="M15 1v3"/><path d="M9 20v3"/><path d="M15 20v3"/><path d="M20 9h3"/><path d="M20 14h3"/><path d="M1 9h3"/><path d="M1 14h3"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></symbol>
+  <symbol id="i-gh" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
+  <symbol id="i-quote" viewBox="0 0 24 24"><path d="M10 11H6a1 1 0 0 1-1-1V8a2 2 0 0 1 2-2h1"/><path d="M10 11v2a4 4 0 0 1-4 4"/><path d="M19 11h-4a1 1 0 0 1-1-1V8a2 2 0 0 1 2-2h1"/><path d="M19 11v2a4 4 0 0 1-4 4"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+</svg>
+
+<a class="skip" href="#content">Skip to content</a>
+<div class="progress" aria-hidden="true"><span id="progress"></span></div>
+
+<!-- ================= RAIL / HEADER ================= -->
+<header class="rail" id="rail">
+  <div class="rail__bar">
+    <a class="brand" href="/designs/producto/index.html">
+      <span class="brand__mark" aria-hidden="true">CN</span>
+      <span class="brand__txt"><b>Cesar Napoles</b><small>Fractional CTO</small></span>
+    </a>
+    <div class="rail__tools">
+      <button type="button" data-theme-toggle aria-label="Dark theme"></button>
+      <a class="lang" data-lang-switch href="/designs/producto/es/index.html" hreflang="es" lang="es" aria-label="Español">ES</a>
+      <div data-version-menu data-compact data-align="left"><a href="/versions/index.html">Versions</a></div>
+    </div>
+    <a class="btn btn--primary btn--sm" href="https://closevibe.com/r/cesar-napoles/meeting-30min" target="_blank" rel="noopener">Book</a>
+    <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="menu">
+      <span class="sr">Menu</span>
+      <svg class="i i-open" aria-hidden="true"><use href="#i-menu"/></svg>
+      <svg class="i i-close" aria-hidden="true"><use href="#i-x"/></svg>
+    </button>
+  </div>
+  <nav class="rail__nav" id="menu" aria-label="Sections">
+    <p class="rail__label">On this page</p>
+    <ul class="rail__list">
+      <li><a href="#numbers"><span class="n">01</span>Numbers</a></li>
+      <li><a href="#fit"><span class="n">02</span>Is this you?</a></li>
+      <li><a href="#services"><span class="n">03</span>Services</a></li>
+      <li><a href="#process"><span class="n">04</span>Process</a></li>
+      <li><a href="#delivery"><span class="n">05</span>AI-native delivery</a></li>
+      <li><a href="#results"><span class="n">06</span>Results</a></li>
+      <li><a href="#testimonials"><span class="n">07</span>Testimonials</a></li>
+      <li><a href="#about"><span class="n">08</span>About</a></li>
+      <li><a href="#builds"><span class="n">09</span>Projects</a></li>
+      <li><a href="#stack"><span class="n">10</span>Stack</a></li>
+      <li><a href="#faq"><span class="n">11</span>FAQ</a></li>
+      <li><a href="#contact"><span class="n">12</span>Contact</a></li>
+      <li><a href="/blog/"><span class="n" aria-hidden="true">↗</span>Blog</a></li>
+    </ul>
+    <div class="rail__foot">
+      <div class="rail__prefs">
+        <button type="button" data-theme-toggle aria-label="Dark theme"></button>
+        <a class="lang" data-lang-switch href="/designs/producto/es/index.html" hreflang="es" lang="es">Español</a>
+        <a class="lang" href="/versions/index.html">All versions</a>
+      </div>
+      <a class="status" href="#contact"><span class="dot" aria-hidden="true"></span>Open to new fractional CTO engagements</a>
+      <a class="btn btn--primary btn--block" href="https://closevibe.com/r/cesar-napoles/meeting-30min" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg>Book a call</a>
+    </div>
+  </nav>
+</header>
+
+<main id="content">
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="top" aria-labelledby="h1">
+  <div class="wrap">
+    <div class="hero__grid">
+      <div>
+        <a class="status" href="#contact"><span class="dot" aria-hidden="true"></span>Open to new fractional CTO engagements</a>
+        <p class="eyebrow">FRACTIONAL CTO FOR STARTUPS &amp; SMES</p>
+        <h1 id="h1">Senior tech leadership.<span class="sub">Without the full-time CTO.</span></h1>
+        <p class="lead">I help founders and leadership teams make the right technical decisions, scale their platforms and build engineering teams that ship, part-time or per project.</p>
+        <p class="lead">Hands-on, with 12+ years across banking, fintech, insurance and e-commerce.</p>
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="https://closevibe.com/r/cesar-napoles/meeting-30min" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg>Book a 30-min call</a>
+          <a class="btn btn--ghost" href="#results">See results<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+        <p class="micro">30 minutes. Bring your hardest tech question.</p>
+      </div>
+
+      <div class="pcard">
+        <div class="pcard__top" aria-hidden="true"><i></i><i></i><i></i><span>Cesar Napoles · Fractional CTO</span></div>
+        <div class="pcard__photo">
+          <picture>
+            <source type="image/avif" srcset="/img/portrait/cesar-cutout-440.avif 440w, /img/portrait/cesar-cutout-880.avif 880w" sizes="300px">
+            <img src="/img/portrait/cesar-cutout-880.webp" srcset="/img/portrait/cesar-cutout-440.webp 440w, /img/portrait/cesar-cutout-880.webp 880w" sizes="300px" width="880" height="860" alt="Cesar Napoles, fractional CTO" fetchpriority="high" decoding="async">
+          </picture>
+        </div>
+        <ul class="pcard__rows">
+          <li><span>CaixaBank Tech</span><span>Sr. Tech Lead</span></li>
+          <li><span>Closevibe</span><span>Co-founder &amp; CTO</span></li>
+        </ul>
+        <div class="pcard__proof">
+          <a href="#mission-sttok"><b class="num">250K+ users</b><span>Architecture at Sttok</span></a>
+          <a href="#mission-fiatc"><b class="num">+45% internal adoption</b><span>FIATC Seguros</span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="logos">
+      <p>Where I've built and led technology</p>
+      <ul>
+        <li class="lk"><img src="/designs/assets/logos/closevibe-mark.svg" width="26" height="26" alt=""><span>Closevibe</span></li>
+        <li><img src="/designs/assets/logos/sttok.png" width="82" height="24" alt="Sttok"></li>
+        <li><img src="/designs/assets/logos/caixabanktech.png" width="112" height="28" alt="CaixaBank Tech" data-logo-tone="light"></li>
+        <li><img src="/designs/assets/logos/isern.png" width="73" height="36" alt="Isern" data-logo-tone="dark"></li>
+        <li><img src="/designs/assets/logos/cashela-logo.svg" width="115" height="22" alt="Cashela" data-logo-tone="dark"></li>
+        <li><img src="/designs/assets/logos/amaris.svg" width="64" height="24" alt="Amaris" data-logo-tone="light"></li>
+        <li><img src="/designs/assets/logos/1234ticket-logo.svg" width="114" height="18" alt="1234ticket" data-logo-tone="light"></li>
+        <li><img src="/designs/assets/logos/indra.svg" width="84" height="22" alt="Indra" data-logo-tone="dark"></li>
+        <li><img src="/designs/assets/logos/fiatc.svg" width="102" height="28" alt="FIATC"></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NUMBERS ================= -->
+<section class="sec" id="numbers" aria-labelledby="h-num">
+  <div class="wrap">
+    <div class="head">
+      <span class="tag">Numbers</span>
+      <h2 id="h-num">Track record in numbers</h2>
+    </div>
+    <div class="nums">
+      <article class="feat">
+        <div class="feat__top"><span>Closevibe · 2025–now</span><span class="live">Live</span></div>
+        <div class="feat__mark"><img src="/designs/assets/logos/closevibe-mark.svg" width="35" height="36" alt=""><span>Closevibe</span></div>
+        <p class="feat__big">Co-founder &amp; CTO</p>
+        <p>Closevibe, the AI sales &amp; support SaaS I co-founded: WhatsApp, Instagram, Messenger and email on autopilot.</p>
+        <a class="tlink" href="#mission-closevibe">Read the case study<svg class="i i--s" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </article>
+      <div class="statgrid">
+        <div class="stat"><b>12<i>+</i></b><p>years shipping production software</p><small>Since 2012</small></div>
+        <div class="stat"><b>250K<i>+</i></b><p>users: the scale Sttok's new architecture was built for</p><small>Sttok · 2024–25</small></div>
+        <div class="stat"><b><i>−</i>70<i>%</i></b><p>database query response time (p95)</p><small>Sttok · MongoDB Atlas</small></div>
+        <div class="stat"><b><i>+</i>45<i>%</i></b><p>internal adoption after the intranet migration</p><small>FIATC Seguros</small></div>
+        <div class="stat"><b><i>−</i>30<i>%</i></b><p>projected cloud costs, per the AWS migration analysis</p><small>Sttok · AWS migration</small></div>
+        <div class="stat"><b>99.5<i>%</i></b><p>system uptime after modernization</p><small>Isern</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FIT ================= -->
+<section class="sec sec--alt" id="fit" aria-labelledby="h-fit">
+  <div class="wrap">
+    <div class="head">
+      <span class="tag">Is this you?</span>
+      <h2 id="h-fit">For founders and business owners who can't afford the wrong tech bet</h2>
+    </div>
+    <ul class="grid fit">
+      <li class="card"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-activity"/></svg></span><h3>Your MVP worked. Now it's creaking.</h3><p>Traffic is growing and your architecture, database or cloud setup won't survive the next jump.</p></li>
+      <li class="card"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-compass"/></svg></span><h3>Big technical bets, no technical partner.</h3><p>Stacks, vendors, build vs. buy: high-stakes calls with no senior engineer on your side of the table.</p></li>
+      <li class="card"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-branch"/></svg></span><h3>Your team ships, but not predictably.</h3><p>Without automated testing and deployment, shared standards and reviews, every release feels like a gamble.</p></li>
+      <li class="card"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg></span><h3>You need CTO judgment before you need a full-time CTO.</h3><p>Senior leadership now, at the stage you're actually at.</p></li>
+    </ul>
+    <div class="cta-row">
+      <p>Sound familiar? Let's talk it through.</p>
+      <a class="btn btn--primary" href="https://closevibe.com/r/cesar-napoles/meeting-30min" target="_blank" rel="noopener">Book a 30-min call</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section class="sec" id="services" aria-labelledby="h-svc">
+  <div class="wrap">
+    <div class="head">
+      <span class="tag">Services</span>
+      <h2 id="h-svc">Four ways I can help</h2>
+      <p class="lead">Part-time or per project. Pick the one that matches where you are today.</p>
+    </div>
+
+    <div class="svc">
+      <div class="tabs" role="tablist" aria-label="Services" aria-orientation="vertical">
+        <button class="tab" role="tab" id="svc-t1" aria-controls="svc-p1" aria-selected="true" type="button"><svg class="i" aria-hidden="true"><use href="#i-compass"/></svg>Fractional CTO</button>
+        <button class="tab" role="tab" id="svc-t2" aria-controls="svc-p2" aria-selected="false" tabindex="-1" type="button"><svg class="i" aria-hidden="true"><use href="#i-layers"/></svg>Architecture &amp; Scale</button>
+        <button class="tab" role="tab" id="svc-t3" aria-controls="svc-p3" aria-selected="false" tabindex="-1" type="button"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg>Engineering Leadership</button>
+        <button class="tab" role="tab" id="svc-t4" aria-controls="svc-p4" aria-selected="false" tabindex="-1" type="button"><svg class="i" aria-hidden="true"><use href="#i-box"/></svg>0-to-1 Product Build</button>
+      </div>
+
+      <div>
+        <div class="card svc__panel" role="tabpanel" id="svc-p1" aria-labelledby="svc-t1" tabindex="0">
+          <h3>Fractional CTO <span class="tag">Core offer</span></h3>
+          <dl class="kv"><dt>For</dt><dd>Startups and SMEs that need senior tech leadership without a full-time executive hire.</dd></dl>
+          <div><p class="label">You get</p>
+            <ul class="checks">
+              <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Tech strategy aligned with your product vision</li>
+              <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Roadmap planning</li>
+              <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Vendor evaluations and technical audits</li>
+              <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>A senior voice in every technical decision</li>
+            </ul>
+          </div>
+          <div class="proof"><p class="label">Proof</p><p>Led <strong>FIATC Seguros</strong>' intranet migration to Liferay (+45% internal adoption) and <strong>Sttok</strong>'s AWS migration and re-architecture.</p></div>
+          <a class="tlink svc__cta" href="https://closevibe.com/r/cesar-napoles/meeting-30min" target="_blank" rel="noopener">Discuss a fractional engagement<svg class="i i--s" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+
+        <div class="card svc__panel" role="tabpanel" id="svc-p2" aria-labelledby="svc-t2" tabindex="0" hidden>
+          <h3>Architecture &amp; Scale</h3>
+          <dl class="kv"><dt>For</dt><dd>Products hitting performance, reliability or cloud-cost limits.</dd></dl>
+          <div><p class="label">You get</p>
+            <ul class="checks">
+              <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Architecture review and redesign</li>
+              <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Cloud migration (AWS, Azure, GCP)</li>
+              <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Database performance tuning</li>
+              <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Monitoring, alerting and cost-optimization frameworks</li>
+            </ul>
+          </div>
+          <div class="proof"><p class="label">Proof</p><p>An architecture built to scale <strong>Sttok</strong> from 50K to 250K+ users. Query latency at p95 cut by 70%. 99.5% uptime at <strong>Isern</strong>.</p></div>
+          <a class="tlink svc__cta" href="https://closevibe.com/r/cesar-napoles/meeting-30min" target="_blank" rel="noopener">Get an architecture review<svg class="i i--s" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+
+        <div class="card svc__panel" role="tabpanel" id="svc-p3" aria-labelledby="svc-t3" tabindex="0" hidden>
+          <h3>Engineering Leadership</h3>
+          <dl class="kv"><dt>For</dt><dd>Teams that need standards, delivery rhythm and a senior lead.</dd></dl>
+          <div><p class="label">You get</p>
+            <ul class="checks">
+              <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Coding standards, code reviews and architectural decisions</li>
+              <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>CI/CD and DevOps practices</li>
+              <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Agile delivery and stakeholder alignment</li>
+              <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Hiring support and technical interviews</li>
+            </ul>
+          </div>
+          <div class="proof"><p class="label">Proof</p><p>Senior Technical Lead across distributed teams at <strong>CaixaBank Tech</strong>; led cross-functional delivery teams at <strong>Amaris Consulting</strong>.</p></div>
+          <a class="tlink svc__cta" href="https://closevibe.com/r/cesar-napoles/meeting-30min" target="_blank" rel="noopener">Strengthen your team<svg class="i i--s" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+
+        <div class="card svc__panel" role="tabpanel" id="svc-p4" aria-labelledby="svc-t4" tabindex="0" hidden>
+          <h3>0-to-1 Product Build</h3>
+          <dl class="kv"><dt>For</dt><dd>Founders who need an MVP or AI-powered product designed and shipped by someone who has done it themselves.</dd></dl>
+          <div><p class="label">You get</p>
+            <ul class="checks">
+              <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Architecture from scratch</li>
+              <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Full-stack build (React, Node.js, Python, Java)</li>
+              <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>AI/LLM integration (assistants, RAG)</li>
+              <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>A launch-ready cloud setup</li>
+            </ul>
+          </div>
+          <div class="proof"><p class="label">Proof</p><p>Co-founded and built <strong>Closevibe</strong>, a multichannel AI sales and support SaaS, end to end.</p></div>
+          <a class="tlink svc__cta" href="https://closevibe.com/r/cesar-napoles/meeting-30min" target="_blank" rel="noopener">Plan your build<svg class="i i--s" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-row">
+      <p>Not sure which fits? That's what the 30-min call is for.</p>
+      <a class="btn btn--primary" href="https://closevibe.com/r/cesar-napoles/meeting-30min" target="_blank" rel="noopener">Book a 30-min call</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section class="sec sec--alt" id="process" aria-labelledby="h-proc">
+  <div class="wrap">
+    <div class="head">
+      <span class="tag">Process</span>
+      <h2 id="h-proc">How we'll work together</h2>
+      <p class="lead">Clear steps. No black box.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Format</dt><dd>Part-time or per project</dd></div>
+      <div><dt>First step</dt><dd>Intro call (30 min)</dd></div>
+      <div><dt>Base</dt><dd>Tarragona, Spain · Remote &amp; hybrid</dd></div>
+      <div><dt>Languages</dt><dd>English · Spanish</dd></div>
+    </dl>
+    <ol class="steps">
+      <li><span class="k">Step 01</span><h3>Intro call (30 min)</h3><p>We talk through your product, your team and the decision that's keeping you up at night. You leave with a clear next step.</p></li>
+      <li><span class="k">Step 02</span><h3>Technical audit</h3><p>I review your architecture, code, cloud setup, delivery process and vendors, and tell you plainly what's working and what isn't.</p></li>
+      <li><span class="k">Step 03</span><h3>Roadmap</h3><p>A prioritized plan that ties every technical decision to a business outcome: what to fix now, what to build next, what to leave alone.</p></li>
+      <li><span class="k">Step 04</span><h3>Execute with your team</h3><p>I lead architecture, standards and key builds hands-on, alongside your engineers or partners.</p></li>
+      <li><span class="k">Step 05</span><h3>Leave you stronger</h3><p>CI/CD, monitoring, documentation and hiring support, so your team doesn't depend on me.</p></li>
+    </ol>
+    <div class="cta-row">
+      <a class="btn btn--primary" href="https://closevibe.com/r/cesar-napoles/meeting-30min" target="_blank" rel="noopener">Start with a 30-min call</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AI-NATIVE DELIVERY ================= -->
+<section class="sec sec--band" id="delivery" aria-labelledby="h-ai">
+  <div class="wrap">
+    <div class="head">
+      <span class="tag">AI-native delivery · 2 clients</span>
+      <h2 id="h-ai">AI builds. Experts decide. Every change is tested.</h2>
+      <p class="lead">How I run engineering as fractional CTO at Cashela and 1234ticket: AI agents do the implementation, senior engineers own every decision, and automated tests guard every release.</p>
+    </div>
+
+    <ul class="clients">
+      <li class="client"><img src="/designs/assets/logos/cashela-mark.svg" width="38" height="32" alt=""><div><b>Cashela</b><span>Fintech · Fractional CTO since 2025</span></div></li>
+      <li class="client"><img src="/designs/assets/logos/1234ticket-mark-128.webp" width="64" height="28" alt=""><div><b>1234ticket</b><span>Ticketing · Fractional CTO since 2026</span></div></li>
+    </ul>
+
+    <div class="subhead"><h3>The model in numbers</h3><span>Cashela · 1234ticket</span></div>
+    <div class="statgrid model">
+      <div class="stat"><b>30,000<i>+</i></b><p>Automated tests across both platforms, from backend to end to end.</p></div>
+      <div class="stat"><b>50<i>+</i></b><p>CI/CD workflows: test suites, secret scanning, safety guards and deploys.</p></div>
+      <div class="stat"><b>100<i>+</i></b><p>Production releases behind a health gate with automatic rollback.</p><small>Cashela</small></div>
+      <div class="stat"><b>1,000<i>+</i></b><p>Bilingual wiki pages, runbooks and decision records the teams work from.</p></div>
+    </div>
+
+    <div class="subhead"><h3>Every change, in four steps</h3></div>
+    <ol class="flow">
+      <li><div class="top"><span class="mono">01</span><span class="badge badge--x"><svg class="i i--s" aria-hidden="true"><use href="#i-user"/></svg>Expert</span></div><h4>Scope</h4><p>A senior engineer defines the change, its architecture constraints and the acceptance criteria.</p></li>
+      <li><div class="top"><span class="mono">02</span><span class="badge badge--ai"><svg class="i i--s" aria-hidden="true"><use href="#i-cpu"/></svg>AI</span></div><h4>Implement</h4><p>AI agents write the code, tests and documentation following the team's rules, one small change per branch.</p></li>
+      <li><div class="top"><span class="mono">03</span><span class="badge badge--auto"><svg class="i i--s" aria-hidden="true"><use href="#i-shield"/></svg>Automated</span></div><h4>Verify</h4><p>Every proposed change is tested automatically (CI): test suites plus architecture and payment-safety checks.</p></li>
+      <li><div class="top"><span class="mono">04</span><span class="badge badge--x"><svg class="i i--s" aria-hidden="true"><use href="#i-user"/></svg>Expert</span></div><h4>Review &amp; ship</h4><p>An engineer reviews and approves every change; new features ship switched off behind feature flags.</p></li>
+    </ol>
+
+    <div class="subhead"><h3>What changes</h3></div>
+    <ul class="outcomes">
+      <li><span class="arrow"><svg class="i" aria-hidden="true"><use href="#i-up"/></svg></span><div><b><span class="sr">Up: </span>Revenue</b><p>Delivery capacity goes to the revenue path: checkout, payment links and partner sales.</p></div></li>
+      <li><span class="arrow down"><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></span><div><b><span class="sr">Down: </span>Manual work</b><p>Reconciliation, deploys, backups and release checks run automatically instead of by hand.</p></div></li>
+      <li><span class="arrow"><svg class="i" aria-hidden="true"><use href="#i-up"/></svg></span><div><b><span class="sr">Up: </span>Delivery speed</b><p>AI carries the implementation load, so engineers spend their time on decisions and review.</p></div></li>
+      <li><span class="arrow down"><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></span><div><b><span class="sr">Down: </span>Release risk</b><p>Automated QA and feature flags catch problems before customers do.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= CASES ================= -->
+<section class="sec" id="results" aria-labelledby="h-res">
+  <div class="wrap">
+    <div class="head">
+      <span class="tag">Results · 4 case studies</span>
+      <h2 id="h-res">Selected work</h2>
+      <p class="lead">The problem, what I did, and what changed.</p>
+    </div>
+
+    <div class="cases">
+      <article class="card case" id="mission-sttok">
+        <div class="case__body">
+          <div class="case__meta"><b>Sttok</b><span>Nov 2024 – Feb 2025</span></div>
+          <p class="metric">−70%</p>
+          <p class="metric-label">database query response time (p95)</p>
+          <h3>Sttok: re-architecting for 250K+ users</h3>
+          <p class="res">A production-ready AWS environment with CI/CD, monitoring, alerting and cost controls in place.</p>
+          <p class="chips"><span class="chip">Fractional CTO / External Tech Lead</span></p>
+        </div>
+        <details class="more">
+          <summary>Challenge and what I did<svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+          <div class="more__in">
+            <div><p class="label">Challenge</p><p>Scale the platform from 50K to 250K+ active users.</p></div>
+            <div><p class="label">What I did</p>
+              <ol>
+                <li>Led the architecture redesign and the key technology decisions</li>
+                <li>Directed the full AWS migration: infrastructure, CI/CD pipelines, Cognito authentication and VPC networking</li>
+                <li>Tuned MongoDB Atlas performance: indexing strategies, ESR rules and Atlas Search</li>
+                <li>Set up monitoring, alerting and cost-optimization frameworks</li>
+              </ol>
+            </div>
+            <blockquote class="q"><p>"…Cesar led our cloud migration and architecture modernization—AWS, security, and performance—enabling faster releases and stability."</p><footer><a href="https://www.linkedin.com/in/erasmogarciaglez" target="_blank" rel="noopener">Erasmo Garcia</a>, CTO, Sttok</footer></blockquote>
+          </div>
+        </details>
+      </article>
+
+      <article class="card case" id="mission-fiatc">
+        <div class="case__body">
+          <div class="case__meta"><b>FIATC Seguros</b><span>Jan 2023 – Oct 2024</span></div>
+          <p class="metric">+45%</p>
+          <p class="metric-label">internal adoption</p>
+          <h3>FIATC Seguros: digital transformation at an established insurer</h3>
+          <p class="res">A scalable Liferay intranet replaced the legacy CMS, with a modernization roadmap agreed at C-level.</p>
+          <p class="chips"><span class="chip">Fractional CTO / External Tech Lead</span></p>
+        </div>
+        <details class="more">
+          <summary>Challenge and what I did<svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+          <div class="more__in">
+            <div><p class="label">Challenge</p><p>Modernize internal systems at one of Spain's established insurance companies, starting with a legacy intranet CMS.</p></div>
+            <div><p class="label">What I did</p>
+              <ol>
+                <li>Led the full redesign and migration of the corporate intranet to Liferay, replacing a legacy CMS</li>
+                <li>Directed vendor evaluations, technical audits and roadmap planning</li>
+                <li>Introduced CI/CD automation, agile practices and DevOps culture</li>
+                <li>Aligned technology objectives with C-level stakeholders</li>
+              </ol>
+            </div>
+          </div>
+        </details>
+      </article>
+
+      <article class="card case" id="mission-isern">
+        <div class="case__body">
+          <div class="case__meta"><b>Isern Patentes y Marcas</b><span>Jul 2018 – May 2021</span></div>
+          <p class="metric">99.5%</p>
+          <p class="metric-label">system uptime</p>
+          <h3>Isern Patentes y Marcas: from legacy to cloud</h3>
+          <p class="res">Legacy monoliths replaced by cloud-native applications on AWS and Azure, shipped through automated pipelines.</p>
+          <p class="chips"><span class="chip">Software Engineer</span><span class="chip">Company</span></p>
+        </div>
+        <details class="more">
+          <summary>Challenge and what I did<svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+          <div class="more__in">
+            <div><p class="label">Challenge</p><p>Modernize the firm's legacy internal applications and move them to the cloud.</p></div>
+            <div><p class="label">What I did</p>
+              <ol>
+                <li>Migrated legacy monoliths to cloud-native architectures on AWS and Azure</li>
+                <li>Rebuilt core applications with Java, Spring Boot, Angular and React</li>
+                <li>Automated delivery with Jenkins and GitLab CI/CD</li>
+                <li>Built IsernTools, a web platform for the intellectual-property sector, including an AI-powered document similarity detector developed with UPC</li>
+              </ol>
+            </div>
+            <blockquote class="q"><p>"…he modernized legacy applications, migrated us to the cloud, and built reliable solutions that our team still depends on every day."</p><footer><a href="https://www.linkedin.com/in/jorgeisern/" target="_blank" rel="noopener">Jorge Isern</a>, Director &amp; Managing Partner, Isern Patentes y Marcas</footer></blockquote>
+          </div>
+        </details>
+      </article>
+
+      <article class="card case" id="mission-closevibe">
+        <div class="case__body">
+          <div class="case__meta"><b>Closevibe</b><span>2025 – now</span></div>
+          <p class="metric">Live</p>
+          <p class="metric-label"><a class="tlink" href="https://www.closevibe.com/" target="_blank" rel="noopener">closevibe.com<svg class="i i--s" aria-hidden="true"><use href="#i-ext"/></svg></a></p>
+          <h3>Closevibe: an AI SaaS, co-founded and built from zero</h3>
+          <p class="res">Live at closevibe.com: one AI assistant answering on WhatsApp, Instagram, Messenger and email.</p>
+          <p class="chips"><span class="chip">Co-founder &amp; CTO</span><span class="chip">Company</span></p>
+        </div>
+        <details class="more">
+          <summary>Challenge and what I did<svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+          <div class="more__in">
+            <div><p class="label">Challenge</p><p>Automate sales and customer-service conversations across messaging channels for e-commerce businesses.</p></div>
+            <div><p class="label">What I did</p>
+              <ol>
+                <li>Architected a multi-tenant conversational AI platform from scratch</li>
+                <li>Designed a RAG-based agent system with intent detection, semantic vector search (pgvector) and real-time conversation orchestration</li>
+                <li>Built the stack end to end: Python/FastAPI, React, PostgreSQL with pgvector, Docker on GCP and Railway</li>
+                <li>Integrated Meta Business APIs (WhatsApp, Instagram, Messenger) and email</li>
+              </ol>
+            </div>
+          </div>
+        </details>
+      </article>
+    </div>
+
+    <div class="cta-row">
+      <p class="now">Today I'm fractional CTO at Cashela and 1234ticket, co-founder and CTO of Closevibe, and Senior Technical Lead at CaixaBank Tech.</p>
+      <a class="btn btn--primary" href="https://closevibe.com/r/cesar-napoles/meeting-30min" target="_blank" rel="noopener">Book a 30-min call</a>
+      <a class="tlink" href="#about">See my full career<svg class="i i--s" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section class="sec sec--alt" id="testimonials" aria-labelledby="h-test">
+  <div class="wrap">
+    <div class="head">
+      <span class="tag">Testimonials</span>
+      <h2 id="h-test">What the people I've worked with say</h2>
+      <p class="lead">Leaders and teammates I've worked with. Every name links to LinkedIn.</p>
+    </div>
+
+    <div class="tgrid">
+      <figure class="card t t--feat">
+        <svg class="i qm" aria-hidden="true"><use href="#i-quote"/></svg>
+        <blockquote><p>"Cesar has been our fractional CTO at both Cashela and 1234ticket. He turned two platforms that ran on manual processes into engineering operations we can trust: automated tests on every critical path, CI/CD with safe rollbacks, and documentation the whole team uses. He thinks like a business owner, keeps technology tied to revenue, and <mark>gets the team shipping faster without raising the risk</mark>."</p></blockquote>
+        <figcaption class="who"><picture><source type="image/avif" srcset="/designs/assets/people/eduardo-96.avif 1x, /designs/assets/people/eduardo-192.avif 2x"><img src="/designs/assets/people/eduardo-96.webp" srcset="/designs/assets/people/eduardo-96.webp 1x, /designs/assets/people/eduardo-192.webp 2x" width="96" height="96" alt="" loading="lazy" decoding="async"></picture><div><a href="https://www.linkedin.com/in/eduardo-pino-65b64855/" target="_blank" rel="noopener">Eduardo Pino<svg class="i i--s" aria-hidden="true"><use href="#i-in"/></svg></a><span>CEO, Cashela · 1234ticket</span></div></figcaption>
+      </figure>
+
+      <figure class="card t">
+        <blockquote><p>"Cesar guided us as a fractional CTO at a critical stage—<mark>clarifying the architecture, prioritizing the roadmap</mark>, and establishing standards that helped us scale with confidence."</p></blockquote>
+        <figcaption class="who"><picture><source type="image/avif" srcset="/designs/assets/people/reynier-96.avif 1x, /designs/assets/people/reynier-192.avif 2x"><img src="/designs/assets/people/reynier-96.webp" srcset="/designs/assets/people/reynier-96.webp 1x, /designs/assets/people/reynier-192.webp 2x" width="96" height="96" alt="" loading="lazy" decoding="async"></picture><div><a href="https://www.linkedin.com/in/reynier-ortiz-tamayo/" target="_blank" rel="noopener">Reynier Ortiz Tamayo<svg class="i i--s" aria-hidden="true"><use href="#i-in"/></svg></a><span>COO, Cashela</span></div></figcaption>
+      </figure>
+
+      <figure class="card t">
+        <blockquote><p>"As a fractional CTO, Cesar aligned our tech strategy with the product vision, <mark>unblocked key decisions</mark>, and raised engineering quality without slowing delivery."</p></blockquote>
+        <figcaption class="who"><picture><source type="image/avif" srcset="/designs/assets/people/lazaro-96.avif 1x, /designs/assets/people/lazaro-192.avif 2x"><img src="/designs/assets/people/lazaro-96.webp" srcset="/designs/assets/people/lazaro-96.webp 1x, /designs/assets/people/lazaro-192.webp 2x" width="96" height="96" alt="" loading="lazy" decoding="async"></picture><div><a href="https://www.linkedin.com/in/lazarocampoalegre" target="_blank" rel="noopener">Lazaro Campoalegre<svg class="i i--s" aria-hidden="true"><use href="#i-in"/></svg></a><span>EP Manager, AiFi Inc</span></div></figcaption>
+      </figure>
+
+      <figure class="card t">
+        <blockquote><p>"Acting as our fractional CTO, Cesar <mark>led our cloud migration and architecture modernization</mark>—AWS, security, and performance—enabling faster releases and stability."</p></blockquote>
+        <figcaption class="who"><picture><source type="image/avif" srcset="/designs/assets/people/erasmo-96.avif 1x, /designs/assets/people/erasmo-192.avif 2x"><img src="/designs/assets/people/erasmo-96.webp" srcset="/designs/assets/people/erasmo-96.webp 1x, /designs/assets/people/erasmo-192.webp 2x" width="96" height="96" alt="" loading="lazy" decoding="async"></picture><div><a href="https://www.linkedin.com/in/erasmogarciaglez" target="_blank" rel="noopener">Erasmo Garcia<svg class="i i--s" aria-hidden="true"><use href="#i-in"/></svg></a><span>CTO, Sttok</span></div></figcaption>
+      </figure>
+
+      <figure class="card t">
+        <blockquote><p>"Cesar transformed our internal systems — he modernized legacy applications, migrated us to the cloud, and <mark>built reliable solutions that our team still depends on every day</mark>."</p></blockquote>
+        <figcaption class="who"><picture><source type="image/avif" srcset="/designs/assets/people/jorge-96.avif 1x, /designs/assets/people/jorge-192.avif 2x"><img src="/designs/assets/people/jorge-96.webp" srcset="/designs/assets/people/jorge-96.webp 1x, /designs/assets/people/jorge-192.webp 2x" width="96" height="96" alt="" loading="lazy" decoding="async"></picture><div><a href="https://www.linkedin.com/in/jorgeisern/" target="_blank" rel="noopener">Jorge Isern<svg class="i i--s" aria-hidden="true"><use href="#i-in"/></svg></a><span>Director &amp; Managing Partner, Isern Patentes y Marcas</span></div></figcaption>
+      </figure>
+    </div>
+
+    <div class="cta-row">
+      <a class="btn btn--primary" href="https://closevibe.com/r/cesar-napoles/meeting-30min" target="_blank" rel="noopener">Book a 30-min call</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT + CAREER ================= -->
+<section class="sec" id="about" aria-labelledby="h-about">
+  <div class="wrap">
+    <div class="head">
+      <span class="tag">About</span>
+      <h2 id="h-about">Hands-on tech leader. Co-founder. Shipping software since 2012.</h2>
+    </div>
+
+    <div class="about">
+      <div class="about__photo">
+        <picture>
+          <source type="image/avif" srcset="/designs/assets/portrait/about-240.avif 240w, /designs/assets/portrait/about-468.avif 468w" sizes="(min-width:768px) 220px, 132px">
+          <img src="/designs/assets/portrait/about-468.webp" srcset="/designs/assets/portrait/about-240.webp 240w, /designs/assets/portrait/about-468.webp 468w" sizes="(min-width:768px) 220px, 132px" width="468" height="468" alt="Cesar Napoles, fractional CTO" loading="lazy" decoding="async">
+        </picture>
+        <div><b>Cesar Napoles</b><span>Tarragona, Spain · Remote &amp; hybrid</span></div>
+      </div>
+      <div class="bio">
+        <p>I'm Cesar Napoles, a fractional CTO based in Tarragona, Spain, working with teams remotely and on site. For 12+ years I've shipped production software.</p>
+        <p>Today I'm Senior Technical Lead at <strong>CaixaBank Tech</strong>, building banking systems, and fractional CTO of <strong>Cashela</strong>, a cross-border B2B payments platform, and of <strong>1234ticket</strong>, an event-ticketing platform. Before that I led the digital transformation of <strong>FIATC Seguros</strong> and the re-architecture of <strong>Sttok</strong>'s platform.</p>
+        <p>I also co-founded <strong>Closevibe</strong>, an AI SaaS for multichannel sales and support, so I know the founder's side of the table. My job: align technology with business outcomes and build teams that deliver.</p>
+        <div class="links">
+          <a class="btn btn--primary" href="https://closevibe.com/r/cesar-napoles/meeting-30min" target="_blank" rel="noopener">Book a 30-min call</a>
+          <a class="tlink" href="/Cesar_Napoles_CV.pdf" download><svg class="i i--s" aria-hidden="true"><use href="#i-dl"/></svg>Download CV (PDF, 355 KB)</a>
+          <a class="tlink" href="https://linkedin.com/in/jcnapoles" target="_blank" rel="noopener"><svg class="i i--s" aria-hidden="true"><use href="#i-in"/></svg>LinkedIn</a>
+          <a class="tlink" href="https://github.com/jcnapoles" target="_blank" rel="noopener"><svg class="i i--s" aria-hidden="true"><use href="#i-gh"/></svg>GitHub</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="career">
+      <h3 id="h-career">Where I've led and built</h3>
+      <div class="tabs" role="tablist" aria-labelledby="h-career">
+        <button class="tab" role="tab" id="car-t1" aria-controls="car-p1" aria-selected="true" type="button">Current and recent <span class="count">6</span></button>
+        <button class="tab" role="tab" id="car-t2" aria-controls="car-p2" aria-selected="false" tabindex="-1" type="button">Earlier roles (2012–2024) <span class="count">5</span></button>
+        <button class="tab" role="tab" id="car-t3" aria-controls="car-p3" aria-selected="false" tabindex="-1" type="button">My own products <span class="count">4</span></button>
+      </div>
+
+      <div role="tabpanel" id="car-p1" aria-labelledby="car-t1" tabindex="0">
+        <div class="roles">
+          <details class="role">
+            <summary><span class="when">Feb 2026 – Present</span><span class="what"><b>1234ticket</b> <span>· Fractional CTO / Technical Lead</span><span class="desc">I'm hardening an event-ticketing platform's payment path so it can sell an external partner's event catalog through its own checkout.</span></span><svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+            <ul>
+              <li>I audited the platform and turned the findings into a prioritized backlog, a bilingual wiki and a load-test go/no-go gate</li>
+              <li>I moved card checkout to PCI SAQ-A hosted payments with server-side reconciliation of orphaned orders</li>
+              <li>I lead the ticket-inventory partner integration: catalog sync, signed webhooks, authorize-confirm-capture checkout and refunds behind feature flags</li>
+            </ul>
+          </details>
+          <details class="role">
+            <summary><span class="when">2025 – Present</span><span class="what"><b>Closevibe</b> <span>· Co-founder &amp; CTO</span><span class="desc">I built a multichannel AI sales and support platform (WhatsApp, Instagram, Messenger, Email) from scratch.</span></span><svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+            <ul>
+              <li>I architected a multi-tenant conversational AI platform for e-commerce sales and customer service</li>
+              <li>I designed a RAG-based agent system with intent detection and pgvector semantic search</li>
+              <li>I built the stack end to end: Python/FastAPI, React, PostgreSQL, Docker on GCP and Railway</li>
+            </ul>
+          </details>
+          <details class="role">
+            <summary><span class="when">Jan 2025 – Present</span><span class="what"><b>Cashela</b> <span>· Fractional CTO</span><span class="desc">I lead the technical turnaround of a cross-border B2B payments platform: architecture, roadmap and engineering standards.</span></span><svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+            <ul>
+              <li>I audited the platform and built a bilingual technical wiki (architecture, ADRs, runbooks) as the team's source of truth</li>
+              <li>I'm driving the core's migration to a hexagonal architecture behind feature flags, with a flag + test + doc Definition of Done enforced in CI</li>
+              <li>I built Payment Links end to end: hosted Next.js checkout, merchant refunds and card, ACH and wire rails, ready for rollout behind feature flags</li>
+            </ul>
+          </details>
+          <details class="role">
+            <summary><span class="when">Nov 2024 – Feb 2025</span><span class="what"><b>Sttok</b> <span>· Fractional CTO / External Tech Lead</span><span class="desc">I re-architected the platform and led its AWS migration to support growth from 50K to 250K+ users.</span></span><svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+            <ul>
+              <li>I directed the AWS migration: infrastructure, CI/CD, Cognito authentication, VPC networking</li>
+              <li>I tuned MongoDB Atlas performance: indexing strategies, ESR rules, Atlas Search</li>
+              <li>I set up monitoring, alerting and cost-optimization frameworks</li>
+            </ul>
+          </details>
+          <details class="role">
+            <summary><span class="when">Oct 2024 – Present</span><span class="what"><b>CaixaBank Tech</b> <span>· Senior Technical Lead</span><span class="desc">I lead banking application development with Java, Spring Boot and Kafka microservices and React interfaces.</span></span><svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+            <ul>
+              <li>I architect Java/Spring Boot microservices in a large event-driven system powered by Kafka</li>
+              <li>I lead React interfaces for one of Spain's largest financial institutions</li>
+              <li>I run structured technical interviews for full-stack developer candidates</li>
+            </ul>
+          </details>
+          <details class="role">
+            <summary><span class="when">Jan 2023 – Oct 2024</span><span class="what"><b>FIATC Seguros</b> <span>· Fractional CTO / External Tech Lead</span><span class="desc">I led the corporate intranet's migration to Liferay and the modernization roadmap.</span></span><svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+            <ul>
+              <li>I directed vendor evaluations, technical audits and roadmap planning</li>
+              <li>I mentored teams in agile practices, CI/CD automation and DevOps culture</li>
+              <li>I aligned technology objectives with C-level stakeholders</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+
+      <div role="tabpanel" id="car-p2" aria-labelledby="car-t2" tabindex="0" hidden>
+        <div class="roles">
+          <details class="role">
+            <summary><span class="when">May 2021 – Oct 2024</span><span class="what"><b>Amaris Consulting</b> <span>· Full Stack Developer / Project Manager</span><span class="desc">I led cross-functional delivery teams building enterprise React and Angular applications.</span></span><svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+            <ul>
+              <li>I migrated legacy systems to Java, Spring, Angular and React stacks</li>
+              <li>I managed planning, budgeting and delivery with Agile/Scrum</li>
+              <li>I designed RESTful integrations with third-party services and data platforms</li>
+            </ul>
+          </details>
+          <details class="role">
+            <summary><span class="when">Jul 2018 – May 2021</span><span class="what"><b>Isern Patentes y Marcas</b> <span>· Software Engineer</span><span class="desc">I moved legacy monoliths to AWS and Azure and built IsernTools for the IP sector.</span></span><svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+            <ul>
+              <li>I rebuilt core applications with Java, Spring Boot, Angular and React</li>
+              <li>I built an AI-powered document similarity detector with UPC</li>
+              <li>I automated delivery with Jenkins and GitLab CI/CD</li>
+            </ul>
+          </details>
+          <details class="role">
+            <summary><span class="when">Jul 2016 – Jun 2018</span><span class="what"><b>Indra</b> <span>· Full Stack Developer</span><span class="desc">I built enterprise applications and Hadoop data pipelines for public-sector and financial clients.</span></span><svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+            <ul>
+              <li>I developed the InGRID MDM platform for electrical measurement management in Uruguay</li>
+              <li>I implemented big-data pipelines with Hadoop, MapReduce and HBase</li>
+              <li>I built REST APIs for data exchange with client systems</li>
+            </ul>
+          </details>
+          <details class="role">
+            <summary><span class="when">Sep 2014 – Jul 2016</span><span class="what"><b>Universidad de las Ciencias Informáticas</b> <span>· QA Tester</span><span class="desc">I automated regression and performance testing with Selenium and JMeter.</span></span><svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+            <ul>
+              <li>I designed functional test plans and test cases</li>
+              <li>I built automated regression suites with Selenium</li>
+              <li>I ran performance benchmarks with JMeter</li>
+            </ul>
+          </details>
+          <details class="role">
+            <summary><span class="when">Sep 2012 – Aug 2014</span><span class="what"><b>Universidad de las Ciencias Informáticas</b> <span>· Software Developer</span><span class="desc">I built internal web applications in PHP used daily by 200+ staff.</span></span><svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+            <ul>
+              <li>I developed component-management tools within a business framework</li>
+              <li>I built web interfaces with PHP, JavaScript and ExtJS</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+
+      <div role="tabpanel" id="car-p3" aria-labelledby="car-t3" tabindex="0" hidden>
+        <div class="roles">
+          <details class="role">
+            <summary><span class="when">Oct 2026 – Present</span><span class="what"><b>CalendaVibe</b> <span>· Product &amp; Tech Lead</span><span class="desc">I launched a free online scheduling product on Closevibe's meetings engine: booking links, calendar sync, paid meetings and small teams.</span></span><svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+            <ul>
+              <li>I built it as a second brand on the shared multi-tenant codebase, with its own app, public site and plan limits enforced in the API</li>
+              <li>I integrated Google Calendar and Outlook sync, Google Meet links and card payments for paid meetings</li>
+              <li>I shipped a public API with webhooks, an embeddable widget and an MCP server so AI assistants can book and move meetings, in seven languages</li>
+            </ul>
+          </details>
+          <details class="role">
+            <summary><span class="when">Jul 2026 – Present</span><span class="what"><b>Outwires</b> <span>· Product &amp; Tech Lead</span><span class="desc">I built a remittance platform from Spain to Latin America, run as an agent of a payment institution supervised by the Bank of Spain.</span></span><svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+            <ul>
+              <li>I designed a TypeScript monorepo: Next.js web for customers, agents and back office, a NestJS API and worker, PostgreSQL and a React Native app</li>
+              <li>I built the money path end to end: live quote, KYC onboarding, card and SEPA pay-ins, double-entry ledger, settlement and reconciliation</li>
+              <li>I enforce four-eyes approvals, idempotent transfer endpoints and an audit trail, with CI gates that require 100% test coverage on the shared money and state-machine modules; five languages</li>
+            </ul>
+          </details>
+          <details class="role">
+            <summary><span class="when">May 2026</span><span class="what"><b>Quinque</b> <span>· Creator &amp; Developer</span><span class="desc">I built a decision journal on the Cynefin framework: a five-step method with AI assistance and a dashboard that checks predictions against outcomes.</span></span><svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+            <ul>
+              <li>I built it with React, an Express API and PostgreSQL, in Spanish and English</li>
+              <li>I added an AI coach with tool calling that creates decisions and options in the journal, on Claude or OpenAI</li>
+              <li>The journal tracks calibration: each reviewed decision counts as a hit, a partial or a miss</li>
+            </ul>
+          </details>
+          <details class="role">
+            <summary><span class="when">Jun 2024 – Present</span><span class="what"><b>Invest Analysis</b> <span>· Product &amp; Tech Lead</span><span class="desc">I built a personal-finance app that puts banks, investments and net worth on one map, with an AI copilot that explains what to do next.</span></span><svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+            <ul>
+              <li>I built a Next.js frontend and an async FastAPI backend on PostgreSQL, multi-tenant through row-level security</li>
+              <li>I designed the copilot so deterministic, versioned rules and a health score pick the recommended actions and the LLM writes the explanation; anything it proposes in chat needs the user's confirmation</li>
+              <li>I built bank-statement import on a connection layer designed for interchangeable providers, plus an engine for categories, recurring charges and net-worth history</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section class="sec sec--alt" id="builds" aria-labelledby="h-proj">
+  <div class="wrap">
+    <div class="head">
+      <span class="tag">Projects</span>
+      <h2 id="h-proj">Products I've built and platforms I lead</h2>
+      <p class="lead">My own products, the platforms I lead as fractional CTO, and client websites. Every one opens in a new tab.</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Project groups">
+      <button class="tab" role="tab" id="pr-t1" aria-controls="pr-p1" aria-selected="true" type="button">My products <span class="count">6</span></button>
+      <button class="tab" role="tab" id="pr-t2" aria-controls="pr-p2" aria-selected="false" tabindex="-1" type="button">Platforms I lead <span class="count">2</span></button>
+      <button class="tab" role="tab" id="pr-t3" aria-controls="pr-p3" aria-selected="false" tabindex="-1" type="button">Client websites <span class="count">3</span></button>
+    </div>
+
+    <div role="tabpanel" id="pr-p1" aria-labelledby="pr-t1" tabindex="0">
+      <ul class="pgrid">
+        <li class="card proj">
+          <div class="proj__img"><picture><source type="image/avif" srcset="/designs/assets/projects/closevibe-640.avif 640w, /designs/assets/projects/closevibe-1280.avif 1280w" sizes="(min-width:900px) 350px, (min-width:600px) 46vw, 92vw"><img src="/designs/assets/projects/closevibe-640.webp" srcset="/designs/assets/projects/closevibe-640.webp 640w, /designs/assets/projects/closevibe-1280.webp 1280w" sizes="(min-width:900px) 350px, (min-width:600px) 46vw, 92vw" width="640" height="400" alt="Screenshot of the Closevibe website" loading="lazy" decoding="async"></picture></div>
+          <div class="proj__b"><div class="proj__h"><h3><span class="n">01</span>Closevibe</h3><span class="st">Live</span></div><p>Multichannel AI sales and support platform I co-founded.</p><p class="meta">SaaS · Python, FastAPI, React</p></div>
+          <div class="proj__f"><a class="tlink" href="https://www.closevibe.com/" target="_blank" rel="noopener" aria-label="Visit Closevibe">Visit<svg class="i i--s" aria-hidden="true"><use href="#i-ext"/></svg></a><a class="tlink" href="#mission-closevibe">Read the case study</a></div>
+        </li>
+        <li class="card proj">
+          <div class="proj__img"><picture><source type="image/avif" srcset="/designs/assets/projects/calendavibe-640.avif 640w, /designs/assets/projects/calendavibe-1280.avif 1280w" sizes="(min-width:900px) 350px, (min-width:600px) 46vw, 92vw"><img src="/designs/assets/projects/calendavibe-640.webp" srcset="/designs/assets/projects/calendavibe-640.webp 640w, /designs/assets/projects/calendavibe-1280.webp 1280w" sizes="(min-width:900px) 350px, (min-width:600px) 46vw, 92vw" width="640" height="400" alt="Screenshot of the CalendaVibe website" loading="lazy" decoding="async"></picture></div>
+          <div class="proj__b"><div class="proj__h"><h3><span class="n">02</span>CalendaVibe</h3><span class="st">Live</span></div><p>Free online scheduling: booking links on Google Calendar and Outlook, Meet, Stripe payments and teams.</p><p class="meta">SaaS · React, Node.js, PostgreSQL</p></div>
+          <div class="proj__f"><a class="tlink" href="https://calendavibe.com/en" target="_blank" rel="noopener" aria-label="Visit CalendaVibe">Visit<svg class="i i--s" aria-hidden="true"><use href="#i-ext"/></svg></a></div>
+        </li>
+        <li class="card proj">
+          <div class="proj__img"><picture><source type="image/avif" srcset="/designs/assets/projects/outwires-640.avif 640w, /designs/assets/projects/outwires-1280.avif 1280w" sizes="(min-width:900px) 350px, (min-width:600px) 46vw, 92vw"><img src="/designs/assets/projects/outwires-640.webp" srcset="/designs/assets/projects/outwires-640.webp 640w, /designs/assets/projects/outwires-1280.webp 1280w" sizes="(min-width:900px) 350px, (min-width:600px) 46vw, 92vw" width="640" height="400" alt="Screenshot of the Outwires website" loading="lazy" decoding="async"></picture></div>
+          <div class="proj__b"><div class="proj__h"><h3><span class="n">03</span>Outwires</h3><span class="st">Live</span></div><p>Money transfers from Spain to Latin America with the full price upfront: fee, exchange rate and what your family receives.</p><p class="meta">Fintech · Next.js, NestJS, PostgreSQL</p></div>
+          <div class="proj__f"><a class="tlink" href="https://outwires.com/" target="_blank" rel="noopener" aria-label="Visit Outwires">Visit<svg class="i i--s" aria-hidden="true"><use href="#i-ext"/></svg></a></div>
+        </li>
+        <li class="card proj">
+          <div class="proj__img"><picture><source type="image/avif" srcset="/designs/assets/projects/investanalysis-640.avif 640w, /designs/assets/projects/investanalysis-1280.avif 1280w" sizes="(min-width:900px) 350px, (min-width:600px) 46vw, 92vw"><img src="/designs/assets/projects/investanalysis-640.webp" srcset="/designs/assets/projects/investanalysis-640.webp 640w, /designs/assets/projects/investanalysis-1280.webp 1280w" sizes="(min-width:900px) 350px, (min-width:600px) 46vw, 92vw" width="640" height="400" alt="Screenshot of the Invest Analysis website" loading="lazy" decoding="async"></picture></div>
+          <div class="proj__b"><div class="proj__h"><h3><span class="n">04</span>Invest Analysis</h3><span class="st">Live</span></div><p>Banks, investments and net worth on one map, with an AI copilot that explains what to do next.</p><p class="meta">Finance · Next.js, TypeScript, Node.js</p></div>
+          <div class="proj__f"><a class="tlink" href="https://investanalysis.ai/" target="_blank" rel="noopener" aria-label="Visit Invest Analysis">Visit<svg class="i i--s" aria-hidden="true"><use href="#i-ext"/></svg></a></div>
+        </li>
+        <li class="card proj">
+          <div class="proj__img"><picture><source type="image/avif" srcset="/designs/assets/projects/quinque-640.avif 640w, /designs/assets/projects/quinque-1280.avif 1280w" sizes="(min-width:900px) 350px, (min-width:600px) 46vw, 92vw"><img src="/designs/assets/projects/quinque-640.webp" srcset="/designs/assets/projects/quinque-640.webp 640w, /designs/assets/projects/quinque-1280.webp 1280w" sizes="(min-width:900px) 350px, (min-width:600px) 46vw, 92vw" width="640" height="400" alt="Screenshot of the Quinque website" loading="lazy" decoding="async"></picture></div>
+          <div class="proj__b"><div class="proj__h"><h3><span class="n">05</span>Quinque</h3><span class="st">Live</span></div><p>Decision journal based on the Cynefin framework, with AI assistance from Claude.</p><p class="meta">Productivity · React, Node.js, PostgreSQL</p></div>
+          <div class="proj__f"><a class="tlink" href="https://quinque.cesarnapoles.com/" target="_blank" rel="noopener" aria-label="Visit Quinque">Visit<svg class="i i--s" aria-hidden="true"><use href="#i-ext"/></svg></a></div>
+        </li>
+        <li class="card proj">
+          <div class="proj__img"><picture><source type="image/avif" srcset="/designs/assets/projects/fullstackquestions-640.avif 640w, /designs/assets/projects/fullstackquestions-1280.avif 1280w" sizes="(min-width:900px) 350px, (min-width:600px) 46vw, 92vw"><img src="/designs/assets/projects/fullstackquestions-640.webp" srcset="/designs/assets/projects/fullstackquestions-640.webp 640w, /designs/assets/projects/fullstackquestions-1280.webp 1280w" sizes="(min-width:900px) 350px, (min-width:600px) 46vw, 92vw" width="640" height="400" alt="Screenshot of the Fullstack Questions website" loading="lazy" decoding="async"></picture></div>
+          <div class="proj__b"><div class="proj__h"><h3><span class="n">06</span>Fullstack Questions</h3><span class="st">Live</span></div><p>500+ curated full-stack interview questions with explanations.</p><p class="meta">Education · Nextra, Next.js, MDX</p></div>
+          <div class="proj__f"><a class="tlink" href="https://fullstack.cesarnapoles.com" target="_blank" rel="noopener" aria-label="Visit Fullstack Questions">Visit<svg class="i i--s" aria-hidden="true"><use href="#i-ext"/></svg></a><a class="tlink" href="https://github.com/jcnapoles/interview-docs" target="_blank" rel="noopener" aria-label="View code of Fullstack Questions">View code</a></div>
+        </li>
+      </ul>
+    </div>
+
+    <div role="tabpanel" id="pr-p2" aria-labelledby="pr-t2" tabindex="0" hidden>
+      <ul class="pgrid">
+        <li class="card proj">
+          <div class="proj__img"><picture><source type="image/avif" srcset="/designs/assets/projects/cashela-640.avif 640w, /designs/assets/projects/cashela-1280.avif 1280w" sizes="(min-width:900px) 350px, (min-width:600px) 46vw, 92vw"><img src="/designs/assets/projects/cashela-640.webp" srcset="/designs/assets/projects/cashela-640.webp 640w, /designs/assets/projects/cashela-1280.webp 1280w" sizes="(min-width:900px) 350px, (min-width:600px) 46vw, 92vw" width="640" height="400" alt="Screenshot of the Cashela website" loading="lazy" decoding="async"></picture></div>
+          <div class="proj__b"><div class="proj__h"><h3><span class="n">07</span>Cashela</h3><span class="st">Live</span></div><p>Cross-border B2B payments platform: pay-ins, payouts, wallets and payment links.</p><p class="meta">Fintech · Laravel, Next.js, AWS</p><p class="chips"><span class="chip">Platform I lead</span></p></div>
+          <div class="proj__f"><a class="tlink" href="https://www.cashela.com/" target="_blank" rel="noopener" aria-label="Visit Cashela">Visit<svg class="i i--s" aria-hidden="true"><use href="#i-ext"/></svg></a></div>
+        </li>
+        <li class="card proj">
+          <div class="proj__img"><picture><source type="image/avif" srcset="/designs/assets/projects/1234ticket-640.avif 640w, /designs/assets/projects/1234ticket-1280.avif 1280w" sizes="(min-width:900px) 350px, (min-width:600px) 46vw, 92vw"><img src="/designs/assets/projects/1234ticket-640.webp" srcset="/designs/assets/projects/1234ticket-640.webp 640w, /designs/assets/projects/1234ticket-1280.webp 1280w" sizes="(min-width:900px) 350px, (min-width:600px) 46vw, 92vw" width="640" height="400" alt="Screenshot of the 1234ticket website" loading="lazy" decoding="async"></picture></div>
+          <div class="proj__b"><div class="proj__h"><h3><span class="n">08</span>1234ticket</h3><span class="st">Live</span></div><p>Event-ticketing platform connecting event producers and buyers, from seat maps to QR check-in.</p><p class="meta">Ticketing · Node.js, Next.js, PostgreSQL</p><p class="chips"><span class="chip">Platform I lead</span></p></div>
+          <div class="proj__f"><a class="tlink" href="https://1234ticket.com/" target="_blank" rel="noopener" aria-label="Visit 1234ticket">Visit<svg class="i i--s" aria-hidden="true"><use href="#i-ext"/></svg></a></div>
+        </li>
+      </ul>
+    </div>
+
+    <div role="tabpanel" id="pr-p3" aria-labelledby="pr-t3" tabindex="0" hidden>
+      <ul class="pgrid">
+        <li class="card proj">
+          <div class="proj__img"><picture><source type="image/avif" srcset="/designs/assets/projects/dretimediacio-640.avif 640w, /designs/assets/projects/dretimediacio-1280.avif 1280w" sizes="(min-width:900px) 350px, (min-width:600px) 46vw, 92vw"><img src="/designs/assets/projects/dretimediacio-640.webp" srcset="/designs/assets/projects/dretimediacio-640.webp 640w, /designs/assets/projects/dretimediacio-1280.webp 1280w" sizes="(min-width:900px) 350px, (min-width:600px) 46vw, 92vw" width="640" height="400" alt="Screenshot of the Dret i Mediació website" loading="lazy" decoding="async"></picture></div>
+          <div class="proj__b"><div class="proj__h"><h3><span class="n">09</span>Dret i Mediació</h3><span class="st st--pre">Preview</span></div><p>Website for a Barcelona law firm: appointment booking, multilingual, admin panel.</p><p class="meta">Legal · Next.js, Supabase, Tailwind</p></div>
+          <div class="proj__f"><a class="tlink" href="https://dretimediacio.vercel.app/" target="_blank" rel="noopener" aria-label="Visit Dret i Mediació">Visit<svg class="i i--s" aria-hidden="true"><use href="#i-ext"/></svg></a></div>
+        </li>
+        <li class="card proj">
+          <div class="proj__img"><picture><source type="image/avif" srcset="/designs/assets/projects/vcdetectius-640.avif 640w, /designs/assets/projects/vcdetectius-1280.avif 1280w" sizes="(min-width:900px) 350px, (min-width:600px) 46vw, 92vw"><img src="/designs/assets/projects/vcdetectius-640.webp" srcset="/designs/assets/projects/vcdetectius-640.webp 640w, /designs/assets/projects/vcdetectius-1280.webp 1280w" sizes="(min-width:900px) 350px, (min-width:600px) 46vw, 92vw" width="640" height="400" alt="Screenshot of the VC Detectius website" loading="lazy" decoding="async"></picture></div>
+          <div class="proj__b"><div class="proj__h"><h3><span class="n">10</span>VC Detectius</h3><span class="st st--pre">Preview</span></div><p>Private detective agency site built for trust and conversion.</p><p class="meta">Services · React, i18n, Tailwind</p></div>
+          <div class="proj__f"><a class="tlink" href="https://vcdetectius.vercel.app/en" target="_blank" rel="noopener" aria-label="Visit VC Detectius">Visit<svg class="i i--s" aria-hidden="true"><use href="#i-ext"/></svg></a></div>
+        </li>
+        <li class="card proj">
+          <div class="proj__img"><picture><source type="image/avif" srcset="/designs/assets/projects/fiatbrav-640.avif 640w, /designs/assets/projects/fiatbrav-1280.avif 1280w" sizes="(min-width:900px) 350px, (min-width:600px) 46vw, 92vw"><img src="/designs/assets/projects/fiatbrav-640.webp" srcset="/designs/assets/projects/fiatbrav-640.webp 640w, /designs/assets/projects/fiatbrav-1280.webp 1280w" sizes="(min-width:900px) 350px, (min-width:600px) 46vw, 92vw" width="640" height="400" alt="Screenshot of the FiatBrav website" loading="lazy" decoding="async"></picture></div>
+          <div class="proj__b"><div class="proj__h"><h3><span class="n">11</span>FiatBrav</h3><span class="st st--pre">Preview</span></div><p>Corporate site for an auto parts distributor in Venezuela.</p><p class="meta">Automotive · React, i18n, Tailwind</p></div>
+          <div class="proj__f"><a class="tlink" href="https://fiatbrav.vercel.app/en" target="_blank" rel="noopener" aria-label="Visit FiatBrav">Visit<svg class="i i--s" aria-hidden="true"><use href="#i-ext"/></svg></a></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STACK ================= -->
+<section class="sec" id="stack" aria-labelledby="h-stack">
+  <div class="wrap">
+    <div class="head">
+      <span class="tag">Stack</span>
+      <h2 id="h-stack">Tools I trust in production</h2>
+      <p class="lead">Chosen for your problem, not my preferences.</p>
+    </div>
+    <div class="stack">
+      <div><h3>BACKEND</h3><ul class="chips"><li class="chip">Java</li><li class="chip">Spring</li><li class="chip">Node.js</li><li class="chip">Python</li><li class="chip">FastAPI</li><li class="chip">Kafka</li></ul></div>
+      <div><h3>FRONTEND</h3><ul class="chips"><li class="chip">React</li><li class="chip">Next.js</li><li class="chip">Angular</li><li class="chip">TypeScript</li></ul></div>
+      <div><h3>CLOUD &amp; DEVOPS</h3><ul class="chips"><li class="chip">AWS</li><li class="chip">GCP</li><li class="chip">Azure</li><li class="chip">Docker</li><li class="chip">Kubernetes</li><li class="chip">GitHub Actions</li><li class="chip">Jenkins</li></ul></div>
+      <div><h3>DATA</h3><ul class="chips"><li class="chip">PostgreSQL</li><li class="chip">MongoDB</li><li class="chip">Redis</li><li class="chip">Oracle</li></ul></div>
+      <div><h3>AI</h3><ul class="chips"><li class="chip">RAG</li><li class="chip">LLM integration</li><li class="chip">pgvector</li></ul></div>
+    </div>
+    <p class="foot-note">Also in the log: Liferay, Hibernate, Maven, GraphQL, Cypress, Jest, JUnit, Selenium, JMeter</p>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="sec sec--alt" id="faq" aria-labelledby="h-faq">
+  <div class="wrap">
+    <div class="head">
+      <span class="tag">FAQ</span>
+      <h2 id="h-faq">Questions clients ask</h2>
+    </div>
+    <div class="faq">
+      <div class="faq__col">
+        <details open>
+          <summary>What does a fractional CTO do?<svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+          <p>A fractional CTO gives you senior technology leadership part-time or per project: strategy, architecture, and team and vendor decisions. It suits companies that need CTO judgment before, or instead of, a full-time hire.</p>
+        </details>
+        <details>
+          <summary>Do you only advise, or do you also build?<svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+          <p>Both. I set direction and still design and build: I built Closevibe's platform end to end.</p>
+        </details>
+        <details>
+          <summary>How do we start?<svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+          <p>With a 30-minute intro call about your product, your team and the decision that's keeping you up at night. If it makes sense to continue, I review your architecture, code, cloud setup and delivery process and give you a prioritized roadmap.</p>
+        </details>
+      </div>
+      <div class="faq__col">
+        <details>
+          <summary>Can you help us hire engineers?<svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+          <p>Yes. I run structured technical interviews for full-stack developer candidates at CaixaBank Tech, and I can help you define roles, run interviews and onboard new engineers.</p>
+        </details>
+        <details>
+          <summary>Which industries have you worked in?<svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+          <p>Banking, fintech and payments, insurance, e-commerce, event ticketing and SaaS, plus intellectual-property and public-sector software earlier in my career.</p>
+        </details>
+        <details>
+          <summary>Do you work remotely, and in which languages?<svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+          <p>Yes. I'm based in Tarragona, Spain, available for remote and hybrid work, in Spanish and English.</p>
+        </details>
+      </div>
+    </div>
+    <div class="cta-row">
+      <p>Still unsure?</p>
+      <a class="btn btn--primary" href="https://closevibe.com/r/cesar-napoles/meeting-30min" target="_blank" rel="noopener">Book a 30-min call</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="sec sec--band" id="contact" aria-labelledby="h-contact">
+  <div class="wrap contact">
+    <div>
+      <span class="tag">Contact</span>
+      <h2 id="h-contact">Your next technical decision should be the <em>right</em> one.</h2>
+      <p class="lead">Book a 30-minute call. Tell me where you are and where you need to be, and we'll work out whether and how I can help.</p>
+      <div class="hero__cta">
+        <a class="btn btn--primary" href="https://closevibe.com/r/cesar-napoles/meeting-30min" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg>Book a 30-min call</a>
+        <a class="btn btn--ghost" href="/#contact-form">Or send a message</a>
+      </div>
+      <p class="micro">You leave with a clear next step.</p>
+
+      <dl class="cinfo">
+        <div><dt>BASE</dt><dd>Tarragona, Spain · Remote &amp; hybrid</dd></div>
+        <div><dt>LOCAL TIME</dt><dd class="num">Tarragona <span id="clock">(Europe/Madrid)</span></dd></div>
+        <div><dt>LANGUAGES</dt><dd>English · Spanish</dd></div>
+      </dl>
+    </div>
+
+    <div class="card reach" id="message">
+      <h3>Tell me what you're building</h3>
+      <p>Prefer writing to talking? Send a few lines and I'll reply by email.</p>
+      <a class="btn btn--ghost btn--block" href="/#contact-form"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>Send a message</a>
+      <dl class="cinfo">
+        <div><dt>CALL · 30 MIN</dt><dd><a href="https://closevibe.com/r/cesar-napoles/meeting-30min" target="_blank" rel="noopener">Book a call (opens my Closevibe calendar)</a></dd></div>
+        <div><dt>LINKEDIN</dt><dd><a href="https://linkedin.com/in/jcnapoles" target="_blank" rel="noopener">linkedin.com/in/jcnapoles</a></dd></div>
+        <div><dt>GITHUB</dt><dd><a href="https://github.com/jcnapoles" target="_blank" rel="noopener">github.com/jcnapoles</a></dd></div>
+        <div><dt>CV</dt><dd><a href="/Cesar_Napoles_CV.pdf" download><svg class="i i--s" aria-hidden="true"><use href="#i-dl"/></svg>Download CV (PDF, 355 KB)</a></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="brand" href="/designs/producto/index.html"><span class="brand__mark" aria-hidden="true">CN</span><span><b>Cesar Napoles</b><small>Fractional CTO</small></span></a>
+        <p class="tagline">Fractional CTO for startups and SMEs. Strategy, architecture and teams that ship.</p>
+        <p class="loc">Based in Tarragona, Spain · Remote &amp; hybrid</p>
+      </div>
+      <nav aria-label="Footer navigation">
+        <h3>Navigate</h3>
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#results">Results</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#builds">Projects</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h3>Connect</h3>
+        <ul>
+          <li><a href="https://linkedin.com/in/jcnapoles" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://github.com/jcnapoles" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://closevibe.com/r/cesar-napoles/meeting-30min" target="_blank" rel="noopener">Book a call</a></li>
+          <li><a href="/#contact-form">Send a message</a></li>
+        </ul>
+        <h3 class="gap">Resources</h3>
+        <ul>
+          <li><a href="/Cesar_Napoles_CV.pdf" download>Download CV (PDF, 355 KB)</a></li>
+          <li><a href="/versions/index.html">All versions</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Status</h3>
+        <a class="status" href="#contact"><span class="dot" aria-hidden="true"></span>Open to new fractional CTO engagements</a>
+        <ul><li><a href="#top">Back to top</a></li></ul>
+      </div>
+    </div>
+    <div class="fbar"><span>© 2026 Cesar Napoles</span></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+
+  // Mobile menu
+  var rail=document.getElementById('rail'),btn=document.getElementById('menuBtn'),menu=document.getElementById('menu');
+  function setMenu(open){rail.classList.toggle('is-open',open);btn.setAttribute('aria-expanded',open?'true':'false');}
+  btn.addEventListener('click',function(){setMenu(!rail.classList.contains('is-open'));});
+  menu.addEventListener('click',function(e){if(e.target.closest('a'))setMenu(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&rail.classList.contains('is-open')){setMenu(false);btn.focus();}});
+
+  // Tabs (WAI-ARIA pattern, arrow keys)
+  document.querySelectorAll('[role="tablist"]').forEach(function(list){
+    var tabs=Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+    function select(tab,focus){
+      tabs.forEach(function(t){
+        var on=t===tab;
+        t.setAttribute('aria-selected',on?'true':'false');
+        t.tabIndex=on?0:-1;
+        var p=document.getElementById(t.getAttribute('aria-controls'));
+        if(p)p.hidden=!on;
+      });
+      if(focus)tab.focus();
+    }
+    tabs.forEach(function(tab,i){
+      tab.addEventListener('click',function(){select(tab,false);});
+      tab.addEventListener('keydown',function(e){
+        // Up/Down move between tabs only in a vertical tablist; elsewhere they keep scrolling the page
+        var n=null,vertical=list.getAttribute('aria-orientation')==='vertical';
+        if(e.key==='ArrowRight'||(vertical&&e.key==='ArrowDown'))n=tabs[(i+1)%tabs.length];
+        else if(e.key==='ArrowLeft'||(vertical&&e.key==='ArrowUp'))n=tabs[(i-1+tabs.length)%tabs.length];
+        else if(e.key==='Home')n=tabs[0];
+        else if(e.key==='End')n=tabs[tabs.length-1];
+        if(n){e.preventDefault();select(n,true);}
+      });
+    });
+  });
+
+  // A link to something inside a hidden tab panel reveals that panel first
+  function reveal(){
+    var id=decodeURIComponent((location.hash||'').slice(1));if(!id)return;
+    var el=document.getElementById(id);if(!el)return;
+    var p=el.closest('[role="tabpanel"][hidden]');
+    if(p){var t=document.getElementById(p.getAttribute('aria-labelledby'));if(t){t.click();el.scrollIntoView();}}
+  }
+  window.addEventListener('hashchange',reveal);reveal();
+
+  // FAQ: one open at a time
+  var faqs=Array.prototype.slice.call(document.querySelectorAll('.faq details'));
+  faqs.forEach(function(d){d.addEventListener('toggle',function(){if(d.open)faqs.forEach(function(o){if(o!==d)o.open=false;});});});
+
+  // Scroll progress + current section in the rail
+  var bar=document.getElementById('progress');
+  function onScroll(){var max=root.scrollHeight-root.clientHeight;bar.style.transform='scaleX('+(max>0?Math.min(1,root.scrollTop/max):0)+')';}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  var links={};
+  document.querySelectorAll('.rail__list a[href^="#"]').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(!en.isIntersecting)return;
+        Object.keys(links).forEach(function(id){links[id].removeAttribute('aria-current');});
+        if(links[en.target.id])links[en.target.id].setAttribute('aria-current','true');
+      });
+    },{rootMargin:'-35% 0px -60% 0px'});
+    Object.keys(links).forEach(function(id){var s=document.getElementById(id);if(s)io.observe(s);});
+  }
+
+  // Local time in Tarragona (computed in the browser, no request)
+  var clock=document.getElementById('clock');
+  function tick(){try{clock.textContent=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Europe/Madrid'}).format(new Date());}catch(e){}}
+  tick();setInterval(tick,30000);
+
+  // Browser chrome colour follows the theme (read from the page tokens)
+  var meta=document.getElementById('themeColor');
+  function paintMeta(){var c=getComputedStyle(root).getPropertyValue('--rail-bg').trim();if(c&&meta)meta.setAttribute('content',c);}
+  document.addEventListener('cn:themechange',paintMeta);paintMeta();
+})();
+</script>
+</body>
+</html>

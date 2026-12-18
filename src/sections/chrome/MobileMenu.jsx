@@ -13,7 +13,7 @@ import ExternalLink from "@/components/ui/ExternalLink";
 import MotionToggle from "@/components/ui/MotionToggle";
 import LanguageSwitch from "@/components/ui/LanguageSwitch";
 import { t } from "@/i18n";
-import { PreviousVersionLink, VersionSwitchLink } from "@/components/system/VersionSwitch";
+import { AllVersionsLink, PreviousVersionLink, VersionSwitchLink } from "@/components/system/VersionSwitch";
 import useLenis from "@/hooks/useLenis";
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -255,6 +255,7 @@ export default function MobileMenu({ open, onClose, toggleRef, headerRef, active
                 <m.div variants={item} className="flex flex-wrap items-center gap-x-8">
                   <VersionSwitchLink className={VERSION_LINK} />
                   <PreviousVersionLink className={VERSION_LINK} />
+                  <AllVersionsLink className={VERSION_LINK} />
                 </m.div>
               </m.div>
             </div>

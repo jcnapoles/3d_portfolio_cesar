@@ -14,7 +14,7 @@ import MotionToggle from "@/components/ui/MotionToggle";
 import LanguageSwitch from "@/components/ui/LanguageSwitch";
 import OrbitRing from "@/components/ui/OrbitRing";
 import StatusDot from "@/components/ui/StatusDot";
-import { PreviousVersionLink, VersionSwitchLink } from "@/components/system/VersionSwitch";
+import { AllVersionsLink, PreviousVersionLink, VersionSwitchLink } from "@/components/system/VersionSwitch";
 import useLenis from "@/hooks/useLenis";
 import useInViewport from "@/hooks/useInViewport";
 import Wordmark from "@/sections/footer/Wordmark";
@@ -194,12 +194,15 @@ export default function Footer() {
                   {CV_LABEL}
                 </a>
               </li>
-              {/* The two version links: here from 768, in the bottom bar below it. */}
+              {/* The version links: here from 768, in the bottom bar below it. */}
               <li className="max-md:hidden">
                 <VersionSwitchLink className={LINK} />
               </li>
               <li className="max-md:hidden">
                 <PreviousVersionLink className={LINK} />
+              </li>
+              <li className="max-md:hidden">
+                <AllVersionsLink className={LINK} />
               </li>
             </ul>
           </div>
@@ -240,13 +243,14 @@ export default function Footer() {
         </div>
 
         {/* Row 4: bottom bar */}
-        {/* < 768: centred and wrapping; the LCP readout is hidden and the two version links join the bar. */}
+        {/* < 768: centred and wrapping; the LCP readout is hidden and the version links join the bar. */}
         <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 font-mono text-hud-xs uppercase text-ink-3 max-md:justify-center max-md:text-balance">
           <span>© {new Date().getFullYear()} Cesar Napoles</span>
           <span>{t({ en: "Chat assistant powered by Closevibe", es: "Asistente de chat con tecnología de Closevibe" })}</span>
           <LcpReadout className="max-md:hidden" />
           <VersionSwitchLink className={BAR_LINK} iconSize={14} />
           <PreviousVersionLink className={BAR_LINK} iconSize={14} />
+          <AllVersionsLink className={BAR_LINK} iconSize={14} />
           {/* Pushed to the row's right edge from 768 (tablet matches desktop); centred with the rest below 768. */}
           <MotionToggle className="md:ml-auto" />
           <LanguageSwitch />
