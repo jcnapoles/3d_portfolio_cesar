@@ -30,15 +30,19 @@ export const PLACEMENTS = ["nav", "menu", "hero", "fit", "svc-fcto", "svc-arch",
 export const bookingUrl = (placement, lang = LOCALE) =>
   `${BOOKING[lang] || BOOKING.en}?utm_source=site&utm_medium=cta&utm_content=${encodeURIComponent(placement)}`;
 export const NAV_OFFSET = 88;
+/**
+ * Chapters. `label` is the plain word a visitor reads first (section HUD rows, the mission rail, sr-only link
+ * names); `name` is the themed one, shown as the quiet right-hand text of a section's HUD row.
+ */
 export const CHAPTERS = [
   { index: "00", name: t({ en: "LAUNCH", es: "DESPEGUE" }), id: "top", label: t({ en: "Launch", es: "Inicio" }) },
-  { index: "01", name: t({ en: "BRIEFING", es: "BRIEFING" }), id: "fit", label: t({ en: "Briefing", es: "Briefing" }) },
+  { index: "01", name: t({ en: "BRIEFING", es: "BRIEFING" }), id: "fit", label: t({ en: "Is this you?", es: "¿Te ves aquí?" }) },
   { index: "02", name: t({ en: "FLIGHT MODES", es: "MODOS DE VUELO" }), id: "services", label: t({ en: "Services", es: "Servicios" }) },
   { index: "03", name: t({ en: "MISSIONS", es: "MISIONES" }), id: "results", label: t({ en: "Results", es: "Resultados" }) },
   { index: "04", name: t({ en: "FLIGHT PLAN", es: "PLAN DE VUELO" }), id: "process", label: t({ en: "Process", es: "Proceso" }) },
   { index: "05", name: t({ en: "TRANSMISSIONS", es: "TRANSMISIONES" }), id: "testimonials", label: t({ en: "Testimonials", es: "Testimonios" }) },
   { index: "06", name: t({ en: "TRAJECTORY", es: "TRAYECTORIA" }), id: "about", label: t({ en: "About", es: "Sobre mí" }) },
-  { index: "07", name: t({ en: "FLEET", es: "FLOTA" }), id: "builds", label: t({ en: "Builds", es: "Proyectos" }) },
+  { index: "07", name: t({ en: "FLEET", es: "FLOTA" }), id: "builds", label: t({ en: "Projects", es: "Proyectos" }) },
   { index: "08", name: t({ en: "SYSTEMS", es: "SISTEMAS" }), id: "stack", label: t({ en: "Stack", es: "Stack" }) },
   { index: "09", name: t({ en: "PRE-FLIGHT CHECKS", es: "CHEQUEOS PREVIOS" }), id: "faq", label: t({ en: "FAQ", es: "FAQ" }) },
   { index: "10", name: t({ en: "OPEN CHANNEL", es: "CANAL ABIERTO" }), id: "contact", label: t({ en: "Contact", es: "Contacto" }) },
@@ -58,6 +62,15 @@ export const NAV_ITEMS = [
   { id: "blog", label: { en: "Blog", es: "Blog" }, page: true },
 ];
 export const NAV_LINKS = NAV_ITEMS.map(({ page, label, ...l }) => ({ ...l, label: t(label), ...(page ? { href: blogPath() } : {}) }));
+/**
+ * Mobile menu only: the navbar links plus the two sections the bar has no room for (Projects, FAQ), placed in page
+ * order before the Blog link. Kept out of NAV_ITEMS so the desktop bar and the blog header stay as they are.
+ */
+const MENU_EXTRA = [
+  { id: "builds", label: t({ en: "Projects", es: "Proyectos" }), chapter: "07" },
+  { id: "faq", label: "FAQ", chapter: "09" },
+];
+export const MENU_LINKS = [...NAV_LINKS.filter((l) => !l.href), ...MENU_EXTRA, ...NAV_LINKS.filter((l) => l.href)];
 export const ANCHORS = {
   heroCta: "hero-cta",
   contactForm: "contact-form",

@@ -121,7 +121,7 @@ export default function Navbar() {
               {NAV_LINKS.map((link) => {
                 const active = !link.href && link.chapter === chapter;
                 return (
-                  // 1024-1279: the centred links share the bar with the language switch and a longer Spanish CTA,
+                  // 1024-1279: the centred links share the bar with the language switch and the booking CTA,
                   // so `wideOnly` links (still in MissionRail and the mobile menu) wait for 1280.
                   <li key={link.id} className={link.wideOnly ? "hidden xl:block" : undefined}>
                     <a
@@ -146,17 +146,12 @@ export default function Navbar() {
           </nav>
 
           <div className="relative flex shrink-0 items-center gap-1 md:gap-1.5">
-            <LanguageSwitch className="max-[389px]:hidden" />
-            <BookingButton
-              placement="nav"
-              size="sm"
-              magnetic
-              cursorLock
-              data-magnet="8"
-              className="max-md:px-4 max-md:[&_svg]:hidden"
-            >
-              <span className="md:hidden">{t({ en: "Book", es: "Reservar" })}</span>
-              <span className="hidden md:inline">{t({ en: "Book a call", es: "Agendar llamada" })}</span>
+            {/* < 768: no booking button here (the sticky pill and the menu carry it), so the language switch always
+                fits, down to 320 px. 1024-1279: the short label, because the bar is shared with the centred links. */}
+            <LanguageSwitch />
+            <BookingButton placement="nav" size="sm" magnetic cursorLock data-magnet="8" className="max-md:hidden">
+              <span className="hidden lg:inline xl:hidden">{t({ en: "Book", es: "Agendar" })}</span>
+              <span className="lg:hidden xl:inline">{t({ en: "Book a call", es: "Agenda una llamada" })}</span>
             </BookingButton>
             <button
               ref={toggleRef}

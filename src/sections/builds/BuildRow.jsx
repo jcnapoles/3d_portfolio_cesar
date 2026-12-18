@@ -4,29 +4,40 @@ import ExternalLink from "@/components/ui/ExternalLink";
 import Picture from "@/components/ui/Picture";
 import RevealItem from "@/components/ui/RevealItem";
 import StatusDot from "@/components/ui/StatusDot";
+import { cn } from "@/lib/cn";
 import { projectShots } from "@/assets/media";
 import { t } from "@/i18n";
 
 /**
  * One build. A card below 1024 px (inline screenshot), a typographic index row from 1024 px whose
  * screenshot lives in the sticky BuildPreview next to the list (grid areas in builds.css).
- * The row is a <div> grid with two sibling anchors, never nested: the main link stretches over the
- * whole row through an ::after overlay, and "View code" sits above that overlay (relative z-[2]).
- * `active` (desktop only) marks the row the preview is showing.
+ * The row is a <div> grid with sibling anchors, never nested: the main link stretches over the
+ * whole row through an ::after overlay, and the secondary links ("Read the case study", "View code")
+ * sit above that overlay (relative z-[2]).
+ * The name is an <h4>: the group sub-heading above the list (Builds.jsx) is the <h3>.
+ * `active` (desktop only) marks the row the preview is showing. `light` is the quieter style of the
+ * client-website group (smaller name; from 1024 px also a tighter row without the stack chips).
+ * `collapsed` hides the row below 640 px until "Show all projects" is pressed (Builds.jsx).
  */
-export default function BuildRow({ build, index, active = false }) {
-  const { key, name, sector, status, href, code, description, stack, lead } = build;
+export default function BuildRow({ build, index, active = false, light = false, collapsed = false }) {
+  const { key, name, sector, status, href, code, caseStudy, description, stack, lead } = build;
   const live = status === "LIVE";
   const shot = projectShots[key];
 
   return (
-    <RevealItem as="li" className="h-full">
-      <div className="build-row group/row" data-build-key={key} data-active={active ? "true" : undefined} data-cursor="lock">
+    <RevealItem as="li" className={cn("h-full", collapsed && "max-sm:hidden")}>
+      <div
+        className="build-row group/row"
+        data-build-key={key}
+        data-active={active ? "true" : undefined}
+        data-light={light ? "true" : undefined}
+        data-cursor="lock"
+      >
         <span aria-hidden="true" className="build-index font-mono text-[13px] tabular text-ink-3">
           {String(index + 1).padStart(2, "0")}
         </span>
 
-        <h3 className="build-name text-h3 stretch-112 text-ink-1">
+        <h4 className={cn("build-name stretch-112 text-ink-1", light ? "text-h4" : "text-h3")}>
           <a
             href={href}
             target="_blank"
@@ -43,7 +54,7 @@ export default function BuildRow({ build, index, active = false }) {
                 : t({ en: " preview (opens in a new tab)", es: " (se abre en una pestaña nueva)" })}
             </span>
           </a>
-        </h3>
+        </h4>
 
         <p className="build-desc max-w-[46ch] text-small text-ink-2">{description}</p>
 
@@ -70,15 +81,23 @@ export default function BuildRow({ build, index, active = false }) {
           </div>
         </div>
 
-        {code ? (
-          <p className="build-code">
-            <ExternalLink
-              href={code}
-              srHint={t({ en: `for ${name} (opens in a new tab)`, es: `de ${name} (se abre en una pestaña nueva)` })}
-              className="relative z-[2] inline-flex items-center text-small coarse:min-h-11"
-            >
-              {t({ en: "View code", es: "Ver código" })}
-            </ExternalLink>
+        {caseStudy || code ? (
+          <p className="build-code flex flex-wrap items-center gap-x-5">
+            {caseStudy ? (
+              <a href={caseStudy} className="link-ion relative z-[2] inline-flex items-center text-small coarse:min-h-11">
+                {t({ en: "Read the case study", es: "Ver el caso" })}
+                <span className="sr-only">{t({ en: `: ${name}`, es: ` de ${name}` })}</span>
+              </a>
+            ) : null}
+            {code ? (
+              <ExternalLink
+                href={code}
+                srHint={t({ en: `for ${name} (opens in a new tab)`, es: `de ${name} (se abre en una pestaña nueva)` })}
+                className="relative z-[2] inline-flex items-center text-small coarse:min-h-11"
+              >
+                {t({ en: "View code", es: "Ver código" })}
+              </ExternalLink>
+            ) : null}
           </p>
         ) : null}
 

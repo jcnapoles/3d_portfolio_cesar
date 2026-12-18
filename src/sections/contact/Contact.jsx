@@ -20,7 +20,7 @@ export default function Contact() {
     // above the section vertically.
     <Section id="contact" chapter="10" labelledBy="contact-title" rails={false} className="overflow-x-clip">
       <LaunchWindow eclipseRef={eclipseRef} />
-      <div className="mt-20 grid grid-cols-1 gap-6 sm:mt-24 lg:mt-32 lg:grid-cols-12 lg:items-start">
+      <div className="mt-16 grid grid-cols-1 gap-6 lg:mt-24 lg:grid-cols-12 lg:items-start">
         {/* On tall-enough desktops the form card rides along while the (taller) channel panel scrolls past. */}
         <ContactForm
           className="lg:col-span-7 [@media(min-width:1024px)_and_(min-height:760px)]:sticky [@media(min-width:1024px)_and_(min-height:760px)]:top-28"

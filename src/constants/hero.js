@@ -1,5 +1,5 @@
 // Hero (spec 6.2) copy and data. Numbers come only from claims.js (FACTS / verified CLAIMS).
-import { CLAIMS, FACTS, sttokMetricKey } from "@/constants/claims";
+import { CLAIMS, FACTS, isVerified } from "@/constants/claims";
 import { ANCHORS } from "@/constants/site";
 import { t } from "@/i18n";
 
@@ -7,8 +7,13 @@ export const HERO_COPY = {
   eyebrow: t({ en: "FRACTIONAL CTO FOR STARTUPS & SMES", es: "CTO FRACCIONAL PARA STARTUPS Y PYMES" }),
   subtitle: t({ en: "Without the full-time CTO.", es: "Sin un CTO a tiempo completo." }),
   lead: t({
-    en: "I help founders and leadership teams make the right technical calls, scale their platforms and build engineering teams that ship. Hands-on, with 12+ years across banking, fintech, insurance and e-commerce.",
-    es: "Ayudo a fundadores y equipos directivos a tomar las decisiones técnicas correctas, escalar sus plataformas y formar equipos de ingeniería que entregan. Con implicación directa y más de 12 años en banca, fintech, seguros y e-commerce.",
+    en: "I help founders and leadership teams make the right technical decisions, scale their platforms and build engineering teams that ship, part-time or per project.",
+    es: "Ayudo a fundadores y equipos directivos a tomar las decisiones técnicas correctas, escalar sus plataformas y formar equipos de ingeniería que sacan producto, a tiempo parcial o por proyecto.",
+  }),
+  // Second sentence of the lead: shown from 768 px only (Hero.jsx), so the CTA stays above the fold on phones.
+  leadMore: t({
+    en: "Hands-on, with 12+ years across banking, fintech, insurance and e-commerce.",
+    es: "Sigo programando, con más de 12 años en banca, fintech, seguros y e-commerce.",
   }),
   primaryCta: t({ en: "Book a 30-min call", es: "Agenda una llamada de 30 min" }),
   secondaryCta: t({ en: "See results", es: "Ver resultados" }),
@@ -20,26 +25,13 @@ export const HERO_COPY = {
 
 /**
  * Proof chips (value is uppercased with CSS; the DOM keeps natural case for screen readers).
- * Closevibe leads (Cesar's own company, featured first across the hero and the telemetry band).
- * The last chip is the single Sttok metric: sttokP95 when verified, else sttokInfraSpend (lead addendum),
- * else no chip. Flipping a claim in claims.js is the only edit needed.
+ * Two numeric chips from two clients: the Sttok scale (a fact) and the FIATC adoption figure, which shows only
+ * while its claim is verified. Flipping a claim in claims.js is the only edit needed.
+ * (The Closevibe role leads the telemetry band and the logo strip; "Sr. Tech Lead" stays in the readouts below.)
  */
-const STTOK_METRIC_CHIP = {
-  sttokP95: { unit: t({ en: "p95 latency", es: "latencia p95" }), label: "Sttok" },
-  sttokInfraSpend: {
-    unit: t({ en: "infra spend", es: "gasto en infra" }),
-    label: t({ en: "Sttok AWS projection", es: "Proyección AWS de Sttok" }),
-    ariaLabel: t({
-      en: "Sttok case study: 30% lower projected infrastructure spend",
-      es: "Caso de estudio de Sttok: 30% menos de gasto proyectado en infraestructura",
-    }),
-  },
-};
-
 export function getProofChips() {
   const users = FACTS.sttokUsers.display;
   const chips = [
-    { key: "closevibe", value: t({ en: "Co-founder & CTO", es: "Cofundador y CTO" }), label: "Closevibe", href: `#${ANCHORS.missions.closevibe}` },
     {
       key: "sttok-users",
       value: t({ en: `${users} users`, es: `${users} usuarios` }),
@@ -47,18 +39,18 @@ export function getProofChips() {
       href: `#${ANCHORS.missions.sttok}`,
       ariaLabel: t({ en: `Sttok case study: architecture for ${users} users`, es: `Caso de estudio de Sttok: arquitectura para ${users} usuarios` }),
     },
-    { key: "caixabank", value: "Sr. Tech Lead", label: "CaixaBank Tech", href: "#about" },
   ];
-  const metric = sttokMetricKey();
-  if (metric && STTOK_METRIC_CHIP[metric]) {
-    const claim = CLAIMS[metric];
-    const chip = STTOK_METRIC_CHIP[metric];
+  if (isVerified("fiatcAdoption")) {
+    const claim = CLAIMS.fiatcAdoption;
     chips.push({
-      key: metric,
-      value: `${claim.display} ${chip.unit}`,
-      label: chip.label,
-      href: claim.href || `#${ANCHORS.missions.sttok}`,
-      ariaLabel: chip.ariaLabel,
+      key: "fiatcAdoption",
+      value: t({ en: `${claim.display} internal adoption`, es: `${claim.display} adopción interna` }),
+      label: "FIATC Seguros",
+      href: claim.href || `#${ANCHORS.missions.fiatc}`,
+      ariaLabel: t({
+        en: `FIATC Seguros case study: ${claim.display} internal adoption`,
+        es: `Caso de estudio de FIATC Seguros: ${claim.display} de adopción interna`,
+      }),
     });
   }
   return chips;

@@ -9,7 +9,7 @@ const WORDS = t({
   en: ["STRATEGY", "ARCHITECTURE", "TEAMS", "CLOUD", "AI", "PRODUCT"],
   es: ["ESTRATEGIA", "ARQUITECTURA", "EQUIPOS", "CLOUD", "IA", "PRODUCTO"],
 });
-const REPEATS = 3; // each row is repeated three times for width
+const REPEATS = 3; // the word list is repeated three times for width
 
 function Row({ className }) {
   return (
@@ -28,8 +28,9 @@ function Row({ className }) {
 
 /**
  * 6.7 Kinetic word strip, between Missions and Process. Decorative (aria-hidden), not a Section:
- * no chapter, no heading. Motion is CSS scroll-driven only (kinetic-strip.css, @supports-gated and
- * motion-gated); it clips itself so it can never cause horizontal page scroll.
+ * no chapter, no heading. One row, from 768 px only (hidden on phones, where it was a screen of pure decoration).
+ * Motion is CSS scroll-driven only (kinetic-strip.css, @supports-gated and motion-gated); it clips itself so it
+ * can never cause horizontal page scroll.
  * data-offscreen follows the Section contract (200 px margin) so nothing inside runs while offscreen.
  */
 export default function KineticStrip() {
@@ -41,10 +42,9 @@ export default function KineticStrip() {
       ref={ref}
       aria-hidden="true"
       data-offscreen={onScreen ? "false" : "true"}
-      className="relative z-content select-none overflow-clip py-16 font-bold leading-[.9] stretch-125 whitespace-nowrap text-[clamp(4rem,1.3rem+11.8vw,12rem)]"
+      className="relative z-content select-none overflow-clip py-16 font-bold leading-[.9] stretch-125 whitespace-nowrap text-[clamp(4rem,1.3rem+11.8vw,12rem)] max-md:hidden"
     >
-      <Row className="kinetic-row--1 text-ink-1/10" />
-      <Row className="kinetic-row--2 text-ion/[.08]" />
+      <Row className="text-ink-1/10" />
     </div>
   );
 }

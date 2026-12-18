@@ -5,7 +5,7 @@ import { FaGithub, FaLinkedinIn } from "react-icons/fa6";
 import { cn } from "@/lib/cn";
 import { EASE } from "@/lib/motion";
 import { scrollToId, scrollToTop } from "@/lib/scroll";
-import { CV_LABEL, LINKS, NAV_LINKS } from "@/constants/site";
+import { CV_LABEL, LINKS, MENU_LINKS } from "@/constants/site";
 import Logo from "@/components/ui/Logo";
 import StarGlyph from "@/components/ui/StarGlyph";
 import BookingButton from "@/components/ui/BookingButton";
@@ -13,11 +13,13 @@ import ExternalLink from "@/components/ui/ExternalLink";
 import MotionToggle from "@/components/ui/MotionToggle";
 import LanguageSwitch from "@/components/ui/LanguageSwitch";
 import { t } from "@/i18n";
-import { VersionSwitchLink } from "@/components/system/VersionSwitch";
+import { PreviousVersionLink, VersionSwitchLink } from "@/components/system/VersionSwitch";
 import useLenis from "@/hooks/useLenis";
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])';
 const EXT_LINK = "inline-flex min-h-11 items-center text-body text-ink-2 no-underline transition-colors duration-ui ease-ui hover:text-ink-1";
+
+const VERSION_LINK = "inline-flex min-h-11 items-center gap-2.5 text-body text-ink-2 transition-colors duration-ui ease-ui hover:text-ink-1";
 
 const overlay = {
   hidden: { opacity: 0 },
@@ -182,11 +184,17 @@ export default function MobileMenu({ open, onClose, toggleRef, headerRef, active
             </div>
 
             <div className="mx-auto flex w-full max-w-[1120px] flex-1 flex-col px-4 md:px-9">
-              <nav aria-label={t({ en: "Menu", es: "Menú" })} className="pt-8 md:pt-14">
-                {/* Row hairlines: 18 px padding keeps >= 12 px between each rule and the 36 px label's text box
-                    (polish 3 hairline rhythm; 14 px left only 8 px). */}
+              {/* Settings first, right under the header: motion and language are reachable without scrolling past
+                  the links. Focus still opens on the first link; Shift+Tab reaches this row. */}
+              <div className="flex items-center justify-between pt-2 md:pt-6">
+                <MotionToggle />
+                <LanguageSwitch onNavigate={onClose} />
+              </div>
+              <nav aria-label={t({ en: "Menu", es: "Menú" })} className="pt-3 md:pt-8">
+                {/* Row hairlines: >= 12 px between each rule and the label's text box (polish 3 hairline rhythm):
+                    16 px padding around the 28 px label below 768 (eight rows fit a phone), 18 px around 36 px above. */}
                 <m.ul variants={list} initial="hidden" animate="show" className="border-t border-line">
-                  {NAV_LINKS.map((link, i) => {
+                  {MENU_LINKS.map((link, i) => {
                     const active = !link.href && link.chapter === activeChapter;
                     return (
                       <m.li key={link.id} variants={item} className="border-b border-line">
@@ -195,14 +203,14 @@ export default function MobileMenu({ open, onClose, toggleRef, headerRef, active
                           href={link.href || `#${link.id}`}
                           aria-current={active ? "true" : undefined}
                           onClick={link.href ? undefined : (e) => go(e, link.id)}
-                          className="group flex items-center gap-5 py-[18px]"
+                          className="group flex items-center gap-5 py-4 md:py-[18px]"
                         >
                           <span aria-hidden="true" className="hud-label w-6 shrink-0 tabular">
                             {String(i + 1).padStart(2, "0")}
                           </span>
                           <span
                             className={cn(
-                              "text-[2.25rem] font-semibold leading-[1.1] tracking-[-0.025em] stretch-110 transition-colors duration-ui ease-ui",
+                              "text-[1.75rem] font-semibold leading-[1.1] tracking-[-0.025em] stretch-110 transition-colors duration-ui ease-ui md:text-[2.25rem]",
                               active ? "text-ink-1" : "text-ink-1/[.86] group-hover:text-ink-1"
                             )}
                           >
@@ -244,12 +252,9 @@ export default function MobileMenu({ open, onClose, toggleRef, headerRef, active
                     {CV_LABEL}
                   </a>
                 </m.div>
-                <m.div variants={item}>
-                  <VersionSwitchLink className="inline-flex min-h-11 items-center gap-2.5 text-body text-ink-2 transition-colors duration-ui ease-ui hover:text-ink-1" />
-                </m.div>
-                <m.div variants={item} className="mt-4 flex items-center justify-between border-t border-line pt-3">
-                  <MotionToggle />
-                  <LanguageSwitch onNavigate={onClose} />
+                <m.div variants={item} className="flex flex-wrap items-center gap-x-8">
+                  <VersionSwitchLink className={VERSION_LINK} />
+                  <PreviousVersionLink className={VERSION_LINK} />
                 </m.div>
               </m.div>
             </div>

@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="28" viewBox="10 20 40 28">
+<!-- Outwires mark: the "W" stroke of the official app icon (outwires apps/web src/app/icon.svg) without its blue tile, so the shape lives in the alpha channel. -->
+<path d="M14 24l8 20 8-16 8 16 8-20" fill="none" stroke="#6FE3B4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

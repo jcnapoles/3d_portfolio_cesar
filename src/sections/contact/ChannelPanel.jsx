@@ -17,9 +17,10 @@ const ROWS = [
       <BookingButton
         variant="text"
         placement="contact"
-        label={t({ en: "Book a call (Closevibe)", es: "Agendar llamada (Closevibe)" })}
+        label={t({ en: "Book a call (opens my Closevibe calendar)", es: "Agenda una llamada (se abre mi agenda en Closevibe)" })}
         icon="external"
-        className="text-body"
+        // The label is longer than a phone's panel: let it wrap (buttons default to nowrap).
+        className="whitespace-normal text-left text-body"
       />
     ),
   },

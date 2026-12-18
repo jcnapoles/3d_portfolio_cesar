@@ -199,10 +199,9 @@ export default function Missions() {
       <SectionHeading
         index="03"
         name={t({ en: "MISSIONS", es: "MISIONES" })}
-        eyebrow={t({ en: "Results", es: "Resultados" })}
         title={t({ en: "Selected work", es: "Trabajo destacado" })}
         lead={t({ en: "The problem, what I did, and what changed.", es: "El problema, lo que hice y lo que cambió." })}
-        hudRight={t({ en: "5 MISSION FILES", es: "5 EXPEDIENTES DE MISIÓN" })}
+        hudRight={t({ en: `${total} CASE STUDIES`, es: `${total} CASOS` })}
         id="results-title"
       />
 
@@ -241,10 +240,11 @@ export default function Missions() {
         ))}
       </ol>
 
-      <Reveal className="mt-24 flex flex-col items-center text-center">
+      <Reveal className="mt-16 flex flex-col items-center text-center">
         <p className="max-w-[60ch] text-lead text-ink-1">{MISSIONS_FOOTER.line}</p>
         <div className="mt-8 flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center">
-          <BookingButton placement="results" label={t({ en: "Book a call", es: "Agendar llamada" })} size="lg" cursorLock />
+          {/* Default label: the full "Book a 30-min call". */}
+          <BookingButton placement="results" size="lg" cursorLock />
           <Button variant="ghost" size="lg" href="#about" icon="down">
             {t({ en: "See my full career", es: "Ver mi trayectoria completa" })}
           </Button>

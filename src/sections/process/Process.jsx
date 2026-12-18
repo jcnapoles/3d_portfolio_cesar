@@ -48,9 +48,8 @@ function StepCard({ step, reached, dotRef }) {
           reached ? "opacity-100" : "opacity-0"
         )}
       />
-      {/* "{n} · {phase}". In the card grids (>= 768) the phase always takes its own line (separator hidden), so
-          every card's title starts on the same baseline whatever the column width. */}
-      <p className="hud-label flex flex-wrap items-center gap-x-2 gap-y-1">
+      {/* "Step {n}". The orbital phase names live only on the desktop TransferDiagram. */}
+      <p className="hud-label flex items-center gap-x-2">
         <span
           ref={dotRef}
           aria-hidden="true"
@@ -59,13 +58,9 @@ function StepCard({ step, reached, dotRef }) {
             reached ? "border-ion bg-ion" : "border-line-strong bg-void"
           )}
         />
-        <span className={cn("transition-colors duration-panel ease-ui", reached && "text-ion")}>{step.n}</span>
-        <span aria-hidden="true" className="md:hidden">
-          ·
+        <span className={cn("whitespace-nowrap transition-colors duration-panel ease-ui", reached && "text-ion")}>
+          {t({ en: "Step", es: "Paso" })} {step.n}
         </span>
-        {/* md+: the phase has its own line, so it may wrap (the Spanish phases run 15-17 characters in the narrow
-            3-up cards at 768 px); below 768 it stays on the "{n} · {phase}" line. */}
-        <span className="whitespace-nowrap md:mt-1 md:basis-full md:whitespace-normal lg:max-xl:min-h-[2.4em]">{step.phase}</span>
       </p>
       <h3 className={cn("mt-4 text-h4 transition-colors duration-panel ease-ui", reached ? "text-ink-1" : "text-ink-3")}>
         {step.title}
@@ -243,7 +238,6 @@ export default function Process() {
       <SectionHeading
         index="04"
         name={t({ en: "FLIGHT PLAN", es: "PLAN DE VUELO" })}
-        eyebrow={t({ en: "Process", es: "Proceso" })}
         title={t({ en: "How we'll work together", es: "Cómo trabajaremos juntos" })}
         lead={t({ en: "Clear steps. No black box.", es: "Pasos claros. Sin cajas negras." })}
         id="process-title"
@@ -286,7 +280,7 @@ export default function Process() {
 
       <Reveal variants={ctaVariants} className="mt-12 flex max-lg:pl-12 lg:mt-14 lg:justify-end">
         <span ref={ctaRef} className="process-cta relative inline-flex rounded-pill" data-glint={glint ? "true" : undefined}>
-          <BookingButton placement="process" label={t({ en: "Start with a 30-min call", es: "Empieza con una llamada de 30 min" })} cursorLock />
+          <BookingButton placement="process" variant="text" label={t({ en: "Start with a 30-min call", es: "Empieza con una llamada de 30 min" })} cursorLock />
           <span aria-hidden="true" data-glow="" className="process-glint" />
         </span>
       </Reveal>

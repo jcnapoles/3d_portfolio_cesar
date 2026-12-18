@@ -60,36 +60,48 @@
   white-space: nowrap;
 }
 
-/* ---------- Outcomes: text stats, 1 / 2 / 4 across ----------
-   Each cell is a 3-row subgrid (value, label, footer), so values, labels and rulers line up across a row even when
-   a value or a label wraps. */
+/* ---------- The model in numbers: 2 x 2 up to 1023 px, one row from 1024 ----------
+   Every value stays on one line, so the labels line up across a row without a subgrid. */
+.dlv-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 1.5rem;
+  row-gap: 2.5rem;
+}
+@media (min-width: 1024px) {
+  .dlv-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 2rem; }
+}
+
+.dlv-stat {
+  min-width: 0;
+  container-type: inline-size;
+}
+/* text-stat's scale (tailwind.config.cjs), capped by the cell width: "30,000+" (the widest value, Mona Sans 600 /
+   stretch 112 / tabular) runs to about 4.1 em, so 0.22 x width always fits, also in a 2 x 2 cell at 320 px.
+   Two classes deep so the cap wins over the single-class Tailwind font-size utility.
+   The first declaration is the fallback where container units are unsupported (the cqi one is then dropped):
+   a viewport cap that also keeps "30,000+" inside its cell, 2 x 2 or four in a row. */
+.dlv-stat .dlv-stat-value {
+  font-size: min(clamp(3rem, 1.5rem + 4vw, 5.5rem), 9.5vw);
+  font-size: min(clamp(3rem, 1.5rem + 4vw, 5.5rem), 22cqi);
+}
+@media (min-width: 1024px) {
+  .dlv-stat .dlv-stat-value {
+    font-size: min(clamp(3rem, 1.5rem + 4vw, 5.5rem), 4.5vw);
+    font-size: min(clamp(3rem, 1.5rem + 4vw, 5.5rem), 22cqi);
+  }
+}
+
+/* ---------- Outcomes: plain lines (arrow + sentence), stacked, two columns from 640 px ---------- */
 .dlv-outcomes {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   column-gap: 2rem;
-  row-gap: 2.5rem;
+  row-gap: 1rem;
 }
 @media (min-width: 640px) {
-  .dlv-outcomes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dlv-outcomes { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.25rem; }
 }
-@media (min-width: 1024px) {
-  .dlv-outcomes { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-}
-
-.dlv-cell {
-  display: grid;
-  grid-row: span 3;
-  grid-template-rows: subgrid;
-  row-gap: 0;
-  min-width: 0;
-}
-@supports not (grid-template-rows: subgrid) {
-  .dlv-cell { display: flex; flex-direction: column; }
-  .dlv-foot { margin-top: auto; }
-}
-
-/* The arrow follows the value's size (text-h3). */
-.dlv-trend { width: 0.85em; height: 0.85em; }
 
 @media (forced-colors: active) {
   .dlv-logo { filter: none; opacity: 1; }

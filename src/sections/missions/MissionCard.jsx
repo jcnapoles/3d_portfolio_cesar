@@ -24,7 +24,7 @@ const DIAGRAMS = { sttok: SttokDiagram, fiatc: FiatcDiagram, isern: IsernDiagram
  * - Stroke: a path revealed by a Motion pathLength draw (DUR.draw, EASE.draw, once). The draw runs on a
  *   mask, so dashed and solid strokes draw the same way and keep a crisp 1 px non-scaling stroke.
  * - Node: m.g scale .6 -> 1 on SPRING.lock (callers stagger by 80 ms).
- * - Label / Pop: HTML overlays positioned in viewBox units (mono labels keep their px size on mobile).
+ * - Label / Pop: HTML overlays positioned in viewBox units (mono labels keep their 11 px size on mobile).
  * - Satellite: one gold satellite on the diagram's target orbit (an HTML OrbitSatellite: compositor-only, rendered
  *   after the diagram's <svg>); parked under reduced motion.
  * Every delay a diagram passes is scaled by TEMPO (the diagrams were authored for a slower 1.2 s draw).
@@ -129,7 +129,7 @@ function Label({ x, y, anchor = "middle", place = "center", tone = "muted", dela
     >
       <Tag
         className={cn(
-          "block font-mono text-[9px] font-medium uppercase leading-none tracking-[0.1em] sm:text-[11px] sm:tracking-[0.12em]",
+          "block font-mono text-[11px] font-medium uppercase leading-none tracking-[0.1em] sm:tracking-[0.12em]",
           LABEL_TONES[tone] || LABEL_TONES.muted
         )}
         {...(reduced ? {} : { variants: fadeVariants(delay) })}
@@ -252,7 +252,7 @@ function Result({ mission }) {
   const { metric, fallbackMetric, changed } = mission;
   const claim = metric && isVerified(metric.claim) ? CLAIMS[metric.claim] : null;
   const statClass = "text-stat stretch-112 text-ink-1";
-  const labelClass = "max-w-[30ch] pb-[0.3em] font-mono text-[13px] leading-[1.45] text-ink-2";
+  const labelClass = "max-w-[30ch] pb-[0.3em] text-small text-ink-2";
 
   let stat = null;
   if (claim) {
@@ -304,7 +304,7 @@ function Result({ mission }) {
 function Quote({ quote }) {
   const photo = testimonialPhotos[quote.photo];
   return (
-    <figure className="flex gap-4 border-t border-line pt-6 lg:col-span-2" data-quote="">
+    <figure className="flex gap-4 border-t border-line pt-6 max-lg:order-3 lg:col-span-2" data-quote="">
       {photo ? (
         <Picture
           image={photo}
@@ -361,26 +361,24 @@ const MissionCard = memo(function MissionCard({ mission, index, total, progress,
           hasQuote && "lg:grid-rows-[1fr_auto]"
         )}
       >
-        {/* Left column (>= 1024): header, challenge, what I did. Below 1024 the wrappers dissolve
-            (display: contents) so the diagram can sit above the text. */}
+        {/* Left column (>= 1024): header, challenge, what I did. Right column: the result, then the diagram.
+            Below 1024 both wrappers dissolve (display: contents) and `order` puts the result straight after the
+            header: header, result, challenge, what I did, diagram, quote. */}
         <div className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-7" data-col="">
           <header className="flex flex-col gap-5">
             <div className="flex items-center gap-4">
               <MissionPatch code={mission.code} years={mission.years} paused={!active} className="size-16 lg:size-[72px]" />
-              {/* HUD readout (CLIENT · {COMPANY} / {PERIOD} / ROLE · {ROLE}), one fact per line so narrow
-                  columns never wrap mid-phrase or leave a dangling separator. */}
-              <p className="min-w-0 font-mono text-hud-xs uppercase leading-[1.75] text-ink-3">
-                <span className="block">
-                  {mission.metaLabel || t({ en: "Client", es: "Cliente" })} · <span className="text-ink-2">{mission.company}</span>
-                  <span className="sr-only">,</span>
-                </span>
-                <span className="tabular block whitespace-nowrap text-ink-2">
-                  {mission.period}
-                  <span className="sr-only">,</span>
-                </span>
-                <span className="block">
-                  {t({ en: "Role", es: "Rol" })} · <span className="text-ink-2">{mission.role}</span>
-                </span>
+              {/* Meta line: "{company} · {role} · {period}" in plain text. It may wrap on narrow columns, but never
+                  inside the dates. The Client / Company label is only read out. */}
+              <p className="min-w-0 text-small text-ink-2">
+                <span className="sr-only">{mission.metaLabel || t({ en: "Client", es: "Cliente" })}: </span>
+                {mission.company}
+                <span aria-hidden="true"> · </span>
+                <span className="sr-only">, </span>
+                {mission.role}
+                <span aria-hidden="true"> · </span>
+                <span className="sr-only">, </span>
+                <span className="tabular whitespace-nowrap">{mission.period}</span>
               </p>
             </div>
             <h3 id={titleId} className="text-h3 text-ink-1">
@@ -388,15 +386,15 @@ const MissionCard = memo(function MissionCard({ mission, index, total, progress,
             </h3>
           </header>
 
-          <div>
+          <div className="max-lg:order-1">
             <h4 className="hud-label">{t({ en: "Challenge", es: "Reto" })}</h4>
             <p className="mt-2 text-body text-ink-2">{mission.challenge}</p>
           </div>
 
-          <div>
+          <div className="max-lg:order-1">
             <h4 className="hud-label">{t({ en: "What I did", es: "Qué hice" })}</h4>
             {/* Hairline rhythm (--rule-gap): the same space above and below every item's top rule. */}
-            <ul className="mt-rule grid gap-x-6 gap-y-rule sm:grid-cols-2">
+            <ul className="mt-rule grid gap-y-rule">
               {mission.did.map((item) => (
                 <li key={item} className="border-t border-line-strong pt-rule text-small text-ink-2">
                   {item}
@@ -406,12 +404,12 @@ const MissionCard = memo(function MissionCard({ mission, index, total, progress,
           </div>
         </div>
 
-        {/* Right column (>= 1024): diagram panel, then the result. */}
+        {/* Right column (>= 1024): the result, then the diagram panel. */}
         <div className="contents lg:col-start-2 lg:row-start-1 lg:flex lg:min-w-0 lg:flex-col lg:gap-7" data-col="">
-          <div className="order-first lg:order-none">
+          <Result mission={mission} />
+          <div className="max-lg:order-2">
             <DiagramPanel mission={mission} active={active} />
           </div>
-          <Result mission={mission} />
         </div>
 
         {hasQuote ? <Quote quote={mission.quote} /> : null}

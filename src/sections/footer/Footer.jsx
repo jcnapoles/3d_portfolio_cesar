@@ -14,7 +14,7 @@ import MotionToggle from "@/components/ui/MotionToggle";
 import LanguageSwitch from "@/components/ui/LanguageSwitch";
 import OrbitRing from "@/components/ui/OrbitRing";
 import StatusDot from "@/components/ui/StatusDot";
-import { VersionSwitchLink } from "@/components/system/VersionSwitch";
+import { PreviousVersionLink, VersionSwitchLink } from "@/components/system/VersionSwitch";
 import useLenis from "@/hooks/useLenis";
 import useInViewport from "@/hooks/useInViewport";
 import Wordmark from "@/sections/footer/Wordmark";
@@ -26,6 +26,8 @@ const NAVIGATE = [
   { id: "results", label: t({ en: "Results", es: "Resultados" }) },
   { id: "process", label: t({ en: "Process", es: "Proceso" }) },
   { id: "about", label: t({ en: "About", es: "Sobre mí" }) },
+  { id: "builds", label: t({ en: "Projects", es: "Proyectos" }) },
+  { id: "faq", label: "FAQ" },
   { id: "blog", label: "Blog", href: LINKS.blog },
   { id: "contact", label: t({ en: "Contact", es: "Contacto" }) },
 ];
@@ -34,6 +36,10 @@ const LINK = "inline-flex min-h-8 items-center gap-2.5 text-base text-ink-2 tran
 // External links: the brand icon + label sit in one group so the trailing ArrowUpRight stays close to the label.
 const EXT_LINK = "inline-flex min-h-8 items-center text-base text-ink-2 no-underline transition-colors duration-ui ease-ui hover:text-ink-1 coarse:min-h-11";
 const LIST = "mt-5 space-y-1.5 coarse:space-y-0";
+// Navigate: two columns of links below 768 (eight links would otherwise be a screen of their own), one list above.
+const NAV_LIST = "mt-5 grid grid-cols-2 gap-x-6 gap-y-1.5 coarse:gap-y-0 md:block md:space-y-1.5 md:coarse:space-y-0";
+// The two version links in the bottom bar (< 768): same mono voice as the bar, one step brighter, 44 px targets.
+const BAR_LINK = "inline-flex min-h-11 items-center gap-2 font-mono text-hud-xs uppercase text-ink-2 transition-colors duration-ui ease-ui hover:text-ink-1 md:hidden";
 
 /** Keyboard activation (Enter on a link): move focus to the target's heading so Tab continues from there. */
 function focusSection(id) {
@@ -55,8 +61,8 @@ function ColumnTitle({ id, children }) {
   );
 }
 
-/** "Return to launch": small orbit whose satellite loops only while the button is hovered or focused. */
-function ReturnToLaunch({ lenis }) {
+/** "Back to top": small orbit whose satellite loops only while the button is hovered or focused. */
+function BackToTop({ lenis }) {
   const [engaged, setEngaged] = useState(false);
   const onClick = (e) => {
     scrollToTop(lenis);
@@ -90,7 +96,7 @@ function ReturnToLaunch({ lenis }) {
           className="relative text-ink-2 transition-[color,transform] duration-ui ease-ui group-hover:text-ink-1 motion-ok:group-hover:-translate-y-px"
         />
       </span>
-      {t({ en: "Return to launch", es: "Volver al despegue" })}
+      {t({ en: "Back to top", es: "Volver arriba" })}
     </button>
   );
 }
@@ -113,8 +119,11 @@ export default function Footer() {
   // flow-root: overflow:clip does not create a block formatting context, so without it the wordmark's
   // negative bottom margin would collapse through the footer instead of sinking the letters under its edge.
   // Below 768 everything is centred (owner feedback, polish 3): text-align on the container centres the titles, the
-  // inline-flex links (icons stay inline with their label) and the Return-to-launch button; the flex rows (the
+  // inline-flex links (icons stay inline with their label) and the Back-to-top button; the flex rows (the
   // availability line, the bottom bar) centre with justify-center. 768 and up keep the left-aligned grid.
+  // Below 768 the footer is also trimmed: Navigate spans the width with its links in two columns, Connect and
+  // Resources share a row, Status spans the width; the clock, the mission timer, the LCP readout and the location
+  // line are hidden, and the two version links move from Resources to the bottom bar.
   return (
     <footer
       ref={footerRef}
@@ -131,10 +140,10 @@ export default function Footer() {
         </div>
 
         {/* Row 2 */}
-        <div className="mt-14 grid grid-cols-1 gap-x-6 gap-y-12 md:grid-cols-2 lg:mt-16 lg:grid-cols-4">
-          <nav aria-labelledby="footer-navigate">
+        <div className="mt-14 grid grid-cols-2 gap-x-6 gap-y-10 md:gap-y-12 lg:mt-16 lg:grid-cols-4">
+          <nav aria-labelledby="footer-navigate" className="max-md:col-span-2">
             <ColumnTitle id="footer-navigate">{t({ en: "Navigate", es: "Navegación" })}</ColumnTitle>
-            <ul className={LIST}>
+            <ul className={NAV_LIST}>
               {NAVIGATE.map((l) => (
                 <li key={l.id}>
                   <a href={l.href || `#${l.id}`} onClick={l.href ? undefined : (e) => onAnchor(e, l.id)} className={LINK}>
@@ -146,7 +155,7 @@ export default function Footer() {
           </nav>
 
           <div>
-            <ColumnTitle id="footer-connect">{t({ en: "Connect", es: "Conecta" })}</ColumnTitle>
+            <ColumnTitle id="footer-connect">{t({ en: "Connect", es: "Contacto" })}</ColumnTitle>
             <ul aria-labelledby="footer-connect" className={LIST}>
               <li>
                 <ExternalLink href={LINKS.linkedin} className={EXT_LINK}>
@@ -165,7 +174,13 @@ export default function Footer() {
                 </ExternalLink>
               </li>
               <li className="pt-1 coarse:pt-0">
-                <BookingButton variant="text" placement="footer" label={t({ en: "Book a call", es: "Agendar llamada" })} className="min-h-8" />
+                {/* < 768 this column is half the width: the label may wrap instead of running into Resources. */}
+                <BookingButton
+                  variant="text"
+                  placement="footer"
+                  label={t({ en: "Book a call", es: "Agenda una llamada" })}
+                  className="min-h-8 max-md:whitespace-normal"
+                />
               </li>
             </ul>
           </div>
@@ -179,16 +194,20 @@ export default function Footer() {
                   {CV_LABEL}
                 </a>
               </li>
-              <li>
+              {/* The two version links: here from 768, in the bottom bar below it. */}
+              <li className="max-md:hidden">
                 <VersionSwitchLink className={LINK} />
+              </li>
+              <li className="max-md:hidden">
+                <PreviousVersionLink className={LINK} />
               </li>
             </ul>
           </div>
 
-          <div>
+          <div className="max-md:col-span-2">
             <ColumnTitle id="footer-status">{t({ en: "Status", es: "Estado" })}</ColumnTitle>
             <ul aria-labelledby="footer-status" className="mt-5 space-y-3.5">
-              <li>
+              <li className="max-md:hidden">
                 <LocalTime prefix="TARRAGONA" className="text-hud-xs uppercase text-ink-2" />
               </li>
               {AVAILABILITY.show ? (
@@ -197,11 +216,11 @@ export default function Footer() {
                   {AVAILABILITY.text}
                 </li>
               ) : null}
-              <li aria-hidden="true">
-                <MissionElapsed label={t({ en: "MISSION ELAPSED TIME", es: "TIEMPO DE MISIÓN" })}className="text-hud-xs uppercase text-ink-3" />
+              <li aria-hidden="true" className="max-md:hidden">
+                <MissionElapsed label={t({ en: "MISSION ELAPSED TIME", es: "TIEMPO DE MISIÓN" })} className="text-hud-xs uppercase text-ink-3" />
               </li>
               <li className="pt-1.5">
-                <ReturnToLaunch lenis={lenis} />
+                <BackToTop lenis={lenis} />
               </li>
             </ul>
           </div>
@@ -212,25 +231,25 @@ export default function Footer() {
           <p className="max-w-[40ch] text-lead font-medium text-ink-1 max-md:mx-auto max-md:text-balance">
             {t({
               en: "Fractional CTO for startups and SMEs. Strategy, architecture and teams that ship.",
-              es: "CTO fraccional para startups y pymes. Estrategia, arquitectura y equipos que entregan.",
+              es: "CTO fraccional para startups y pymes. Estrategia, arquitectura y equipos que sacan producto.",
             })}
           </p>
-          <p className="mt-3 text-small text-ink-2">
+          <p className="mt-3 text-small text-ink-2 max-md:hidden">
             {t({ en: "Based in Tarragona, Spain · Remote & hybrid", es: "Con base en Tarragona, España · Remoto e híbrido" })}
           </p>
         </div>
 
         {/* Row 4: bottom bar */}
-        {/* < 768: centred, one item per line; text-balance (inherited) splits the LCP readout evenly instead of
-            leaving "DEVICE" alone on its second line. */}
+        {/* < 768: centred and wrapping; the LCP readout is hidden and the two version links join the bar. */}
         <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 font-mono text-hud-xs uppercase text-ink-3 max-md:justify-center max-md:text-balance">
           <span>© {new Date().getFullYear()} Cesar Napoles</span>
           <span>{t({ en: "Chat assistant powered by Closevibe", es: "Asistente de chat con tecnología de Closevibe" })}</span>
-          <LcpReadout />
+          <LcpReadout className="max-md:hidden" />
+          <VersionSwitchLink className={BAR_LINK} iconSize={14} />
+          <PreviousVersionLink className={BAR_LINK} iconSize={14} />
           {/* Pushed to the row's right edge from 768 (tablet matches desktop); centred with the rest below 768. */}
           <MotionToggle className="md:ml-auto" />
           <LanguageSwitch />
-
         </div>
       </Container>
 

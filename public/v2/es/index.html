@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <script>
+      (function () {
+        var d = document.documentElement, mq = function (q) { return window.matchMedia && window.matchMedia(q).matches; };
+        var osReduced = mq('(prefers-reduced-motion: reduce)'), pref = null, launched = null;
+        try { pref = localStorage.getItem('cn:motion'); } catch (e) {}
+        try { launched = sessionStorage.getItem('cn:launched'); } catch (e) {}
+        var reduced = pref ? pref === 'reduced' : osReduced;
+        var fine = mq('(hover: hover) and (pointer: fine)');
+        var c = navigator.connection, saveData = !!(c && c.saveData);
+        var lowEnd = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
+        var gl2 = typeof WebGL2RenderingContext !== 'undefined';
+        var base = (saveData || !gl2) ? 'C' : (!fine || lowEnd) ? 'B' : 'A';
+        d.dataset.motion = reduced ? 'reduced' : 'full';
+        d.dataset.tierBase = base;
+        d.dataset.tier = reduced ? 'C' : base;
+        d.dataset.pointer = fine ? 'fine' : 'coarse';
+        d.dataset.visit = launched ? 'repeat' : 'first';
+        // Language switch transition (src/i18n/switch.js): the page starts behind the curtain the last page
+        // faded to, and only fades in once its stylesheets and scripts have loaded (no unstyled flash).
+        try { if (sessionStorage.getItem('cn:lang-switch')) { sessionStorage.removeItem('cn:lang-switch'); if (!reduced) { d.classList.add('lang-entering'); var finished = false, reveal = function () { if (!finished) d.classList.add('lang-ready'); }; window.addEventListener('load', function () { requestAnimationFrame(function () { requestAnimationFrame(reveal); }); }); setTimeout(reveal, 1500); var done = function () { finished = true; d.classList.remove('lang-entering', 'lang-ready'); }; d.addEventListener('animationend', function (e) { if (e.animationName === 'lang-curtain-out') done(); }); setTimeout(done, 3000); } } } catch (e) {}
+      })();
+    </script>
+    <style>
+      /* Language-change curtain (inline: it must work before the stylesheets load). Opacity-only on html::after,
+         so fixed elements and the WebGL canvas are untouched. Kept in sync with scripts/blog/templates.mjs. */
+      html.lang-leaving::after, html.lang-entering::after { content: ""; position: fixed; inset: 0; z-index: 2147483647; pointer-events: none; background: radial-gradient(120% 80% at 50% 0%, rgba(244,184,96,.07), transparent 60%), #05060A; }
+      html.lang-leaving::after { animation: lang-curtain-in .26s cubic-bezier(.4,0,1,1) both; }
+      html.lang-entering.lang-ready::after { animation: lang-curtain-out .6s cubic-bezier(.2,.7,.2,1) both; }
+      html.lang-leaving body { cursor: progress; }
+      @keyframes lang-curtain-in { from { opacity: 0; } to { opacity: 1; } }
+      @keyframes lang-curtain-out { from { opacity: 1; } to { opacity: 0; } }
+    </style>
+    <title>Cesar Napoles | CTO fraccional para startups y pymes</title>
+    <meta name="description" content="CTO fraccional con más de 12 años escalando software en banca, fintech, seguros y e-commerce. Estrategia, arquitectura y equipos que entregan. Reserva una llamada." />
+    <meta name="robots" content="noindex, follow" />
+    <link rel="canonical" href="https://cesarnapoles.com/es/" />
+    <link rel="alternate" hreflang="en" href="https://cesarnapoles.com/" />
+    <link rel="alternate" hreflang="es" href="https://cesarnapoles.com/es/" />
+    <link rel="alternate" hreflang="x-default" href="https://cesarnapoles.com/" />
+    <meta name="theme-color" content="#05060A" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" type="image/svg+xml" href="/v2/favicon.svg" />
+    <link rel="apple-touch-icon" href="/v2/apple-touch-icon.png" />
+    <link rel="preload" href="/v2/fonts/mona-sans-latin-standard.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/v2/fonts/geist-mono-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://cesarnapoles.com/es/" />
+    <meta property="og:site_name" content="Cesar Napoles" />
+    <meta property="og:title" content="Cesar Napoles | CTO fraccional" />
+    <meta property="og:description" content="Liderazgo técnico sénior sin contratar a tiempo completo: estrategia, arquitectura y equipos que entregan. Más de 12 años; Senior Tech Lead en CaixaBank Tech." />
+    <meta property="og:image" content="https://cesarnapoles.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Cesar Napoles, CTO fraccional. Liderazgo técnico sénior sin contratar a tiempo completo." />
+    <meta property="og:locale" content="es_ES" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Cesar Napoles | CTO fraccional" />
+    <meta name="twitter:description" content="Liderazgo técnico sénior sin contratar a tiempo completo: estrategia, arquitectura y equipos que entregan." />
+    <meta name="twitter:image" content="https://cesarnapoles.com/og-image.png" />
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@graph":[
+        {"@type":"WebSite","@id":"https://cesarnapoles.com/#website","url":"https://cesarnapoles.com/","name":"Cesar Napoles","inLanguage":"es","publisher":{"@id":"https://cesarnapoles.com/#person"}},
+        {"@type":"Person","@id":"https://cesarnapoles.com/#person","name":"Cesar Napoles","url":"https://cesarnapoles.com/","image":"https://cesarnapoles.com/cesar.webp","jobTitle":"Fractional CTO",
+         "description":"Fractional CTO and co-founder of Closevibe with 12+ years building and scaling software in banking, fintech, insurance, e-commerce and event ticketing.",
+         "address":{"@type":"PostalAddress","addressLocality":"Tarragona","addressCountry":"ES"},
+         "worksFor":[{"@type":"Organization","name":"Closevibe","url":"https://www.closevibe.com/"},{"@type":"Organization","name":"CaixaBank Tech"},{"@type":"Organization","name":"Cashela","url":"https://www.cashela.com/"},{"@type":"Organization","name":"1234ticket","url":"https://1234ticket.com/"}],
+         "alumniOf":{"@type":"CollegeOrUniversity","name":"Universidad de las Ciencias Informáticas"},
+         "knowsLanguage":["es","en"],
+         "knowsAbout":["Fractional CTO","Software architecture","Cloud migration","AWS","Microservices","Event-driven architecture","Apache Kafka","Java","Spring Boot","React","TypeScript","Node.js","Python","MongoDB","PostgreSQL","CI/CD","DevOps","Conversational AI","Retrieval-augmented generation"],
+         "sameAs":["https://linkedin.com/in/jcnapoles","https://github.com/jcnapoles"]},
+        {"@type":"ProfessionalService","@id":"https://cesarnapoles.com/#service","name":"Cesar Napoles | Fractional CTO","url":"https://cesarnapoles.com/","image":"https://cesarnapoles.com/og-image.png",
+         "description":"Fractional CTO services for startups and SMEs: technology strategy, architecture and cloud scaling, engineering leadership, and 0-to-1 product builds.",
+         "founder":{"@id":"https://cesarnapoles.com/#person"},"address":{"@type":"PostalAddress","addressLocality":"Tarragona","addressCountry":"ES"},
+         "knowsLanguage":["es","en"],"sameAs":["https://linkedin.com/in/jcnapoles"],
+         "hasOfferCatalog":{"@type":"OfferCatalog","name":"Services","itemListElement":[
+           {"@type":"Offer","itemOffered":{"@type":"Service","name":"Fractional CTO","description":"Tech strategy, roadmap planning, vendor evaluations and technical audits."}},
+           {"@type":"Offer","itemOffered":{"@type":"Service","name":"Architecture & Scale","description":"Architecture redesign, cloud migration, database performance and cost optimization."}},
+           {"@type":"Offer","itemOffered":{"@type":"Service","name":"Engineering Leadership","description":"Standards, code reviews, CI/CD, agile delivery and technical hiring."}},
+           {"@type":"Offer","itemOffered":{"@type":"Service","name":"0-to-1 Product Build","description":"MVP and AI-powered product design and build, from architecture to launch."}}]}}
+      ]}
+    </script>
+    <script type="module" crossorigin src="/v2/assets/main-08a0ba2c.js"></script>
+    <link rel="modulepreload" crossorigin href="/v2/assets/chrome-a9b6077d.js">
+    <link rel="modulepreload" crossorigin href="/v2/assets/react-vendor-06c22a1a.js">
+    <link rel="stylesheet" href="/v2/assets/chrome-c4f76189.css">
+    <link rel="stylesheet" href="/v2/assets/index-c5eaa9e1.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    
+    <!-- Closevibe Chat Widget (kept; injection deferred to load + idle) -->
+    <script>
+      (function (w, d, s, o, f) {
+        w['ClosevibeWidget'] = o;
+        w[o] = w[o] || function () { (w[o].q = w[o].q || []).push(arguments); };
+        function inject() {
+          var js = d.createElement(s), fjs = d.getElementsByTagName(s)[0];
+          js.id = o; js.src = f; js.async = 1;
+          fjs.parentNode.insertBefore(js, fjs);
+        }
+        function schedule() { if ('requestIdleCallback' in w) { w.requestIdleCallback(inject, { timeout: 3000 }); } else { setTimeout(inject, 1500); } }
+        if (d.readyState === 'complete') { schedule(); } else { w.addEventListener('load', schedule, { once: true }); }
+      }(window, document, 'script', 'cv', 'https://closevibe-backend-production.up.railway.app/widget/embed.js'));
+      cv('init', 'fc6a9313-5a20-482c-8f68-4349bda7ede4');
+    </script>
+    <!-- End Closevibe Chat Widget -->
+  </body>
+</html>

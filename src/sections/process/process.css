@@ -1,7 +1,9 @@
 /* 6.8 Process (T6). The step-5 CTA glints once when the comet reaches step 5 (Process.jsx sets
    data-glint="true" on .process-cta once, when that has happened and the CTA is in view).
    Transform-only sweep inside a pill-shaped clip; gated by motion (R-own-4) and hidden with the other glows
-   in prefers-contrast / forced-colors ([data-glow]). */
+   in prefers-contrast / forced-colors ([data-glow]).
+   The CTA is a text link on the page background (not a gold pill), so the sweep is a faint sheen: a bright
+   band would flash over the label and hide it for a moment. */
 
 .process-glint {
   position: absolute;
@@ -19,7 +21,7 @@
   bottom: 0;
   left: 0;
   width: 46%;
-  background: linear-gradient(105deg, transparent 12%, rgba(255, 246, 232, 0.72) 50%, transparent 88%);
+  background: linear-gradient(105deg, transparent 12%, rgba(255, 246, 232, 0.18) 50%, transparent 88%);
   opacity: 0;
   transform: translateX(-110%);
 }

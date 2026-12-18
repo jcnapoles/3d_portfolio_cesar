@@ -7,7 +7,9 @@ import useMotionPreference from "@/hooks/useMotionPreference";
 import useInViewport from "@/hooks/useInViewport";
 import useLenisScroll from "@/hooks/useLenisScroll";
 import { staggerParent } from "@/lib/motion";
-import { BUILDS } from "@/constants/builds";
+import { cn } from "@/lib/cn";
+import Button from "@/components/ui/Button";
+import { BUILDS, BUILD_GROUPS } from "@/constants/builds";
 import BuildRow from "@/sections/builds/BuildRow";
 import BuildPreview from "@/sections/builds/BuildPreview";
 import { t } from "@/i18n";
@@ -15,6 +17,16 @@ import "./builds.css";
 
 const ROW_STAGGER = staggerParent({ stagger: 0.04 });
 const FIRST_KEY = BUILDS[0].key;
+
+// Each group with its rows; `index` is the row's position in BUILDS, so the numbering runs on across groups.
+const GROUPS = BUILD_GROUPS.map((group) => ({
+  ...group,
+  rows: BUILDS.map((build, index) => ({ build, index })).filter((row) => row.build.group === group.key),
+})).filter((group) => group.rows.length > 0);
+
+// Below 640 px only the first PHONE_LIMIT projects show until "Show all projects" is pressed.
+const PHONE_LIMIT = 6;
+const FIRST_COLLAPSED_KEY = BUILDS[PHONE_LIMIT]?.key;
 
 const isHoverPointer = (e) => e.pointerType === "mouse" || e.pointerType === "pen";
 const rowKeyAt = (target) => (target instanceof Element ? target.closest("[data-build-key]")?.dataset.buildKey ?? null : null);
@@ -27,8 +39,10 @@ const isFocusVisible = (el) => {
 };
 
 /**
- * 07 FLEET: products and sites.
- * < 1024: a card list with inline screenshots.
+ * 07 FLEET: products, platforms and client sites, in three labelled groups (BUILD_GROUPS) numbered
+ * continuously.
+ * < 1024: a card list with inline screenshots. Below 640 only the first six cards show, then a
+ * "Show all projects" button reveals the rest (CSS-hidden until then, so nothing is hidden from 640 up).
  * >= 1024: the typographic index list (7/12) next to a sticky preview (5/12) that always shows a
  * screenshot. Active project = the hovered row, or the keyboard-focused row; otherwise, while
  * scrolling, the row nearest the viewport centre. Default: the first project.
@@ -42,6 +56,13 @@ export default function Builds() {
   const pointerInList = useRef(false);
   const focusInList = useRef(false);
   const [activeKey, setActiveKey] = useState(FIRST_KEY);
+  const [showAll, setShowAll] = useState(false);
+
+  const revealAll = useCallback(() => setShowAll(true), []);
+  // The button unmounts once pressed: hand focus to the first project it revealed.
+  useEffect(() => {
+    if (showAll) listRef.current?.querySelector(`[data-build-key="${FIRST_COLLAPSED_KEY}"] .build-link`)?.focus({ preventScroll: true });
+  }, [showAll]);
 
   const near = useInViewport(sectionRef, { rootMargin: "0px", once: false, attr: false });
   const nearRef = useRef(near);
@@ -114,11 +135,10 @@ export default function Builds() {
       <SectionHeading
         index="07"
         name={t({ en: "FLEET", es: "FLOTA" })}
-        eyebrow={t({ en: "Builds", es: "Proyectos" })}
-        title={t({ en: "What I've built and lead", es: "Lo que he construido y lidero" })}
+        title={t({ en: "Products I've built and platforms I lead", es: "Productos que he creado y plataformas que lidero" })}
         lead={t({
-          en: "My own SaaS, the platforms I lead as fractional CTO, and client websites. Live and clickable.",
-          es: "Mi propio SaaS, las plataformas que lidero como CTO fraccional y webs de clientes. En línea y listas para visitar.",
+          en: "My own products, the platforms I lead as fractional CTO, and client websites. Every one opens in a new tab.",
+          es: "Mis propios productos, las plataformas que lidero como CTO fraccional y webs de clientes. Todos se abren en una pestaña nueva.",
         })}
         id="builds-title"
       />
@@ -138,11 +158,43 @@ export default function Builds() {
             <span>{t({ en: "Status", es: "Estado" })}</span>
             <span />
           </div>
-          <Reveal as="ol" variants={ROW_STAGGER} className="grid gap-4 sm:grid-cols-2 lg:block">
-            {BUILDS.map((build, i) => (
-              <BuildRow key={build.key} build={build} index={i} active={isDesktop && activeKey === build.key} />
-            ))}
-          </Reveal>
+          {GROUPS.map((group) => {
+            const titleId = `builds-group-${group.key}`;
+            return (
+              <div
+                key={group.key}
+                className={cn("builds-group", !showAll && group.rows[0].index >= PHONE_LIMIT && "max-sm:hidden")}
+              >
+                <h3 id={titleId} className="builds-group-title text-body font-semibold text-ink-1">
+                  {group.title}
+                </h3>
+                <Reveal
+                  as="ol"
+                  start={group.rows[0].index + 1}
+                  aria-labelledby={titleId}
+                  variants={ROW_STAGGER}
+                  className="grid gap-4 sm:grid-cols-2 lg:block"
+                >
+                  {group.rows.map(({ build, index }) => (
+                    <BuildRow
+                      key={build.key}
+                      build={build}
+                      index={index}
+                      active={isDesktop && activeKey === build.key}
+                      light={group.light}
+                      collapsed={!showAll && index >= PHONE_LIMIT}
+                    />
+                  ))}
+                </Reveal>
+              </div>
+            );
+          })}
+
+          {!showAll && BUILDS.length > PHONE_LIMIT ? (
+            <Button variant="ghost" icon="down" fullWidth onClick={revealAll} className="mt-6 sm:hidden">
+              {t({ en: `Show all ${BUILDS.length} projects`, es: `Ver los ${BUILDS.length} proyectos` })}
+            </Button>
+          ) : null}
         </div>
 
         {isDesktop ? <BuildPreview activeKey={activeKey} reduced={reduced} /> : null}

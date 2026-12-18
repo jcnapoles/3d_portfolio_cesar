@@ -9,13 +9,14 @@ const H = 620;
 const pct = (v, total) => `${((v / total) * 100).toFixed(4)}%`;
 
 /**
- * Desktop sky chart (>= 1024, decorative, aria-hidden). StackLegend is the accessible version.
+ * Desktop sky chart (>= 1024, decorative, aria-hidden). StackLegend, beside it, is the primary and accessible
+ * version: it carries the group names, so the compact chart (5 to 6 of the 12 columns, about 0.35x its coordinate space) shows none.
  * - SVG layer: 1 px --hud edges (pathLength=1, dashoffset 1 -> 0 over 900 ms, ease draw).
  * - HTML layer: stars at x/1200, y/620; constellation g starts g x 200 ms after the chart enters view,
  *   star i adds i x 60 ms (scale .9 -> 1, opacity 0 -> 1, 600 ms ease out). CSS only (stack.css),
  *   triggered by data-inview from useInViewport. Reduced motion: everything is pre-drawn.
  * - Fine pointer hover: star name tooltip, its constellation's edges turn gold, the others dim to .5.
- * - `icons` is the lazily loaded brand glyph map (useBrandIcons; null until it arrives): the 40 px disc is drawn either
+ * - `icons` is the lazily loaded brand glyph map (useBrandIcons; null until it arrives): the 28 px disc is drawn either
  *   way, so the glyph only fades in (no layout shift).
  */
 export default function SkyChart({ className, icons = null }) {
@@ -31,7 +32,7 @@ export default function SkyChart({ className, icons = null }) {
   });
 
   return (
-    <div aria-hidden="true" className={cn("panel-blueprint relative p-8 xl:p-10", className)}>
+    <div aria-hidden="true" className={cn("panel-blueprint relative p-6", className)}>
       <div ref={skyRef} className="sky relative aspect-[1200/620] w-full" onPointerLeave={fine ? clear : undefined}>
         <span className="sky-ruler sky-ruler-x" />
         <span className="sky-ruler sky-ruler-y" />
@@ -53,9 +54,6 @@ export default function SkyChart({ className, icons = null }) {
 
         {CONSTELLATIONS.map((c, g) => (
           <div key={c.key} className="sky-group" style={{ "--g": g }} {...stateOf(c.key)}>
-            <span className="sky-name hud-label" style={{ left: pct(c.label[0], W), top: pct(c.label[1], H) }}>
-              {c.name}
-            </span>
             {c.stars.map((s, i) => {
               const Icon = s.icon && icons ? icons[s.icon] : null;
               return (
@@ -68,9 +66,9 @@ export default function SkyChart({ className, icons = null }) {
                 >
                   {s.icon ? (
                     <>
-                      <span className="grid size-10 place-items-center rounded-full border border-line bg-space-800 shadow-glow-ion">
+                      <span className="grid size-7 place-items-center rounded-full border border-line bg-space-800 shadow-glow-ion">
                         {Icon ? (
-                          <Icon size={22} className="text-ink-1/85 motion-ok:animate-fade-in" focusable="false" />
+                          <Icon size={16} className="text-ink-1/85 motion-ok:animate-fade-in" focusable="false" />
                         ) : null}
                       </span>
                       <span className="sky-tip">{s.name}</span>

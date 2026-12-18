@@ -9,14 +9,13 @@ import { fadeUp, staggerFor } from "@/lib/motion";
 import { FAQ } from "@/constants/faq";
 import { t } from "@/i18n";
 
-const pad2 = (n) => String(n).padStart(2, "0");
-
 // Rows fade up with a 50 ms stagger (6 rows fit the 300 ms cap).
 const ROW_STAGGER = staggerFor(FAQ.length);
 
 /**
  * 6.13 FAQ (#faq, chapter 09). Native exclusive accordion: <details class="disclosure" name="faq">.
- * - No JS state: the browser owns [open]; `name` makes it exclusive where supported.
+ * - No JS state: the browser owns [open]; `name` makes it exclusive where supported. The first question starts
+ *   open (its `open` prop never changes, so React does not write the attribute again after the user toggles it).
  * - Height animates through .disclosure::details-content (index.css) where supported, instant elsewhere
  *   and under reduced motion. The Plus icon turns 45 degrees on [open] (240 ms, ease ui).
  * - Motion only animates the row wrappers (fade-up), never the <details> itself (rule M-1).
@@ -41,8 +40,7 @@ export default function Faq() {
           <SectionHeading
             index="09"
             name={t({ en: "PRE-FLIGHT CHECKS", es: "CHEQUEOS PREVIOS" })}
-            eyebrow={t({ en: "FAQ", es: "Preguntas frecuentes" })}
-            title={t({ en: "Questions founders ask", es: "Lo que preguntan los fundadores" })}
+            title={t({ en: "Questions clients ask", es: "Lo que suelen preguntarme" })}
             id="faq-title"
             className="order-1 lg:order-none lg:mb-10"
           />
@@ -51,18 +49,15 @@ export default function Faq() {
             className="order-3 mt-12 flex flex-wrap items-center gap-x-4 gap-y-1 sm:mt-14 lg:order-none lg:mt-0"
           >
             <p className="text-lead text-ink-1">{t({ en: "Still unsure?", es: "¿Aún tienes dudas?" })}</p>
-            <BookingButton placement="faq" variant="text" label={t({ en: "Book a call", es: "Agenda una llamada" })} />
+            <BookingButton placement="faq" variant="text" label={t({ en: "Book a 30-min call", es: "Agenda una llamada de 30 min" })} />
           </Reveal>
         </div>
 
         <div className="order-2 border-t border-line lg:order-none lg:col-span-8">
           {FAQ.map((item, i) => (
             <Reveal key={item.q} variants={rowVariants[i]}>
-              <details name="faq" className="disclosure group border-b border-line">
-                <summary className="group/q grid min-h-16 grid-cols-[1fr_auto] items-center gap-x-4 gap-y-2 rounded-sm py-5 sm:grid-cols-[5.5rem_1fr_auto]">
-                  <span aria-hidden="true" className="hud-label col-span-2 sm:col-span-1">
-                    {t({ en: "CHECK", es: "PUNTO" })} {pad2(i + 1)}
-                  </span>
+              <details name="faq" open={i === 0} className="disclosure group border-b border-line">
+                <summary className="group/q grid min-h-16 grid-cols-[1fr_auto] items-center gap-x-4 rounded-sm py-5">
                   <span className="text-balance text-h4 text-ink-1">{item.q}</span>
                   <span
                     aria-hidden="true"
@@ -75,7 +70,8 @@ export default function Faq() {
                     />
                   </span>
                 </summary>
-                <div className="pb-6 sm:pl-[6.5rem] sm:pr-[3.25rem]">
+                {/* Flush with the question; from 640 px it stops short of the toggle (36 px + the 16 px gap). */}
+                <div className="pb-6 sm:pr-[3.25rem]">
                   <p className="max-w-prose text-body text-ink-2">{item.a}</p>
                 </div>
               </details>

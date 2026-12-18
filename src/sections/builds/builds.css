@@ -4,6 +4,14 @@
    Hover effects only on fine pointers in tiers A and B (data-tier is "C" whenever motion is reduced).
    Nothing here loops; transitions are gated with html:not([data-motion="reduced"]). */
 
+/* ---------- Groups (sub-heading + its list) ---------- */
+.builds-group + .builds-group {
+  margin-top: 40px;
+}
+.builds-group-title {
+  margin-bottom: 16px;
+}
+
 /* ---------- Card (base, < 1024) ---------- */
 .build-row {
   position: relative;
@@ -105,12 +113,25 @@
   .builds-preview {
     grid-column: 8 / span 5;
     min-width: 0;
-    /* Level with the first row, below the list header (hud-label line + its hairline gap + 1 px border). */
-    padding-top: calc(0.9rem + var(--rule-gap) + 1px);
+    /* Level with the first group's sub-heading, below the list header (hud-label line + its hairline gap + 1 px border). */
+    padding-top: calc(0.9rem + var(--rule-gap) + 1px + 24px);
   }
   .builds-preview-sticky {
     position: sticky;
     top: 120px;
+  }
+
+  /* Sub-heading: a quiet band between the groups, its hairline doubling as the first row's top rule. */
+  .builds-group + .builds-group {
+    margin-top: 0;
+  }
+  .builds-group-title {
+    margin: 0;
+    padding: 24px 0 14px 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .builds-group + .builds-group .builds-group-title {
+    padding-top: 40px;
   }
 
   .builds-head,
@@ -212,6 +233,18 @@
   }
   .build-row[data-active="true"] .build-arrow {
     color: var(--text);
+  }
+
+  /* Light rows (client websites): tighter, no stack chips; the tick follows the smaller h4 name. */
+  .build-row[data-light="true"] {
+    padding: 20px 0 18px;
+  }
+  .build-row[data-light="true"]::before {
+    top: 22px;
+    height: 22px;
+  }
+  .build-row[data-light="true"] .build-stack {
+    display: none;
   }
 
   /* Preview progress: one segment per project, the shown one in gold. */
