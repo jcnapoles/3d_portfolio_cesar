@@ -81,6 +81,7 @@ const TESTIMONIALS = [
   ["jorge", "public/testimonials/jorgeisern.jpg"],
   ["reynier", "public/testimonials/reynier.jpeg"],
   ["lazaro", "public/testimonials/lazaro.jpeg"],
+  ["eduardo", "public/testimonials/eduardo.webp"],
   ["suneidis", "public/testimonials/suneidis.jpeg"],
 ];
 if (run("testimonials")) {

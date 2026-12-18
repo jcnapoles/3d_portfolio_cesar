@@ -78,7 +78,7 @@ export const projectShots = Object.fromEntries(
   PROJECT_KEYS.map((key) => [key, responsive(projectFiles, "projects", key, [640, 1280], 1280, 800)])
 );
 
-const TESTIMONIAL_KEYS = ["erasmo", "jorge", "reynier", "lazaro", "suneidis"];
+const TESTIMONIAL_KEYS = ["erasmo", "jorge", "reynier", "lazaro", "eduardo", "suneidis"];
 
 /** Testimonial avatars, square at 96 / 192. */
 export const testimonialPhotos = Object.fromEntries(
